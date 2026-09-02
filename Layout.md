@@ -1,0 +1,72 @@
+# Layout
+
+Layout is a pure function of the styled tree and the viewport: styles in, an immutable fragment tree out, in page coordinates. Painting consumes fragments only.
+
+## Block and inline
+
+- Block containers stack their block children; inline content is broken into line boxes with greedy breaking, whitespace collapsing per `white-space` (`normal`, `nowrap`, `pre`, `pre-wrap`, `pre-line`), an emergency break inside a word that cannot fit a line, and `text-align`.
+- Margins collapse per CSS 2.1 §8.3.1: between siblings, through a parent's open top and bottom edges, and through empty boxes; a cleared box keeps its margin inside, and an empty box holding a float ends the walk.
+- Percentage widths resolve against the containing block; percentage heights (and `min-height`, `max-height`) against a definite containing height — a written length, a percentage of a definite height in turn, a flex line's settled size, an absolutely positioned box's containing block, or the viewport for the root — and stay `auto` without one.
+- `min-width`, `max-width`, `min-height` and `max-height` hold blocks, floats, flex items and replaced boxes.
+- Lists get their markers (disc, circle, square, decimal, none).
+
+## Inline boxes and the line
+
+- A block-level box inside an inline box splits the inline box around it and lays out as a block child of the containing block (CSS 2.1 §9.2.1.1): a card inside a link keeps its border, padding and background.
+- The line box follows CSS 2.1 §10.8: every box on the line reaches above and below the baseline it is aligned to — the strut of the block's font, text by its ascent and descent within its line height, a picture by its height, an inline-block by its own ascent and descent — and the line runs from the uppermost top to the lowermost bottom.
+- `vertical-align` on inline boxes and atomic boxes alike: `baseline`, `sub`, `super`, `text-top`, `text-bottom`, `middle`, `top`, `bottom`, a length, or a percentage of the box's own line height. A run inside nested spans takes the alignment of the nearest raised or lowered inline box around it; `top` and `bottom` boxes sit at the line's edges and grow the line when taller.
+- `line-height: normal` is what the face asks for (its ascent, descent and line gap); a written line height places the baseline by the half-leading model.
+
+## Inline-block
+
+`display: inline-block`, `inline-flex` and `inline-grid` (and `inline-table` until tables land) lay out as one atomic box on the line: shrink-to-fit wide like a float, the margin box what the line holds, sitting on the baseline of its last line box — its bottom margin edge when it has none, and the higher of the two when it clips its overflow, as CSS 2.2 has it. An absolutely positioned inline-block becomes a block with an inline static position.
+
+## Floats
+
+- `float: left` and `float: right`, placed at their point in flow — mid-line too — no higher than an earlier float, below what their own `clear` names, then down until they fit beside the floats at that height.
+- `clear` on blocks and on `<br>` (the CSS property or the `clear` attribute).
+- Auto widths shrink to fit from the min-content and max-content widths of the float's contents.
+- Boxes with their own formatting context (`overflow` other than `visible`, `display: flow-root`, flex containers, inline-blocks, floats themselves) contain their floats and sit beside outside floats — narrowed, or below them when a written width does not fit.
+- Line boxes and formatting-context boxes keep clear of floats along their whole height (CSS 2.1 §9.5), not only at their top: a float starting lower narrows the line, or moves it below the next float when its content no longer fits.
+
+## Flexbox
+
+`display: flex` and `inline-flex`: the items (element children in order, the container's own text as anonymous items, `order` sorted), each item's flex base size and automatic minimum, lines (`flex-wrap`, both directions), flexible lengths (grow into free space or shrink out of overflow, weighted, never below the minimum, with items frozen at their minimum and the rest re-shared), cross sizes, `align-items`/`align-self` (`stretch`, `flex-start`, `flex-end`, `center`; `baseline` as `flex-start` for now), `align-content` across wrapped lines, `justify-content` (all six values, the reverse directions swapping the ends), `row-gap`/`column-gap`/`gap`, `flex-direction` in all four directions, and the `flex` and `flex-flow` shorthands. A single-line container gives its line the container's cross size; a wrapping container whose items fit one line keeps that line its items' size.
+
+Auto margins on items are zero for now (no margin centering, and no stretch prevention), and baseline alignment is not written.
+
+## Positioning
+
+- `position: relative` shifts a box after layout without touching the flow. `sticky` stays put until scroll containers land.
+- `position: absolute` and `fixed`: the box is placed in the nearest positioned ancestor's padding box (or the viewport) by its offsets — width as written, stretched between `left` and `right`, else shrink-to-fit in what the offsets leave; height likewise; over-constrained boxes solve their auto margins; a box with no offsets stands at its static position, where it would have been in flow. Replaced boxes keep their own size; the offsets place them without stretching.
+- Painting follows CSS 2.1 Appendix E: a positioned box with a `z-index` is a stacking context painted as one unit at its level; negative levels go under the context's own flow.
+
+## Hiding
+
+`visibility: hidden` keeps a box's room and paints nothing (a `visible` descendant paints). `opacity: 0` hides a box and everything in it; between zero and one the box paints as if opaque for now. `overflow` other than `visible` clips what a box contains to its padding box, positioned descendants included when the box is their containing block.
+
+## Transforms
+
+The translations of `transform` (`translate`, `translateX`, `translateY`, `translate3d`, added up along a list) and of the `translate` property move a box after layout, percentages of its own size; any transform makes the box a stacking context. Rotations, scales and skews are passed over, leaving the box where it is.
+
+## Replaced boxes
+
+- Pictures are sized by CSS, by their `width`/`height` attributes, or by themselves, the ratio kept; a picture wider than its container shrinks to fit. `srcset`, `sizes` and `<picture>` choose the source for the viewport (see [[Painting and text]]).
+- An `iframe`, `canvas`, `video`, `embed` or `object` is a box of its own too — 300 by 150 when nothing sizes it, as CSS 2.1 §10.3.2 has it — and none of them show their children.
+- On a line, a replaced box carries its margins, border and padding; the picture sits inside them and the bottom margin edge rests on the baseline.
+
+## Form controls
+
+Text fields, password fields, textareas, checkboxes, radio buttons, selects and buttons lay out as atomic boxes on the baseline, sized by their kind (`size`, `cols`/`rows`, the caption, the widest option) or by CSS, with their margins around them; block-level controls stand on their own. See [[The shell]] for how they behave.
+
+## Table cells today
+
+Tables are not written yet. Until they are, a table cell (`td`, `th`, `display: table-cell`) is a top-aligned inline-block: cells stand side by side in their row, each holding its own blocks, `th` in bold; a caption is a block; `display: table` is a block that contains its floats. Column widths, border collapsing and row and column groups are unwritten.
+
+## Reading the layout
+
+```
+sashfold --render page.html -o out.png --dump-layout
+```
+
+prints every fragment — tag, id and class, position, size, baseline, and flags for floats, positioned boxes and stacking contexts — and every text run with its position, baseline and width.

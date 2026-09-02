@@ -1,0 +1,28 @@
+**[[Home]]**
+
+**Getting started**
+- [[Building]]
+- [[Running Sashfold]]
+- [[Themes]]
+
+**What works today**
+- [[Parsing]]
+- [[Styling]]
+- [[Layout]]
+- [[Painting and text]]
+- [[Networking]]
+- [[The shell]]
+- [[Not written yet]]
+
+**Measured**
+- [[Measurements]]
+- [[The Sashfold 100]]
+
+**Design decisions**
+- [[The Pledge]]
+- [[Why C++]]
+- [[Security defaults]]
+
+**Testing and tools**
+- [[Testing]]
+- [[Scripting the shell]]

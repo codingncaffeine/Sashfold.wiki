@@ -1,0 +1,48 @@
+# Painting and text
+
+## The painter
+
+An RGBA software canvas with source-over compositing. The painter walks the fragment tree in CSS 2.1's order: a box's background and borders, its in-flow children, its floats, then its text; positioned descendants by z-index at their stacking context's level. Solid borders, text decorations (underline, line-through), a clip rectangle that every write honors (`overflow` clipping), and the built-in look of form controls.
+
+A from-scratch PNG encoder writes the pictures: its zlib container and its fixed-Huffman deflate with LZ77 are written in the repository, and the unit tests re-decode the output through an independent inflate written for the test.
+
+## Text
+
+Text is drawn in **your installed fonts**, through three pieces written here:
+
+| Piece | What it does |
+|---|---|
+| **TrueType reader** | TTF and TTC files: `head`, `maxp`, `hhea`, `hmtx`, `loca`, `glyf` with composite glyphs, `cmap` formats 0, 4, 6 and 12, `name`, `OS/2`. Every offset is bounds-checked, and the reader is fuzzed. CFF-flavored OpenType is recognized and declined. |
+| **Rasterizer** | Outlines flattened in 26.6 fixed point, nonzero winding, 4×4 grayscale coverage, integer arithmetic only — no libm in the raster path. Synthesized bold and oblique. A small-size contrast curve lifts partial coverage below 14 px. No hinting. |
+| **Font manager** | Catalogues the operating system's font directories by their naming tables alone (hundreds of faces in tens of milliseconds), matches CSS `font-family`, generic families, weight and slant, and falls back by coverage — by OS/2 Unicode-range bits, then by `cmap` — when a page's font lacks a character. Page fonts from `@font-face` answer first. |
+
+The last fallback is **Sashfold Mono**, an original monospace face authored as stroke tables in the repository (ASCII, Latin-1 symbols, composed diacritics, arrows, the chrome's glyphs), which draws an honest box for anything no font on the machine has. It can be written out as a TrueType file (`gen_font`), and a test holds the outline rasterizer to reproducing the stroke rasterizer's pixels exactly.
+
+### Determinism
+
+The reference tests render with the built-in face alone, so renders are byte-identical across compilers and operating systems — enforced in CI by PNG goldens compared byte for byte on Linux, Windows and macOS. See [[Testing]].
+
+## Images
+
+| Format | Decoder |
+|---|---|
+| PNG | Every color type, bit depth and filter, the interlaced layout (Adam7), `PLTE` and `tRNS`, CRC-checked critical chunks |
+| GIF | LZW, tables, the transparent index, interlace; the first frame of an animation |
+| JPEG | Baseline and progressive (spectral selection and successive approximation), an integer inverse DCT, chroma subsampling with bilinear upsampling, restart markers |
+
+Each decoder is written in the repository and fuzzed. Pictures are checked against the operating system's own codecs as a world check: GIF pixel-identical, JPEG within two or three levels per channel.
+
+### Choosing and placing pictures
+
+- `srcset`, `sizes` and `<picture>` per the standard: densities from widths over the slot size, the smallest candidate at or above 1× else the largest, `<source>` elements taken in order by media condition and by type — a type the engine cannot decode (WebP, AVIF, SVG) is passed over for the fallback.
+- A chosen picture's density scales its intrinsic size, so a 400-pixel picture chosen for a 200 px slot lays out 200 px wide.
+- Pictures are fetched through the page's session (at most 64 per page, 8 MB each) and drawn scaled with integer arithmetic; a missing picture reserves its box, an unsized one shows its alt text.
+
+## Seeing what the rasterizer does
+
+```
+sashfold --font-sampler sheet.png                 # Sashfold Mono
+sashfold --font-sampler sheet.png --font Arial.ttf
+sashfold --font-info some-font.ttc
+sashfold --font-list
+```

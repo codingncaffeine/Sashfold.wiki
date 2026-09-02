@@ -1,33 +1,39 @@
-Welcome to the Sashfold wiki!
+# Sashfold
 
-Why C++?
+**A web browser engine written from scratch — every byte — for Windows, Linux and macOS.**
 
-    1. The pledge changes the math. Most of modern C++'s misery is dependency and ecosystem misery — vendored libraries,
-       ABI drift, supply-chain rot. Sashfold has zero dependencies by constitution. We link the OS and the standard
-       runtime, nothing else. Meanwhile the strongest practical argument for the alternatives — their package ecosystems
-       — is something the pledge bans us from using anyway. A zero-crate Rust browser gives up much of what makes Rust
-       productive; at that point you're comparing bare languages, not ecosystems, and the gap narrows a lot.
-    
-     2. The problem domain is C++-shaped. Every mature engine — Blink, WebKit, Gecko — is C++. The entire institutional
-       literature of engine-building (LayoutNG's design docs, WebKit internals, the specs' own implementation notes)
-       speaks C++. When we ask "how did the mature ones solve this," the answer arrives in our language. And the spec's
-       core algorithms — the adoption agency, foster parenting, tree mutation with back-pointers everywhere — are
-       aliasing-heavy graph surgery that safe Rust pushes into index-arenas and unsafe blocks anyway (Servo's history
-       shows this). You end up hand-rolling pointer discipline either way; we just do it with forty years of reference
-       material behind us.
-    
-    3. We sit on the raw OS ABI, and C++ is that ABI. Win32 directly, AppKit via objc_msgSend, the Wayland wire protocol
-       over a socket. No bindings, no FFI layer, no generated glue — which for anyone else would be dependencies.
-    
-    4. Safety here is a process, not a language checkbox. Every parser is fuzzed from the week it's born; ASan/UBSan
-       lanes run in CI on every push; conformance ratchets stop regressions; and the endgame architecture is
-       multi-process with sandboxed renderers — which even memory-safe browsers need, because the language stops none of
-       the logic bugs, spec violations, or sandbox-escape classes. We write C++23 under a disciplined subset: RAII,
-       single-owner arenas (the DOM is a node soup of unique_ptrs owned by the Document), -Werror with a tall warning
-       wall, no raw new/delete in engine code. The C++ people hate is C++98 plus a thousand unvetted dependencies.
-       That's not what this is.
-    
-    5. The honest scope note. If this were a fifty-person team building for a decade under CISA memos, the
-       memory-safe-language pressure would weigh differently. For a from-scratch engine whose identity is "every byte
-       ours, fuzzed from birth, sandboxed eventually," C++23 is the pragmatic optimum — and the project's other purpose
-       (a legible engineering signal to engine teams, who are all C++ shops) only reinforces it.
+Sashfold is an embeddable HTML/CSS engine and a browser built first for the readable web. It is early, it is public, and it measures itself on public yardsticks. Every byte of code in a Sashfold binary is written in [the repository](https://github.com/codingncaffeine/Sashfold); the operating system and the language runtime are the only things it links. That rule is [[The Pledge]].
+
+This wiki is the long form. The README stays short; the details live on the pages below.
+
+## Getting started
+
+- [[Building]] — the toolchain, the two compiler lanes, and the checks that gate a build
+- [[Running Sashfold]] — the window, and every command-line mode with its flags
+- [[Themes]] — the window's chrome is drawn from a JSON file of tokens, reloaded while it is open
+
+## What works today
+
+- [[Parsing]] — the WHATWG HTML parser and character encodings
+- [[Styling]] — CSS syntax, selectors, the cascade, stylesheets, web fonts, colors, generated content
+- [[Layout]] — block and inline layout, floats, flexbox, positioning, inline-block, replaced boxes, table cells today
+- [[Painting and text]] — the painter, TrueType parsing and rasterization, Sashfold Mono, images
+- [[Networking]] — URLs, HTTP/1.1, TLS, cookies, the cache, downloads, the user agent string
+- [[The shell]] — tabs, history, forms, selection, find, reader mode, link hints, devtools
+- [[Not written yet]] — the honest list
+
+## Measured
+
+- [[Measurements]] — html5lib, the WPT URL tests, the WPT CSS reference tests, Acid1, timings
+- [[The Sashfold 100]] — a hundred pages of the live web, rendered every night and published
+
+## Design decisions
+
+- [[The Pledge]] — the boundary, drawn exactly, and how it is enforced
+- [[Why C++]] — the language choice, argued
+- [[Security defaults]] — what Sashfold will never do, and what it does by default
+
+## Testing and tools
+
+- [[Testing]] — unit tests, reference tests and their goldens, shell scripts, the WPT runner, fuzzers, CI
+- [[Scripting the shell]] — the `--script` command reference

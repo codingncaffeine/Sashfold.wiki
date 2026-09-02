@@ -1,0 +1,36 @@
+# The Sashfold 100
+
+Every night Sashfold renders a hundred pages of the live web and publishes every picture, retouching nothing: [sashfold.com/sashfold100](https://sashfold.com/sashfold100/).
+
+## The corpus
+
+`tests/sashfold100/corpus.txt` — a hundred pages drawn from the [Tranco list](https://tranco-list.eu) of the most visited domains, each row carrying its site's rank there, in twelve categories:
+
+| Category | Rows |
+|---|---|
+| Wikipedia's "Web browser" article in nine languages | 9 (two right-to-left, shown greyed) |
+| Documentation | 12 |
+| News fronts and sections | 12 |
+| Government | 8 |
+| Blogs and their engines | 8 |
+| Link aggregators | 4 |
+| The standards themselves | 6 |
+| The plain web (text-only editions, craigslist, textfiles, Gutenberg, arXiv, the world clock, OpenBSD, LWN) | 10 |
+| Pictures | 8 |
+| The badssl.com report card | 7 (five bad certificates that must be refused, and plain HTTP) |
+| The ten most visited sites, as they are | 10 |
+| Projects (Sashfold's own repository among them) | 6 |
+
+## What is published
+
+For every row: the picture (cut at 2400 px, with a thumbnail), the status, the time from request to pixels, the page's height, its stylesheets, pictures and fonts with their failures, the connections used, whether a bad certificate was refused — and **what the page's stylesheets ask for that Sashfold does not do yet**, counted across the hundred. That table, ranked by pages asking and by declarations, is the order the engine work goes in. A page that arrives blank without scripts is shown blank.
+
+## How it runs
+
+- `.github/workflows/pages.yml` renders the corpus on a Windows runner every night at 04:17 UTC, on every push to main, and on request, then deploys the site with the pictures. Nothing rendered is committed.
+- `bash tools/sashfold100.sh <sashfold> <out> [--corpus <file>] [--jobs N] [--timeout S] [--only <substring>]` renders it anywhere: one page per process under a time limit, rows taken round-robin across the categories so no host sees a burst, then `sashfold100` (built from `tools/sashfold100.cpp`) writes `index.html` and `sashfold100.json` into `<out>`.
+- The dashboard page renders in Sashfold itself.
+
+## Reading it
+
+The runner's IP meets more bot walls than a home machine does (some sites answer 401 or 403 to it); sites that are script-only arrive as "200, no text". The heading carries the time of the newest render, in Arizona's clock, so a comparison knows how fresh the pictures are.
