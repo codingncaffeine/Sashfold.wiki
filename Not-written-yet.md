@@ -8,7 +8,7 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 
 ## Layout
 
-- **Tables** — a cell is a top-aligned inline-block, cells side by side in their row; column widths, border collapsing, and row and column groups are unwritten.
+- **Tables** — the collapsing border model lays out without gutters but does not merge the borders (each box paints its own); `empty-cells: hide`; `visibility: collapse` on rows and columns; percentage heights of rows and cells.
 - **Grid** — `subgrid` and `grid-lanes` (masonry) are passed over (a `subgrid` track list is none); baseline alignment of items is `start`; an absolutely positioned child is placed in the container's padding box, not in the grid area its lines name; `min-content`, `max-content` and `fit-content` as a width or height are not read.
 - **Multi-column layout**, `text-indent`, `letter-spacing`, `word-spacing`, `text-transform`, `text-overflow`, `overflow-wrap`.
 - **Writing modes, direction and bidi** — right-to-left pages are shown left-to-right.

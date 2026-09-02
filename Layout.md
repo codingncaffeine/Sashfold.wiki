@@ -71,9 +71,17 @@ The translations of `transform` (`translate`, `translateX`, `translateY`, `trans
 
 Text fields, password fields, textareas, checkboxes, radio buttons, selects and buttons lay out as atomic boxes on the baseline, sized by their kind (`size`, `cols`/`rows`, the caption, the widest option) or by CSS, with their margins around them; block-level controls stand on their own. See [[The shell]] for how they behave.
 
-## Table cells today
+## Tables
 
-Tables are not written yet. Until they are, a table cell (`td`, `th`, `display: table-cell`) is a top-aligned inline-block: cells stand side by side in their row, each holding its own blocks, `th` in bold; a caption is a block; `display: table` is a block that contains its floats. Column widths, border collapsing and row and column groups are unwritten.
+CSS 2.1 §17, the separated border model:
+
+- **Structure** — every `display` value of the table model: `table`, `inline-table`, the row groups (`thead` first and `tfoot` last, wherever they stand), rows, cells with `colspan` and `rowspan` (a `rowspan` of 0 reaches the end of its group), columns and column groups with `span`, captions (`caption-side: top` or `bottom`). The anonymous boxes of §17.2.1 are generated: a run of table parts outside a table gets an anonymous table around it (an inline-table inside inline content), loose content in a table or a row group gets an anonymous row, and loose content in a row an anonymous cell, blank text between parts dropped.
+- **Widths** — the automatic layout of §17.5.2.2: each column's minimum and maximum from its cells' content and written widths, spanning cells widening the columns they span in proportion, percentage columns taking their share first, written widths holding, the other columns sharing the rest — their maximums when it fits, a point between their minimums and maximums when not. A table's width is what it is written to be (an HTML `table`'s border box; another element's content box), else it shrinks to fit the room; `table-layout: fixed` takes the widths of the columns and of the first row's cells and shares the rest equally. `border-spacing` and the table's border and padding count in.
+- **Heights** — a row is as tall as its tallest cell, the baseline-aligned ones lined up first; a spanning cell that needs more gets it from the last row it spans; a written row or cell height is a floor; a written table height stretches the rows in proportion. Cells sit in their rows by `vertical-align` (`top`, `middle` — the row groups' default — `bottom`, `baseline`).
+- **Painting** — the table's border and background, the column groups' and columns' backgrounds under the rows, the row groups' and rows' under the cells, and each cell's own border and background; the table's baseline is its first row's.
+- **Presentational attributes** — the HTML rendering section's mappings arrive as author declarations of zero specificity: `width`, `height`, `bgcolor`, `align`, `valign`, `nowrap` on the table parts (and `align`/`bgcolor`/`text` on `body`, `div`, `p`, headings, `hr`, `img` with `hspace`/`vspace`/`border`, `font` with `color`/`size`/`face`), and a table's `cellspacing`, `cellpadding` and `border`, the last two reaching its cells.
+
+The collapsing border model (`border-collapse: collapse`) lays out with no gutters and no table padding, but the borders are not yet merged: each box paints its own. `empty-cells: hide` and `visibility: collapse` on rows and columns are not written.
 
 ## Reading the layout
 
