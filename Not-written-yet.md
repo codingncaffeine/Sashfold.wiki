@@ -20,7 +20,8 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 
 ## Painting
 
-- Background images and gradients, rounded corners, shadows, outlines, filters, clip paths, masks.
+- Rounded corners, shadows, outlines, filters, clip paths, masks.
+- Of backgrounds: `background-repeat: space` and `round` (they tile plainly), `background-attachment`, `background-clip: text`, a root element's background image reaching the canvas (its color does).
 - Rotations, scales and skews (translations are drawn).
 - `opacity` between zero and one paints as if opaque (zero hides; group compositing is unwritten).
 - Border styles other than solid draw solid.

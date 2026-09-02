@@ -6,6 +6,8 @@ An RGBA software canvas with source-over compositing. The painter walks the frag
 
 A from-scratch PNG encoder writes the pictures: its zlib container and its fixed-Huffman deflate with LZ77 are written in the repository, and the unit tests re-decode the output through an independent inflate written for the test.
 
+Backgrounds (css-backgrounds-3): the color under the border box (or the box `background-clip` names), then the `background-image` layers from the last up — a picture by `url()` fetched once and decoded, or a `linear-gradient()` (an angle, or `to` a side or corner) or `radial-gradient()` (circle or ellipse, the four extents, `at` a position), repeating or not, with color stops at written or evenly spread positions — each sized by `background-size` (`cover`, `contain`, lengths, `auto` keeping a picture's ratio) against its `background-origin` box, placed by `background-position`, tiled by `background-repeat` (`space` and `round` tile plainly for now), and clipped to its `background-clip` box; the `background` shorthand with its layers. Not yet: a root element's background image reaching the canvas, `background-attachment`, `background-clip: text`.
+
 ## Text
 
 Text is drawn in **your installed fonts**, through three pieces written here:
