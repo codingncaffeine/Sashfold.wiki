@@ -35,6 +35,18 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 
 Auto margins on items are zero for now (no margin centering, and no stretch prevention), and baseline alignment is not written.
 
+## Grid
+
+`display: grid` and `inline-grid`, css-grid-1 without subgrid and masonry:
+
+- **The explicit grid** — `grid-template-columns` and `grid-template-rows` track lists: lengths and percentages, `fr`, `auto`, `min-content`, `max-content`, `minmax()`, `fit-content()`, `repeat()` with a count or `auto-fill`/`auto-fit` (as many repetitions as fit; `auto-fit` collapses the empty ones), and line names in brackets; `grid-template-areas` (each area a rectangle, or the declaration is dropped) with the `-start`/`-end` line names it implies; the `grid-template` and `grid` shorthands, `grid-auto-flow` included.
+- **Placement** — `grid-row`, `grid-column`, `grid-area` and their longhands: line numbers (negative from the end), the nth line with a name, a name alone (its area's edge, else the first so named), `span` by count or to a named line; lines outside the explicit grid make implicit tracks, sized by `grid-auto-rows`/`grid-auto-columns` (the pattern runs forward after the grid and backward before it). Auto-placement (css-grid-1 §8.5) in row or column flow, sparse or `dense`, in `order`-modified document order; the container's own text becomes anonymous items, its `::before`/`::after` boxes items placed by their own properties.
+- **Track sizing** — the algorithm of css-grid-1 §11: base sizes and growth limits from the items' minimum, min-content and max-content contributions (single-track items first, then spanning items by span, then items crossing flexible tracks), the free space maximizing the tracks, `fr` shares found by the fr-size search, and `auto` tracks stretched by `justify-content`/`align-content: normal` or `stretch`. Percentage tracks and gaps resolve against the container's content box; under an indefinite height they count as auto while the content height is found, then resolve against it and the rows are sized again.
+- **Alignment** — `justify-content` and `align-content` distribute the free space between the tracks (`start`, `end`, `center`, `space-between`, `space-around`, `space-evenly`, `stretch`); `justify-items`/`justify-self` and `align-items`/`align-self` place an item in its area (`stretch`, `start`, `end`, `center`; `normal` stretches a block and keeps a picture or control at its own size; `baseline` is `start` for now); auto margins take the free space first; `place-items`, `place-self` and `place-content`. A grid item's percentages resolve against its area. `z-index` on a grid (or flex) item orders it among its container's positioned boxes.
+- **Sizing the container** — an inline-grid, a float or a flex item that holds a grid shrinks to fit: the columns sized under a min-content and a max-content constraint, gaps included.
+
+Absolutely positioned children are placed in the container's padding box, not the grid area their lines name; baseline alignment, `subgrid` and `grid-lanes` are not written.
+
 ## Positioning
 
 - `position: relative` shifts a box after layout without touching the flow. `sticky` stays put until scroll containers land.
