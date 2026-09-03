@@ -21,7 +21,7 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 - **Flexbox** — auto margins on items are zero (no centering, no stretch prevention); baseline alignment is `flex-start`; `flex-basis: content`.
 - **Positioning** — `position: sticky` stays put; fixed boxes do not yet move with the shell's scroll; `overflow: auto` and `scroll` are not scroll containers.
 - **Inline boxes** — an empty one contributes no height of its own to the line box, and `box-decoration-break: clone` draws as `slice`.
-- **Counters** in `content`, `list-style-image`, list marker placement per specification.
+- **List markers** — `list-style-image`, and `list-style-position: inside` (a marker always hangs outside the box).
 - **Percentage heights** of a box whose containing block has no definite height stay auto, as the specification says.
 
 ## Painting

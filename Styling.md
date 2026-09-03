@@ -46,7 +46,7 @@ Box model (`display` with the two-value syntax and every table value, `width`, `
 
 Flexbox (`flex-*`, `justify-content`, `align-*`, `gap`, `order`) and grid (`grid-template-*` with `repeat()` and named lines, `grid-template-areas`, the `grid`/`grid-template` shorthands, `grid-auto-*`, `grid-row`/`grid-column`/`grid-area` and their longhands, `justify-items`/`justify-self`, `place-*`).
 
-Tables (`border-collapse`, `border-spacing`, `caption-side`, `empty-cells`, `table-layout`), text (`color`, `font-*` and the `font` shorthand, `line-height`, `vertical-align`, `text-align`, `text-indent`, `letter-spacing`, `word-spacing`, `white-space`, `text-decoration`), `list-style-type`, `content` and `quotes`.
+Tables (`border-collapse`, `border-spacing`, `caption-side`, `empty-cells`, `table-layout`), text (`color`, `font-*` and the `font` shorthand, `line-height`, `vertical-align`, `text-align`, `text-indent`, `letter-spacing`, `word-spacing`, `white-space`, `text-decoration`), the list properties (`list-style-type` with the numbering systems — decimal, decimal-leading-zero, roman, alphabetic, greek, armenian, georgian — and `list-style`), the counter properties (`counter-reset`, `counter-increment`, `counter-set`), `content` and `quotes`.
 
 Backgrounds: `background-color`, `background-image` with `url()` and the gradient functions, `background-repeat` (`repeat`, `space`, `round`, `no-repeat`, per axis), `background-position`, `background-size`, `background-origin`, `background-clip`, and the `background` shorthand with its layers.
 
@@ -54,7 +54,9 @@ Values: lengths and percentages, `calc()`/`min()`/`max()`/`clamp()`, viewport un
 
 ## Generated content
 
-`::before` and `::after` boxes with `content` strings, `attr()` (with a fallback), and `open-quote`/`close-quote` from the `quotes` property nested by depth in tree order; `content: normal`/`none` generate nothing, `url()` and counters leave the declaration unapplied. The boxes lay out as inline text, as blocks of their own (the clearfix idiom included), as floats, and as flex items.
+`::before` and `::after` boxes with `content` strings, `attr()` (with a fallback), `open-quote`/`close-quote` from the `quotes` property nested by depth in tree order, and `counter()`/`counters()`; `content: normal`/`none` generate nothing and `url()` leaves the declaration unapplied. The boxes lay out as inline text, as blocks of their own (the clearfix idiom included), as floats, and as flex items.
+
+Counters follow CSS 2.1 nested scope: a `counter-reset` makes an instance covering its own box, that box's descendants and its following siblings, so a counter nests itself when a list resets it again; `counter-increment` and `counter-set` reach the innermost instance in scope, and a counter nothing has reset reads as zero. A box that is never generated — `display: none`, and everything inside it — does no counter work, while a `visibility: hidden` box still counts. `counter()` takes the innermost value and `counters()` joins every value in scope with a separator; both take a counter style as their last argument.
 
 ## The first letter
 
