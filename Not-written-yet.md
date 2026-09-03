@@ -20,7 +20,6 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 - **Writing modes, direction and bidi** — right-to-left pages are shown left-to-right.
 - **Flexbox** — auto margins on items are zero (no centering, no stretch prevention); baseline alignment is `flex-start`; `flex-basis: content`.
 - **Positioning** — `position: sticky` stays put; fixed boxes do not yet move with the shell's scroll; `overflow: auto` and `scroll` are not scroll containers; an inline box cannot join a paint layer of its own, so `z-index` and `opacity` on a `<span>` do nothing (its text is drawn with the block's, not with the box).
-- **Table cells** — `vertical-align` on a cell does not move its content: `middle` and `bottom` sit at the top like `top` does.
 - **Inline boxes** — an empty one contributes no height of its own to the line box, and `box-decoration-break: clone` draws as `slice`.
 - **List markers** — `list-style-image`, and `list-style-position: inside` (a marker always hangs outside the box).
 - **Percentage heights** of a box whose containing block has no definite height stay auto, as the specification says.
