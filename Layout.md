@@ -53,7 +53,7 @@ Baseline alignment, `subgrid` and `grid-lanes` are not written.
 
 ## Positioning
 
-- `position: relative` shifts a box after layout without touching the flow. `sticky` stays put until scroll containers land.
+- `position: relative` shifts a box after layout without touching the flow — a block, a float, a flex or grid item, an inline box, or an inline replaced box such as a picture, each taking its own content with it while the content after it stays where the flow put it. `sticky` stays put until scroll containers land.
 - `position: absolute` and `fixed`: the box is placed in the nearest positioned ancestor's padding box (or the viewport) by its offsets — width as written, stretched between `left` and `right`, else shrink-to-fit in what the offsets leave; height likewise; over-constrained boxes solve their auto margins; a box with no offsets stands at its static position, where it would have been in flow. Replaced boxes keep their own size; the offsets place them without stretching.
 - Painting follows CSS 2.1 Appendix E: a positioned box with a `z-index` is a stacking context painted as one unit at its level; negative levels go under the context's own flow.
 
