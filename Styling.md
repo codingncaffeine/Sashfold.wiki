@@ -50,6 +50,8 @@ Tables (`border-collapse`, `border-spacing`, `caption-side`, `empty-cells`, `tab
 
 Backgrounds: `background-color`, `background-image` with `url()` and the gradient functions, `background-repeat` (`repeat`, `space`, `round`, `no-repeat`, per axis), `background-position`, `background-size`, `background-origin`, `background-clip`, and the `background` shorthand with its layers.
 
+Flow-relative properties (css-logical-1): a box can name its edges by where its content starts rather than by which way is left — `margin-inline-start`, `padding-block-end`, `border-inline-start-color`, `inset-inline-end` and the rest of that set, the axis shorthands `margin-inline`, `padding-block`, `inset-inline`, `border-inline-width` and their kin, `border-inline` and `border-block` themselves, and the sizes `inline-size`, `block-size` and their `min-`/`max-` forms. Each is the physical property it names for that element's own `direction`, so an inline start is the right edge in a right-to-left element and the block axis is the vertical one whichever way the text reads. The translation happens in cascade order, which is what lets a `margin-left` written after a `margin-inline-start` win, and `inherit` on one of them reaches the physical property it stands for. The user-agent sheet uses them where browsers do, so a right-to-left list keeps its markers on the page.
+
 Values: lengths and percentages, `calc()`/`min()`/`max()`/`clamp()`, viewport units, custom properties with `var()` and its fallback, and the CSS-wide keywords `inherit`, `initial`, `unset` and `all`.
 
 ## Generated content
