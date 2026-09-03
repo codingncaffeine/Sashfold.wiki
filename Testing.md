@@ -13,6 +13,8 @@ One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test
 | html5lib tokenizer | 7032 / 7032 | A baseline that only ratchets upward |
 | html5lib tree construction | 1784 / 1784 | The same |
 | WPT `urltestdata` | 893 / 893 | The same |
+| Unicode `BidiCharacterTest` | 91,707 / 91,707 | Every case must pass |
+| Unicode `BidiTest` | 770,241 / 770,241 | The same |
 | WPT CSS reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
 
 ## Reference tests
@@ -22,6 +24,24 @@ One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test
 ## Shell scripts
 
 `tests/shell/*.script` drive the headless shell (see [[Scripting the shell]]); their chrome screenshots are goldens too, compared the same way. `live.script` needs the network and is run by hand.
+
+## The Unicode bidi conformance files
+
+The two files the Unicode Consortium publishes for the bidirectional
+algorithm — one naming characters, one naming classes — come to 15 MB, so
+they are fetched rather than committed, at the version pinned in
+`tests/ucd/VERSION`. With no checkout the bidi test runs its hand-written
+cases alone and says so; CI fetches them and runs everything.
+
+```
+bash tools/ucd-fetch.sh                      # the data files at tests/ucd/VERSION
+build/tests/test_bidi ucd/BidiCharacterTest.txt ucd/BidiTest.txt
+```
+
+The same checkout is what `tools/gen-unicode.cpp` reads to regenerate the
+committed tables. The control there is that every header already committed
+comes back byte-identical: if one changes, the tool and the data version no
+longer agree, and nothing new the tool emits can be trusted until they do.
 
 ## The WPT CSS reference tests
 
