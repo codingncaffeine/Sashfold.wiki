@@ -21,7 +21,7 @@ Matching is indexed: rules are bucketed by the rightmost compound's id, class or
 
 ## Units and values
 
-- Lengths: `px`, `em`, `rem`, `ex`, `ch`, `pt`, `pc`, `in`, `cm`, `mm`, `Q`, `vw`, `vh`, `vmin`, `vmax`, and percentages.
+- Lengths: `px`, `em`, `rem`, `ex`, `ch`, `pt`, `pc`, `in`, `cm`, `mm`, `Q`, `vw`, `vh`, `vmin`, `vmax`, and percentages. `ex` is the x-height of the first available face and `ch` the advance of its "0", read from the face itself — half the font size only where a face does not say. The family, weight and slant are settled before any length is, so those two measure the face the element ends up with.
 - `calc()`, `min()`, `max()` and `clamp()` over lengths and percentages. A mixed sum such as `calc(100% - 20px)` stays pixels plus a percentage until layout resolves it against its containing block.
 - Colors: hex (3, 4, 6 and 8 digits), `rgb()`/`rgba()` and `hsl()`/`hsla()` in the modern and the legacy syntax, `transparent`, `currentcolor`, and all 148 CSS named colors.
 
