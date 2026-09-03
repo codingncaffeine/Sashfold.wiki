@@ -9,7 +9,7 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 ## Layout
 
 - **Tables** — `empty-cells: hide`; `visibility: collapse` on rows and columns; percentage heights of rows and cells. In the collapsing border model a line whose winner changes along a spanning box's edge is drawn at the widest of them rather than segment by segment.
-- **Grid** — `subgrid` and `grid-lanes` (masonry) are passed over (a `subgrid` track list is none); baseline alignment of items is `start`; an absolutely positioned child is placed in the container's padding box, not in the grid area its lines name; `min-content`, `max-content` and `fit-content` as a width or height are not read.
+- **Grid** — `subgrid` and `grid-lanes` (masonry) are passed over (a `subgrid` track list is none); baseline alignment of items is `start`; `min-content`, `max-content` and `fit-content` as a width or height are not read.
 - **Multi-column layout**, `text-indent`, `letter-spacing`, `word-spacing`, `text-transform`, `text-overflow`, `overflow-wrap`.
 - **Writing modes, direction and bidi** — right-to-left pages are shown left-to-right.
 - **Flexbox** — auto margins on items are zero (no centering, no stretch prevention); baseline alignment is `flex-start`; `flex-basis: content`.

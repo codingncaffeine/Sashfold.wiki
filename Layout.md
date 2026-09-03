@@ -45,7 +45,9 @@ Auto margins on items are zero for now (no margin centering, and no stretch prev
 - **Alignment** — `justify-content` and `align-content` distribute the free space between the tracks (`start`, `end`, `center`, `space-between`, `space-around`, `space-evenly`, `stretch`); `justify-items`/`justify-self` and `align-items`/`align-self` place an item in its area (`stretch`, `start`, `end`, `center`; `normal` stretches a block and keeps a picture or control at its own size; `baseline` is `start` for now); auto margins take the free space first; `place-items`, `place-self` and `place-content`. A grid item's percentages resolve against its area. `z-index` on a grid (or flex) item orders it among its container's positioned boxes.
 - **Sizing the container** — an inline-grid, a float or a flex item that holds a grid shrinks to fit: the columns sized under a min-content and a max-content constraint, gaps included.
 
-Absolutely positioned children are placed in the container's padding box, not the grid area their lines name; baseline alignment, `subgrid` and `grid-lanes` are not written.
+- **Absolute positioning** (css-grid-2 §9) — an absolutely positioned child of a grid container is not a grid item, but when the container is also its containing block its placement still names a grid area, and that area is the containing block: an offset counts from the area's edge, a box with auto offsets stands at the area's corner and shrinks to fit, and a box stretched between opposite offsets fills the area. A property naming a line the grid does not have counts as `auto`, and an `auto` edge stays on the container's padding edge, so one axis can be the area's and the other the padding box's.
+
+Baseline alignment, `subgrid` and `grid-lanes` are not written.
 
 ## Positioning
 
