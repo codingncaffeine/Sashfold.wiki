@@ -8,6 +8,7 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 - Margins collapse per CSS 2.1 §8.3.1: between siblings, through a parent's open top and bottom edges, and through empty boxes; a cleared box keeps its margin inside, and an empty box holding a float ends the walk.
 - Percentage widths resolve against the containing block; percentage heights (and `min-height`, `max-height`) against a definite containing height — a written length, a percentage of a definite height in turn, a flex line's settled size, an absolutely positioned box's containing block, or the viewport for the root — and stay `auto` without one.
 - `min-width`, `max-width`, `min-height` and `max-height` hold blocks, floats, flex items and replaced boxes.
+- `box-sizing`: `content-box` (the initial value) and `border-box`, under which a written `width`, `height`, `min-`/`max-` size or flex basis names the border box — the padding and the borders come off it, and the content floors at zero when they are wider than the size written. A form control is sized whole either way: its own border and padding live inside the size it reports.
 - Lists get their markers (disc, circle, square, decimal, none).
 
 ## Inline boxes and the line
