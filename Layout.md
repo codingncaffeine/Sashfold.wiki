@@ -9,7 +9,7 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 - Percentage widths resolve against the containing block; percentage heights (and `min-height`, `max-height`) against a definite containing height — a written length, a percentage of a definite height in turn, a flex line's settled size, an absolutely positioned box's containing block, or the viewport for the root — and stay `auto` without one.
 - `min-width`, `max-width`, `min-height` and `max-height` hold blocks, floats, flex items and replaced boxes.
 - `box-sizing`: `content-box` (the initial value) and `border-box`, under which a written `width`, `height`, `min-`/`max-` size or flex basis names the border box — the padding and the borders come off it, and the content floors at zero when they are wider than the size written. A form control is sized whole either way: its own border and padding live inside the size it reports.
-- Lists get their markers (disc, circle, square, decimal, none).
+- Lists get their markers: the glyphs (disc, circle, square), the numbering systems (decimal, decimal-leading-zero, lower and upper roman, alphabetic under both the `-alpha` and `-latin` names, lower greek, armenian, georgian) and `none`. `list-style-position: outside` hangs the marker to the left of the item’s box, where a list with its padding zeroed can lose it off the edge of the page — as browsers do; `inside` makes it the first thing on the item’s first line, so an item holding nothing else still shows its marker and makes a line for it.
 
 ## Inline boxes and the line
 
