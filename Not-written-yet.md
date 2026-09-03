@@ -6,6 +6,12 @@ What Sashfold cannot do, it does not do — nothing stands in for a missing feat
 
 No JavaScript. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle. Tests that wait on scripts count as failures.
 
+## Styling
+
+- **Pseudo-elements** other than `::before`, `::after` and `::first-letter` — `::first-line`, `::marker`, `::selection`, `::placeholder` — are parsed, and match nothing. A background, border or padding on a `::first-letter` waits on inline box painting, below.
+- **`font-synthesis`** — a weight or a slant the face does not have is always synthesized, so `font-synthesis-weight: none` and `font-synthesis-style: none` change nothing.
+- **`display: contents`** — the box is drawn rather than skipped.
+
 ## Layout
 
 - **Tables** — `empty-cells: hide`; `visibility: collapse` on rows and columns; percentage heights of rows and cells. In the collapsing border model a line whose winner changes along a spanning box's edge is drawn at the widest of them rather than segment by segment.

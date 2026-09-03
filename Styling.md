@@ -8,7 +8,7 @@ The CSS tokenizer and parser follow css-syntax-3 (the current draft, nesting-era
 
 ## Selectors
 
-Every attribute matcher, the four combinators, `:not()`, `:is()`, `:where()`, the structural pseudo-classes with the full `an+b` grammar, and specificity. `::before` and `::after` are recognized as pseudo-elements (a pseudo-element anywhere but the end of a selector invalidates it, as the specification says).
+Every attribute matcher, the four combinators, `:not()`, `:is()`, `:where()`, the structural pseudo-classes with the full `an+b` grammar, and specificity. `::before`, `::after` and `::first-letter` are lifted out of the last compound so the rest of the selector matches the originating element and the cascade files the rule under the box it addresses; a pseudo-element anywhere but the end of a selector invalidates it, as the specification says, and one that is not written stays in the compound and matches nothing.
 
 Matching is indexed: rules are bucketed by the rightmost compound's id, class or type, and an ancestor filter (a counting Bloom filter over the compounds to the left of descendant and child combinators) rejects most candidates before they are tried. Wikipedia's 900-rule cascade matches in a few milliseconds.
 
@@ -56,6 +56,14 @@ Values: lengths and percentages, `calc()`/`min()`/`max()`/`clamp()`, viewport un
 
 `::before` and `::after` boxes with `content` strings, `attr()` (with a fallback), and `open-quote`/`close-quote` from the `quotes` property nested by depth in tree order; `content: normal`/`none` generate nothing, `url()` and counters leave the declaration unapplied. The boxes lay out as inline text, as blocks of their own (the clearfix idiom included), as floats, and as flex items.
 
+## The first letter
+
+`::first-letter` dresses the first letter of a block container's first line, in either spelling — the one colon CSS 2.1 wrote, or the two of the current draft. The run it selects is the letter, the marks that hang off it, and the punctuation on either side: the Unicode `Ps`, `Pe`, `Pi`, `Pf` and `Po` categories, read from tables the Unicode data generates. A word of nothing but punctuation leads into the letter the next word holds and comes along with it. A space the line kept in front of the letter — a no-break, en, em or thin space — is not selected, and nothing is dressed.
+
+The letter need not be written in the block itself: it is looked for through the inline boxes on the line, and when a block holds boxes rather than text, its first line lives inside the first of them and the style is handed down that chain. As the fictional start tag goes inside those inline boxes, an inherited property the `::first-letter` rules did not set comes from the box the letter was written in rather than from the block. A flex or grid container is passed by — it holds items, not lines.
+
+Colour, font, weight and size apply; a background, border or padding on the letter alone waits on inline box painting ([[Not written yet]]).
+
 ## The UA sheet
 
-A small user-agent stylesheet gives the HTML elements their defaults: block and list-item displays, heading sizes and margins, `pre` and `code` in monospace, links in blue and underlined, `sub` and `sup` raised and lowered at a smaller size, form controls at 13.333 px, and table cells as top-aligned inline-blocks until tables land.
+A small user-agent stylesheet gives the HTML elements their defaults: block and list-item displays, heading sizes and margins, `pre` and `code` in monospace, anchors with an `href` in blue and underlined, `sub` and `sup` raised and lowered at a smaller size, form controls at 13.333 px, and the table displays with cells middle-aligned.
