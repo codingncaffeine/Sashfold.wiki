@@ -20,7 +20,8 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 
 ## Painting
 
-- Rounded corners, shadows, outlines, filters, clip paths, masks.
+- Shadows, outlines, filters, clip paths, masks.
+- Of rounded corners: a positioned descendant of a box that rounds its corners is held to that box's rectangle rather than its curve, and a table row's or column's background under its cells is square.
 - Of backgrounds: `background-repeat: space` and `round` (they tile plainly), `background-attachment`, `background-clip: text`, a root element's background image reaching the canvas (its color does).
 - Rotations, scales and skews (translations are drawn).
 - `opacity` between zero and one paints as if opaque (zero hides; group compositing is unwritten).
