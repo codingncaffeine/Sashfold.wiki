@@ -42,7 +42,15 @@ Matching is indexed: rules are bucketed by the rightmost compound's id, class or
 
 ## The property set
 
-Box model (`display` with the two-value syntax, `width`, `height`, `min-*`, `max-*`, margins, padding, borders as shorthands and every side's width, style and color longhand), `float`, `clear`, `overflow`, positioning (`position`, the four offsets, `inset`, `z-index`), `visibility`, `opacity`, `transform`/`translate` (translations), flexbox (`flex-*`, `justify-content`, `align-*`, `gap`, `order`), text (`color`, `font-*` and the `font` shorthand, `line-height`, `vertical-align`, `text-align`, `white-space`, `text-decoration`), `list-style-type`, `content` and `quotes`, `background-color`/`background`.
+Box model (`display` with the two-value syntax and every table value, `width`, `height`, `min-*`, `max-*`, margins, padding, borders as shorthands and every side's width, style and color longhand, `border-radius` as the shorthand — one to four radii on each side of the slash — and the four corner longhands), `float`, `clear`, `overflow` (per axis, `clip` kept apart from the values that scroll), positioning (`position`, the four offsets, `inset`, `z-index`), `visibility`, `opacity`, `transform`/`translate` (translations).
+
+Flexbox (`flex-*`, `justify-content`, `align-*`, `gap`, `order`) and grid (`grid-template-*` with `repeat()` and named lines, `grid-template-areas`, the `grid`/`grid-template` shorthands, `grid-auto-*`, `grid-row`/`grid-column`/`grid-area` and their longhands, `justify-items`/`justify-self`, `place-*`).
+
+Tables (`border-collapse`, `border-spacing`, `caption-side`, `empty-cells`, `table-layout`), text (`color`, `font-*` and the `font` shorthand, `line-height`, `vertical-align`, `text-align`, `white-space`, `text-decoration`), `list-style-type`, `content` and `quotes`.
+
+Backgrounds: `background-color`, `background-image` with `url()` and the gradient functions, `background-repeat` (`repeat`, `space`, `round`, `no-repeat`, per axis), `background-position`, `background-size`, `background-origin`, `background-clip`, and the `background` shorthand with its layers.
+
+Values: lengths and percentages, `calc()`/`min()`/`max()`/`clamp()`, viewport units, custom properties with `var()` and its fallback, and the CSS-wide keywords `inherit`, `initial`, `unset` and `all`.
 
 ## Generated content
 
