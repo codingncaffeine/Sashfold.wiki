@@ -33,4 +33,4 @@ For every row: the picture (cut at 2400 px, with a thumbnail), the status, the t
 
 ## Reading it
 
-The runner's IP meets more bot walls than a home machine does (some sites answer 401 or 403 to it); sites that are script-only arrive as "200, no text". The heading carries the time of the newest render, in Arizona's clock, so a comparison knows how fresh the pictures are.
+The runner's IP meets more bot walls than a home machine does (some sites answer 401 or 403 to it); sites that are script-only arrive as "200, no text". The heading carries the time of the newest render, and the page and its JSON their own, all on Arizona twelve-hour time (UTC-7 the year round), so a comparison knows how fresh the pictures are.
