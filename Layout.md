@@ -4,7 +4,7 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 
 ## Block and inline
 
-- Block containers stack their block children; inline content is broken into line boxes with greedy breaking, whitespace collapsing per `white-space` (`normal`, `nowrap`, `pre`, `pre-wrap`, `pre-line`), an emergency break inside a word that cannot fit a line, and `text-align`.
+- Block containers stack their block children; inline content is broken into line boxes with greedy breaking, whitespace collapsing per `white-space` (`normal`, `nowrap`, `pre`, `pre-wrap`, `pre-line`), an emergency break inside a word that cannot fit a line, and `text-align` — `justify` shares the room a line did not use out among the spaces between its words, leaving the last line of the block, and any line ended by a forced break, at the start edge.
 - Margins collapse per CSS 2.1 §8.3.1: between siblings, through a parent's open top and bottom edges, and through empty boxes; a cleared box keeps its margin inside, and an empty box holding a float ends the walk.
 - Percentage widths resolve against the containing block; percentage heights (and `min-height`, `max-height`) against a definite containing height — a written length, a percentage of a definite height in turn, a flex line's settled size, an absolutely positioned box's containing block, or the viewport for the root — and stay `auto` without one.
 - `min-width`, `max-width`, `min-height` and `max-height` hold blocks, floats, flex items and replaced boxes.

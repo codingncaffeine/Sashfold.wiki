@@ -7,7 +7,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | html5lib tokenizer | **7032 / 7032** (100%) |
 | html5lib tree construction | **1784 / 1784** (100%) |
 | WPT URL parsing (`urltestdata`) | **893 / 893** (100%) |
-| WPT CSS reference tests | **7532 / 13477** (55.9%) |
+| WPT CSS reference tests | **7537 / 13477** (55.9%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) |
 
