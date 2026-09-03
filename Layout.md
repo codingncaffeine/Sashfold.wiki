@@ -28,6 +28,7 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 - `float: left` and `float: right`, placed at their point in flow — mid-line too — no higher than an earlier float, below what their own `clear` names, then down until they fit beside the floats at that height.
 - `clear` on blocks and on `<br>` (the CSS property or the `clear` attribute).
 - Auto widths shrink to fit from the min-content and max-content widths of the float's contents.
+- A box can ask for those sizes by name: `width`, `min-width`, `max-width` and `flex-basis` read `min-content` (the widest piece that cannot break), `max-content` (everything on one line) and `fit-content` (the narrowest held up to the room, never past the widest — the same formula shrink-to-fit uses). A block sized that way no longer fills its container, so auto margins centre it, and two offsets no longer stretch an absolutely positioned one.
 - Boxes with their own formatting context (`overflow` other than `visible`, `display: flow-root`, flex containers, inline-blocks, floats themselves) contain their floats and sit beside outside floats — narrowed, or below them when a written width does not fit.
 - Line boxes and formatting-context boxes keep clear of floats along their whole height (CSS 2.1 §9.5), not only at their top: a float starting lower narrows the line, or moves it below the next float when its content no longer fits.
 
