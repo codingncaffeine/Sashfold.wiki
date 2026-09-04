@@ -9,13 +9,13 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | WPT URL parsing (`urltestdata`) | **893 / 893** (100%) |
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
-| WPT CSS reference tests | **7650 / 13477** (56.8%) |
+| WPT CSS reference tests | **8151 / 14616** (55.8%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) |
 
 ## The WPT CSS reference tests
 
-The Web Platform Tests' CSS *reference tests* are the tests that need no scripting: a test page and a reference page must render to the same pixels. Sashfold scores the CSS2 suite and fifteen `css-*` directories (`css-backgrounds`, `css-box`, `css-cascade`, `css-color`, `css-display`, `css-flexbox`, `css-fonts`, `css-grid`, `css-overflow`, `css-position`, `css-syntax`, `css-text`, `css-values`, `css-variables`, `selectors`) — every test and every reference rendered headless by Sashfold at the suite's 800×600 viewport, compared by the suite's own rules: pixel-identical unless the test declares a fuzziness allowance, references chained the way wptrunner chains them.
+The Web Platform Tests' CSS *reference tests* are the tests that need no scripting: a test page and a reference page must render to the same pixels. Sashfold scores the CSS2 suite and sixteen `css-*` directories (`css-backgrounds`, `css-box`, `css-cascade`, `css-color`, `css-display`, `css-flexbox`, `css-fonts`, `css-grid`, `css-overflow`, `css-position`, `css-syntax`, `css-text`, `css-values`, `css-variables`, `css-writing-modes`, `selectors`) — every test and every reference rendered headless by Sashfold at the suite's 800×600 viewport, compared by the suite's own rules: pixel-identical unless the test declares a fuzziness allowance, references chained the way wptrunner chains them.
 
 - The per-directory table is at [sashfold.com/wpt.html](https://sashfold.com/wpt.html), regenerated with every change.
 - `tests/wpt/passing.txt` names every passing test; CI fails when a listed test stops passing.

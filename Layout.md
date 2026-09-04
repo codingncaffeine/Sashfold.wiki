@@ -41,7 +41,7 @@ Layout is a pure function of the styled tree and the viewport: styles in, an imm
 
 Either axis can run backwards. A row's main axis is the inline axis, so `direction: rtl` reverses it and the first item is the rightmost — and `row-reverse` on top of that cancels it. A column's main axis runs down whichever way the text reads, and it is that column's *cross* axis that is the inline one, so a right-to-left column lays its items out from the right edge. `flex-wrap: wrap-reverse` swaps the cross ends on top of either, which is what turns `align-items: flex-start` into the far side and packs the lines against the other edge.
 
-Auto margins on items are zero for now (no margin centering, and no stretch prevention), and baseline alignment is not written.
+An auto margin on an item takes the room its line has left over — shared equally among however many say auto, before `justify-content` is consulted at all, which is what puts one item at the far end of a bar and leaves the rest where they are. Across the line an auto margin takes the leftover the same way and the item's own alignment is not consulted. `flex-basis: content` sizes from the content rather than falling back to the width property. Baseline alignment is not written.
 
 ## Grid
 
@@ -57,6 +57,16 @@ Auto margins on items are zero for now (no margin centering, and no stretch prev
 - **Absolute positioning** (css-grid-2 §9) — an absolutely positioned child of a grid container is not a grid item, but when the container is also its containing block its placement still names a grid area, and that area is the containing block: an offset counts from the area's edge, a box with auto offsets stands at the area's corner and shrinks to fit, and a box stretched between opposite offsets fills the area. A property naming a line the grid does not have counts as `auto`, and an `auto` edge stays on the container's padding edge, so one axis can be the area's and the other the padding box's.
 
 Baseline alignment, `subgrid` and `grid-lanes` are not written.
+
+## Writing modes
+
+Layout reads a box's inline axis as its x and its block axis as its y, which is what a horizontal writing mode *means*. A vertical one — `vertical-rl`, `vertical-lr`, `sideways-rl`, `sideways-lr` — is laid out through styles whose physical edges have been permuted into that frame: the inline-start edge answers to `left`, the block-start edge to `top`, and a `height` stands where a `width` would. Every algorithm above then runs unchanged, and the fragments are turned back into page coordinates once the frame is finished. The properties already written in flow-relative terms — the flex and grid axes, the gutters — and the line-relative ones — `float`, `clear`, `text-align`, `vertical-align` — are in the frame as they stand and are left alone.
+
+The lines stack from the viewport's right edge in the `-rl` modes, which is where a reader of one of them starts, and a page too wide for the viewport runs off to the left, as it does in a browser opened at the top of the document. The document's mode is the root's, taken from its `body` child where there is one.
+
+A box whose mode is not the one around it starts an **orthogonal flow**. Its own margins, borders and size belong to the formatting context it sits in; only what is inside it turns. The room its lines have is its own extent along the outer block axis, and where that is not written the specification names a fallback rather than leaving it circular — the initial containing block's size in the box's inline axis, which the content then shrinks to fit within. What the box meets the outer flow with is its own *block* size, and an auto block size is the size of the content, never the room its container has.
+
+Text turns with the frame: every glyph a quarter circle, clockwise in the modes that read downwards and the other way in `sideways-lr`. `vertical-lr` is the one mode whose ascenders face its block end rather than its start, so a line laid out in that frame is turned over inside its own box, which is what lands the turned ink back where the line reserved room for it.
 
 ## Positioning
 
