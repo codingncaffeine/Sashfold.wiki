@@ -22,7 +22,7 @@ No JavaScript. Pages that build themselves with scripts arrive blank, cookie ban
 
   What is left: an inline box whose content changes direction inside it is drawn as one box around all of it rather than in the several pieces the specification asks for; `isolate-override` opens the isolate but not the override; there is no shaping, so Arabic letters do not join and a combining mark inside a reversed run lands on the wrong side of its base; `<bdo>` and `<bdi>` have no user-agent rules of their own yet; `text-orientation` is read but does nothing, and `text-combine-upright` is not written. An orthogonal flow's baseline is dropped rather than synthesized.
 - **Flexbox** — baseline alignment is `flex-start`.
-- **Positioning** — fixed boxes do not yet move with the shell's scroll. Group transparency is all-or-nothing: `opacity` below one makes a stacking context and `opacity: 0` hides it, but any value between paints at full strength, since compositing a layer needs an offscreen surface to compose it into.
+- **Positioning** — fixed boxes do not yet move with the shell's scroll. An inline box that the flow broke around a block child fades that block with it, but each such block is its own group rather than all of them and the box's lines being one, which shows only where two of them overlap.
 - **Inline boxes** — an empty one contributes no height of its own to the line box, and `box-decoration-break: clone` draws as `slice`.
 - **List markers** — `list-style-image`; and an inside marker leads the item’s own first line only, so a list item whose content is blocks keeps its marker outside.
 - **Percentage heights** of a box whose containing block has no definite height stay auto, as the specification says.

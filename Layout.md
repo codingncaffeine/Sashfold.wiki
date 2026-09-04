@@ -77,7 +77,7 @@ Text turns with the frame: every glyph a quarter circle, clockwise in the modes 
 
 ## Hiding
 
-`visibility: hidden` keeps a box's room and paints nothing (a `visible` descendant paints). `opacity: 0` hides a box and everything in it; between zero and one the box paints as if opaque for now. `overflow` other than `visible` clips what a box contains to its padding box, positioned descendants included when the box is their containing block; `auto`, `scroll` and `hidden` also make the box a scroll container, and layout settles how far its content can be moved to reach what the clip hides ([[The shell]]). `clip` clips and nothing more.
+`visibility: hidden` keeps a box's room and paints nothing (a `visible` descendant paints). `opacity` below one paints the box and everything in it as one group at that alpha, and `opacity: 0` hides it outright ([[Painting and text]]). `overflow` other than `visible` clips what a box contains to its padding box, positioned descendants included when the box is their containing block; `auto`, `scroll` and `hidden` also make the box a scroll container, and layout settles how far its content can be moved to reach what the clip hides ([[The shell]]). `clip` clips and nothing more.
 
 ## Transforms
 
