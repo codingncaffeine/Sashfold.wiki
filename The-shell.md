@@ -9,7 +9,19 @@ The browser around the engine. It is one OS-free component — tabs, history, th
 - **The address bar** — a caret, selection, Ctrl+A/C/V; a typed host is tried over `https` first (see [[Networking]]); a typed non-URL opens an internal page, never a search engine.
 - **Links** — hit-tested through the element pointers on text runs and picture boxes; fragment links scroll to their target.
 - **Internal pages** — `about:sashfold`, the error page, the certificate-error page (no override), a plain-text page for text types, an unsupported-content page for the rest, and `view-source:`.
-- **Scrolling** — the wheel, Page Up/Down, Home/End, the arrow keys.
+- **Scrolling** — the wheel, Page Up/Down, Home/End, the arrow keys, for the page and for any box that scrolls (see below).
+
+## Boxes that scroll
+
+A box whose `overflow` is `auto`, `scroll` or `hidden` holds a scrollport its content can be moved within. Layout settles how far each can be moved — the scrollable overflow region past the scrollport's end edges, the end padding included, the walk stopping at a box that scrolls because that box holds its own content — and the shell moves what is inside it.
+
+A wheel notch goes to the innermost box under the pointer that has room to take it; a box with none passes it outward, to the box around it and finally to the page, which is the chaining every browser does. A box that can only move across takes a plain wheel that way, which is what a wide table in a narrow column needs. The keyboard follows whatever the reader last moved by hand. `hidden` clips and holds a scrollport, but gives a reader no way in at all.
+
+`auto` shows a scrollbar once there is something out of sight, `scroll` shows one whether or not there is. The bar is drawn inside the scrollport over the content rather than taking room from it, its thumb as long a part of the track as the scrollport is of the whole content; the thumb can be dragged, and a click on the track beside it moves a scrollport at a time, towards the pointer. A render taken with no shell behind it — `--render`, and the reference tests — draws no bar at all: nothing has been scrolled there and nothing can be.
+
+Scrolling is applied to the fragments rather than at painting time, so painting, hit-testing, the selection, find-in-page and the devtools overlay all read the coordinates the content is actually drawn at. A link scrolled out of sight is out of reach with it.
+
+**What is left:** layout reserves no room for a bar, so the bars sit over the content the way an overlay scrollbar does rather than narrowing the scrollport. Find-in-page and a fragment link scroll the page but cannot reach into a box.
 
 ## Forms, without scripts
 

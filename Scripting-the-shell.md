@@ -31,6 +31,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `click-text <text>` | Click the center of the first run containing the text (one run: a single word is safest) |
 | `move <x> <y>` | Hover |
 | `wheel <notches>` | Scroll the content (positive rolls up) |
+| `wheel-at <x> <y> <notches>` | The same, over one window point — the box under it takes it if it can |
 | `type <text>` | Type into whatever has focus |
 | `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12` |
 | `drag <x1> <y1> <x2> <y2>` | Press, move, release the left button |
@@ -46,7 +47,8 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-url <url>`, `assert-address <text>`, `assert-title <text>` | The current page |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
 | `assert-status <text>` | The status bar |
-| `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and scrolling |
+| `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
+| `assert-box-scroll <x> <y> <dx> <dy>` | How far the box that scrolls under that window point has moved its content |
 | `assert-pixel <x> <y> <#rrggbb>` | One pixel of the frame |
 | `assert-focus address\|page` | Where keyboard focus is |
 | `assert-value <name> <text>` | A control's current value |
