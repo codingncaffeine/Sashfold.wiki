@@ -21,6 +21,8 @@ One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test
 
 `tests/pages/*.html` render to PNGs compared byte for byte against `tests/goldens/*.png`, on Linux, Windows and macOS, with gcc and with clang. They use the built-in face only, so a golden is one file for every platform. Re-bless with `build/tests/reftest tests/pages tests/goldens --update` after reading the new picture.
 
+Every page it renders is also walked for the faults a picture cannot show: an element placed more than once where only an inline box may be (two boxes drawing the same content at the same coordinates differ in no pixel), a coordinate that is not a number, a size below zero. Only faults that are wrong on any page belong there — one that fires on correct layout is noise, and noise is how an instrument comes to be ignored — and each has a unit test that builds it by hand and sees it named, since a check that never fires is not a check.
+
 ## Shell scripts
 
 `tests/shell/*.script` drive the headless shell (see [[Scripting the shell]]); their chrome screenshots are goldens too, compared the same way. `live.script` needs the network and is run by hand.
