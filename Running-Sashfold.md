@@ -14,6 +14,7 @@ The window is written for Windows today. Every color, size and timing of its chr
 | `--theme <file.json>` | Use another theme file |
 | `--downloads <dir>` | Where downloads are saved (the window defaults to your Downloads folder) |
 | `--fonts system\|builtin` | Use the machine's fonts, or the built-in face alone (system is the default everywhere except `--script`) |
+| `--add-font <file.ttf>` | Install a font file for the page as if the machine had it. Repeatable, and applied after `--fonts`, so `--fonts builtin --add-font X.ttf` gives the page exactly that face and the built-in one. A file with no outlined face stops the run rather than laying the page out in some other font quietly. This is how a render is taken in the same font a test is scored in |
 
 ## Headless modes
 
