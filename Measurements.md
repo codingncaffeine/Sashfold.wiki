@@ -9,8 +9,8 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | WPT URL parsing (`urltestdata`) | **893 / 893** (100%) |
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
-| WPT CSS reference tests | **8517 / 14616** (58.3%) |
-| test262, the ECMAScript conformance suite | **17406 / 36468** (47.7%) |
+| WPT CSS reference tests | **8511 / 14616** (58.2%) |
+| test262, the ECMAScript conformance suite | **17538 / 36468** (48.1%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) |
 
