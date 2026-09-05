@@ -4,7 +4,9 @@ What Sashfold cannot do, it does not do — nothing stands in for a missing feat
 
 ## Scripting
 
-No JavaScript runs yet. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle, and a growing share of sites answer a browser without script with a bot challenge instead of the page. Tests that wait on scripts count as failures. A JavaScript engine of our own is being written in `src/js`: its tokenizer, parser, garbage collector, object model and regular-expression matcher exist and are tested ([[Architecture]]); the evaluator and the built-in library do not, so nothing runs a script.
+No JavaScript runs on a page yet. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle, and a growing share of sites answer a browser without script with a bot challenge instead of the page. Tests that wait on scripts count as failures.
+
+The engine itself exists and runs scripts: a JavaScript engine of our own in `src/js` ([[Architecture]]), scored on test262 ([[Measurements]]). What it does not have yet, each of which is a syntax error that names itself rather than a silent misparse: classes, generators, async functions and `await`, destructuring, spread and rest, default parameters, `for-of` and the iterator protocol, modules, tagged templates, `new.target`, `super`, BigInt, Proxy, Map and Set, typed arrays, the `d` and `v` regular-expression flags, lookbehind and property escapes. And what stands between the engine and a page: the DOM bindings, the `<script>` element, the event model and timers, the event loop.
 
 ## Styling
 

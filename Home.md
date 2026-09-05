@@ -24,7 +24,7 @@ This wiki is the long form. The README stays short; the details live on the page
 
 ## Measured
 
-- [[Measurements]] — html5lib, the WPT URL tests, the WPT CSS reference tests, Acid1, timings
+- [[Measurements]] — html5lib, the WPT URL tests, the WPT CSS reference tests, test262, Acid1, timings
 - [[The Sashfold 100]] — a hundred pages of the live web, rendered every night and published
 
 ## Design decisions
