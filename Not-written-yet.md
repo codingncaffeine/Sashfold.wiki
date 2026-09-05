@@ -4,7 +4,7 @@ What Sashfold cannot do, it does not do — nothing stands in for a missing feat
 
 ## Scripting
 
-No JavaScript. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle. Tests that wait on scripts count as failures.
+No JavaScript runs yet. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle, and a growing share of sites answer a browser without script with a bot challenge instead of the page. Tests that wait on scripts count as failures. A JavaScript engine of our own is being written in `src/js`: its tokenizer, parser, garbage collector, object model and regular-expression matcher exist and are tested ([[Architecture]]); the evaluator and the built-in library do not, so nothing runs a script.
 
 ## Styling
 

@@ -6,6 +6,8 @@ Everything is measured; nothing is promised. `ctest --test-dir build --output-on
 
 One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test_floats`, `test_forms`, `test_style_resolver`, `test_css_parser`, `test_http`, `test_connections`, `test_cache`, `test_cookies`, `test_png`, `test_jpeg`, `test_gif`, `test_truetype`, `test_rasterizer`, `test_font_manager`, and the rest), written with a small `CHECK`/`CHECK_EQ` harness. Network tests serve loopback HTTP from a thread and never touch the network. Codec tests build their inputs by hand — the JPEG test carries its own baseline and progressive encoders — and the PNG test re-decodes the encoder's output through an independent inflate.
 
+The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `test_js_heap`, `test_js_strings`, `test_js_objects` and `test_js_parser`, some six thousand checks, run with the heap in stress mode so that a value held across an allocation without a root fails at once. test262, the ECMAScript conformance suite, is pinned in `tests/test262/` and fetched by `tools/test262-fetch.sh` the way the Web Platform Tests are; its runner is written and reports nothing until a script can run.
+
 ## Conformance suites
 
 | Suite | Score | How it is held |

@@ -21,6 +21,7 @@
 **Design decisions**
 - [[The Pledge]]
 - [[Why C++]]
+- [[Architecture]]
 - [[Security defaults]]
 
 **Testing and tools**
