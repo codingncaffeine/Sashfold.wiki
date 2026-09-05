@@ -4,9 +4,9 @@ What Sashfold cannot do, it does not do — nothing stands in for a missing feat
 
 ## Scripting
 
-No JavaScript runs on a page yet. Pages that build themselves with scripts arrive blank, cookie banners stay, menus do not toggle, and a growing share of sites answer a browser without script with a bot challenge instead of the page. Tests that wait on scripts count as failures.
+Pages run their scripts ([[Scripting]]): the DOM, events, timers and the event loop are written. What a page cannot do is what its bundle needs from the newer half of the language, below: a script that uses one of those features fails at parse time with a syntax error that names it, and the page stands as its markup alone. A growing share of sites answer a browser without their script with a bot challenge instead of the page.
 
-The engine itself exists and runs scripts: a JavaScript engine of our own in `src/js` ([[Architecture]]), scored on test262 ([[Measurements]]). What it does not have yet, each of which is a syntax error that names itself rather than a silent misparse: classes, generators, async functions and `await`, destructuring, spread and rest, default parameters, `for-of` and the iterator protocol, modules, tagged templates, `new.target`, `super`, BigInt, Proxy, Map and Set, typed arrays, the `d` and `v` regular-expression flags, lookbehind and property escapes. And what stands between the engine and a page: the DOM bindings, the `<script>` element, the event model and timers, the event loop.
+The engine itself exists and runs scripts: a JavaScript engine of our own in `src/js` ([[Architecture]]), scored on test262 ([[Measurements]]). What it does not have yet, each of which is a syntax error that names itself rather than a silent misparse: classes, generators, async functions and `await`, destructuring, spread and rest, default parameters, `for-of` and the iterator protocol, modules, tagged templates, `new.target`, `super`, BigInt, Proxy, Map and Set, typed arrays, the `d` and `v` regular-expression flags, lookbehind and property escapes. Not written on the page side either: `fetch` and `XMLHttpRequest`, `WebSocket`, shadow trees, ranges and tree walkers, `document.write` after the parse, named access on the window, `MutationObserver` records.
 
 ## Styling
 

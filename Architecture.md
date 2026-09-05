@@ -16,6 +16,7 @@ src/net        URLs and IDNA, HTTP/1.1, connections, the cache, cookies
 src/platform   the seam: window, input, clipboard, sockets, TLS, font dirs
 src/ui         the browser core, forms, reader mode, downloads, script replay
 src/js         the JavaScript engine (see below)
+src/bindings   the page's realm: the DOM as scripts see it, events, timers, the window
 ```
 
 Everything above `src/platform` is operating-system-free and identical on Windows, Linux and macOS. The seam is a set of small interfaces (`Window`, `Input`, `Clipboard`, `Net`, `Tls`, `Fonts`) with one implementation per operating system under `platform/win32` and `platform/posix`; nothing else in the engine includes an OS header. That is what lets the same reference tests produce byte-identical pixels on three operating systems in CI.
@@ -52,7 +53,7 @@ The browser is an operating-system-free core (`ui/Browser`) that owns tabs, hist
 
 ## The JavaScript engine
 
-Sashfold's JavaScript engine lives in `src/js`, under the same rule as everything else: no engine is embedded, and no code is vendored. It runs scripts today, it is scored on test262 ([[Measurements]]), and it is not yet connected to a page.
+Sashfold's JavaScript engine lives in `src/js`, under the same rule as everything else: no engine is embedded, and no code is vendored. It runs scripts today, it is scored on test262 ([[Measurements]]), and it is connected to the page through the bindings in `src/bindings`: one realm per document, one wrapper per node cached on the node, the connected tree one root for the collector, and an event loop the host pumps — see [[Scripting]].
 
 What is written:
 

@@ -1,4 +1,4 @@
-# Measurements
+| WPT CSS reference tests | **8519 / 14616** (58.3%) |# Measurements
 
 Public yardsticks, scored by Sashfold itself, enforced in CI.
 

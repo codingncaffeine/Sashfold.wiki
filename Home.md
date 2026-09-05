@@ -31,7 +31,8 @@ This wiki is the long form. The README stays short; the details live on the page
 
 - [[The Pledge]] — the boundary, drawn exactly, and how it is enforced
 - [[Why C++]] — the language choice, argued
-- [[Architecture]] — the pipeline from bytes to pixels, the seam between the engine and each operating system, and the JavaScript engine being written
+- [[Architecture]] — the pipeline from bytes to pixels, the seam between the engine and each operating system, and the JavaScript engine
+- [[Scripting]] — how a page's scripts run, what they can reach, and what is not written
 - [[Security defaults]] — what Sashfold will never do, and what it does by default
 
 ## Testing and tools

@@ -22,6 +22,7 @@
 - [[The Pledge]]
 - [[Why C++]]
 - [[Architecture]]
+- [[Scripting]]
 - [[Security defaults]]
 
 **Testing and tools**
