@@ -17,7 +17,7 @@ An uncaught exception in any script, listener or timer goes to the console with 
 
 ## What is not written
 
-Everything on the engine's own list in [[Not-written-yet]]: private class members, generators, async functions, modules, typed arrays. A page whose bundle needs them fails at parse time with a syntax error that names the feature, and the page stands as its markup alone. `fetch`, `XMLHttpRequest`, `WebSocket`, shadow trees, `document.createRange`, tree walkers and `document.write` after the parse are not written either, each throwing or absent rather than pretending. Named access on the window — a bare `foo` for the element with `id="foo"` — is not written.
+Everything on the engine's own list in [[Not-written-yet]]: generators, async functions, modules, typed arrays. A page whose bundle needs them fails at parse time with a syntax error that names the feature, and the page stands as its markup alone. `fetch`, `XMLHttpRequest`, `WebSocket`, shadow trees, `document.createRange`, tree walkers and `document.write` after the parse are not written either, each throwing or absent rather than pretending. Named access on the window — a bare `foo` for the element with `id="foo"` — is not written.
 
 ## Instruments
 
