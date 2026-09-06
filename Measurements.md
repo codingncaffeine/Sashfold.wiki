@@ -10,7 +10,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | WPT CSS reference tests | **8508 / 14616** (58.2%) |
-| test262, the ECMAScript conformance suite | **30358 / 38284** (79.3%) |
+| test262, the ECMAScript conformance suite | **32329 / 41250** (78.4%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) |
 
@@ -25,7 +25,7 @@ The Web Platform Tests' CSS *reference tests* are the tests that need no scripti
 
 ## test262
 
-[test262](https://github.com/tc39/test262) is the ECMAScript conformance suite. Sashfold scores every test under the directories `tests/test262/directories.txt` names — the language chapters, the built-in library from AggregateError to encodeURIComponent, and Annex B — 38,284 tests, run the way the suite's own instructions say: the harness first, then the test, once as sloppy code and once as strict unless the test says otherwise, each in a fresh realm on a sixty-second deadline.
+[test262](https://github.com/tc39/test262) is the ECMAScript conformance suite. Sashfold scores every test under the directories `tests/test262/directories.txt` names — the language chapters, the built-in library from AggregateError to encodeURIComponent, and Annex B — 41,250 tests over 83 directories, run the way the suite's own instructions say: the harness first, then the test, once as sloppy code and once as strict unless the test says otherwise, each in a fresh realm on a sixty-second deadline.
 
 - The per-directory table is at [sashfold.com/test262.html](https://sashfold.com/test262.html), regenerated with every change.
 - `tests/test262/passing.txt` names every passing test; CI fails when a listed test stops passing.
