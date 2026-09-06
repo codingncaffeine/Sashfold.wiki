@@ -7,7 +7,7 @@ sashfold                          # the browser window, on about:sashfold
 sashfold https://example.org/     # opened on a page
 ```
 
-The window is written for Windows today. Every color, size and timing of its chrome comes from `themes/default.json` (see [[Themes]]); the file is looked for beside the executable, then in its parent directory, and it reloads while the window is open.
+The window is written for Windows (Win32) and Linux (a Wayland client of its own; the section below). Every color, size and timing of its chrome comes from `themes/default.json` (see [[Themes]]); the file is looked for beside the executable, then in its parent directory, and it reloads while the window is open.
 
 | Option | Meaning |
 |---|---|
@@ -15,6 +15,14 @@ The window is written for Windows today. Every color, size and timing of its chr
 | `--downloads <dir>` | Where downloads are saved (the window defaults to your Downloads folder) |
 | `--fonts system\|builtin` | Use the machine's fonts, or the built-in face alone (system is the default everywhere except `--script`) |
 | `--add-font <file.ttf>` | Install a font file for the page as if the machine had it. Repeatable, and applied after `--fonts`, so `--fonts builtin --add-font X.ttf` gives the page exactly that face and the built-in one. A file with no outlined face stops the run rather than laying the page out in some other font quietly. This is how a render is taken in the same font a test is scored in |
+
+## The window on Linux
+
+On Linux the window is a Wayland client spoken directly over the compositor's socket: no toolkit, no libwayland (see [[The Pledge]]). It asks the compositor for its own title bar through xdg-decoration (KDE Plasma, sway and the wlroots compositors provide one; GNOME does not, so there the window has no title bar yet), names its cursors through cursor-shape-v1, hands the compositor its icon through xdg-toplevel-icon-v1, reads the keyboard through the xkb keymap the compositor sends (parsed here, virtual modifiers resolved the way libxkbcommon resolves them), and speaks the clipboard through the data device. HiDPI scaling, touch and input methods are not written yet.
+
+`bash tools/install-desktop-linux.sh --desktop` installs the launcher, the icon at every size the icon theme names, and a Desktop shortcut for the current user; the window's app id is `sashfold`, which is how the desktop matches it to the launcher's name and icon.
+
+`SASHFOLD_WAYLAND_DEBUG=1` prints what the compositor offered and what was bound, every configure, the keymap's parse and each key and present, and writes the keymap it received to `$XDG_RUNTIME_DIR/sashfold-keymap.xkb` for a keymap the parser refuses.
 
 ## Headless modes
 

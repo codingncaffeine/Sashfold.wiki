@@ -44,7 +44,8 @@ Reference-test goldens are compared byte for byte on all three OSes; a render th
 ## Platform notes
 
 - **Windows.** The window and TLS (SChannel) are written. The release binary is a static MinGW build that imports six OS libraries and nothing else.
-- **Linux and macOS.** The engine, the tests and the headless modes (`--render`, `--bench`, `--script`, `--dump-dom`) build and run. A window is not written yet, and neither is TLS there — Linux has no OS TLS to lean on, and the macOS backend is unwritten — so `https` pages load on Windows only today. See [[Not written yet]].
+- **Linux.** The window (a Wayland client of its own, over the compositor's socket) and TLS (a TLS 1.3 client of its own: ChaCha20-Poly1305 and x25519, certificates validated against the system CA bundle; the badssl matrix is not complete yet) are written. The binary imports libc, libm, libstdc++ and libgcc_s and nothing else. `bash tools/install-desktop-linux.sh` puts it in the applications menu.
+- **macOS.** The engine, the tests and the headless modes (`--render`, `--bench`, `--script`, `--dump-dom`) build and run; the window and TLS are not written yet. See [[Not written yet]].
 
 ## Tools the repository generates its own data with
 

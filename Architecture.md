@@ -19,7 +19,7 @@ src/js         the JavaScript engine (see below)
 src/bindings   the page's realm: the DOM as scripts see it, events, timers, the window
 ```
 
-Everything above `src/platform` is operating-system-free and identical on Windows, Linux and macOS. The seam is a set of small interfaces (`Window`, `Input`, `Clipboard`, `Net`, `Tls`, `Fonts`) with one implementation per operating system under `platform/win32` and `platform/posix`; nothing else in the engine includes an OS header. That is what lets the same reference tests produce byte-identical pixels on three operating systems in CI.
+Everything above `src/platform` is operating-system-free and identical on Windows, Linux and macOS. The seam is a set of small interfaces (`Window`, `Input`, `Clipboard`, `Net`, `Tls`, `Fonts`) with one implementation per operating system under `platform/win32`, `platform/linux` (the Wayland window, the keymap parser and the clipboard) and `platform/posix` (sockets, TLS, fonts, shared by Linux and macOS); nothing else in the engine includes an OS header. That is what lets the same reference tests produce byte-identical pixels on three operating systems in CI.
 
 ## From bytes to a document
 

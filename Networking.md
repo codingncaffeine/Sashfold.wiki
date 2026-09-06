@@ -15,7 +15,8 @@ The WHATWG URL parser, at **893 / 893 (100%)** on the Web Platform Tests' `urlte
 ## TLS
 
 - **Windows**: SChannel, with real certificate validation and revocation checking below the root (soft-fail when the revocation server is unreachable). The badssl.com matrix — expired, self-signed, wrong host, untrusted root, revoked — is refused, and a certificate that fails lands on a page with no way through.
-- **Linux and macOS**: not written yet. Linux has no OS TLS to lean on, so the client there will be Sashfold's own; the macOS backend (Network.framework) is unwritten.
+- **Linux**: a TLS 1.3 client of Sashfold's own (Linux has no OS TLS to lean on): one suite, ChaCha20-Poly1305, one group, x25519; certificates validated against the system CA bundle with signatures, validity, name constraints and hostname matching, and the bad badssl rows refused. CRL fetching, AES-GCM and HelloRetryRequest are not written yet, so it is not through the badssl gate; `SASHFOLD_TLS_INSECURE=1` accepts any certificate and says so loudly.
+- **macOS**: not written yet (Network.framework).
 
 ## Cookies
 
