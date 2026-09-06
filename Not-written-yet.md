@@ -6,7 +6,7 @@ What Sashfold cannot do, it does not do — nothing stands in for a missing feat
 
 Pages run their scripts ([[Scripting]]): the DOM, events, timers, promises and the event loop are written. What a page cannot do is what its bundle needs from the newer half of the language, below: a script that uses one of those features fails at parse time with a syntax error that names it, and the page stands as its markup alone. A growing share of sites answer a browser without their script with a bot challenge instead of the page.
 
-The engine itself exists and runs scripts: a JavaScript engine of our own in `src/js` ([[Architecture]]), scored on test262 ([[Measurements]]). What it does not have yet, each of which is a syntax error that names itself rather than a silent misparse: generators, async functions and `await`, modules, BigInt, Proxy, typed arrays, the `v` regular-expression flag, lookbehind and property escapes. Not written on the page side either: `fetch` and `XMLHttpRequest`, `WebSocket`, shadow trees, ranges and tree walkers, `document.write` after the parse, named access on the window, `MutationObserver` records.
+The engine itself exists and runs scripts: a JavaScript engine of our own in `src/js` ([[Architecture]]), scored on test262 ([[Measurements]]). What it does not have yet, each of which is a syntax error that names itself rather than a silent misparse: async generators and `for await`, modules, BigInt, Proxy, typed arrays, the `v` regular-expression flag, lookbehind and property escapes. Not written on the page side either: `fetch` and `XMLHttpRequest`, `WebSocket`, shadow trees, ranges and tree walkers, `document.write` after the parse, named access on the window, `MutationObserver` records.
 
 ## Styling
 
