@@ -10,7 +10,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | WPT CSS reference tests | **8508 / 14616** (58.2%) |
-| test262, the ECMAScript conformance suite | **32970 / 41250** (79.9%) |
+| test262, the ECMAScript conformance suite | **33178 / 41250** (80.4%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) |
 
@@ -30,7 +30,7 @@ The Web Platform Tests' CSS *reference tests* are the tests that need no scripti
 - The per-directory table is at [sashfold.com/test262.html](https://sashfold.com/test262.html), regenerated with every change.
 - `tests/test262/passing.txt` names every passing test; CI fails when a listed test stops passing.
 - The checkout is fetched at a pinned revision by `tools/test262-fetch.sh`; nothing of it is vendored.
-- Two rules of our own: every test under a listed directory counts, modules and async included; and a test that expects a syntax error scores only when the engine raised a real one, never when it declined a feature it does not have. Most of what fails today is the engine declining module evaluation (the Module goal parses since session 29; the records, linking and evaluation come next), async generators, BigInt and Proxy, which its error messages name.
+- Two rules of our own: every test under a listed directory counts, modules and async included; and a test that expects a syntax error scores only when the engine raised a real one, never when it declined a feature it does not have. Most of what fails today is the engine declining top-level await and dynamic `import()` in modules (the records, their linking and their evaluation are written; module scripts on the page come next), async generators, BigInt and Proxy, which its error messages name.
 
 ## Acid1
 
