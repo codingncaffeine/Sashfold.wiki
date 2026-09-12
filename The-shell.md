@@ -9,6 +9,8 @@ The browser around the engine. It is one OS-free component — tabs, history, th
 - **The address bar** — a caret, selection, Ctrl+A/C/V; a typed host is tried over `https` first (see [[Networking]]); a typed non-URL opens an internal page, never a search engine.
 - **Links** — hit-tested through the element pointers on text runs and picture boxes; fragment links scroll to their target.
 - **Internal pages** — `about:sashfold`, the error page, the certificate-error page (no override), a plain-text page for text types, an unsupported-content page for the rest, and `view-source:`.
+- **The new-tab page** — `about:newtab`, where a new tab opens with the address bar empty and focused: a clock, a greeting by the hour and the date, over a gradient of the theme's colors or over the theme's own pictures. A theme names a folder beside itself (`new-tab.backgrounds`, see [[Themes]]); each new tab opens on the next picture in name order, and the page fades to the next one every `new-tab.rotate` milliseconds. The clock ticks on the page's own timers from the minute it opened. Nothing on it touches the network.
+- **A page's icon** — the last `<link rel=icon>`, else `/favicon.ico`, fetched through the page's own loader, decoded (ICO, PNG, GIF, JPEG or BMP) and drawn in the tab before the title.
 - **Scrolling** — the wheel, Page Up/Down, Home/End, the arrow keys, for the page and for any box that scrolls (see below).
 
 ## Boxes that scroll

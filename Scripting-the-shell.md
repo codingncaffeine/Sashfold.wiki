@@ -22,6 +22,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `new-tab`, `close-tab [n]`, `select-tab <n>` | Tabs |
 | `resize <w> <h>` | Resize the window |
 | `tick` | Let queued work run |
+| `advance <ms> [<times>]` | Move the pages' clock and run the timers due, that many times over (a chain of timers each set by the last needs the steps) |
 
 ## Input
 

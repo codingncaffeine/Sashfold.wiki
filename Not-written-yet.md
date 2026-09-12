@@ -51,3 +51,4 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 - POST forms (a form that posts says so); file inputs are drawn only; `required`/`pattern` validation; a select's dropdown (keyboard only).
 - HTTP/2, socket timeouts (a hung server hangs a load), parallel subresource loads (they load one after another on kept connections).
 - Session restore, profiles, bookmarks, content blocking, a settings page.
+- The tab strip's open, close and hover transitions: the theme's timings are parsed, not yet consumed.

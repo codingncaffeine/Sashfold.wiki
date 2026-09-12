@@ -18,6 +18,8 @@ Themes are data, not code. Every color, size, type size and timing of the window
 
 **Timings** — `tab-hover`, `tab-switch`
 
+**New tab** (`"new-tab": { … }`) — `backgrounds`, a folder of pictures (PNG, JPEG, GIF or BMP) written relative to the theme file, which the new-tab page rotates through in name order; `rotate`, how long each picture stays before the next fades in, in milliseconds (0 never rotates; 20000 by default). A theme that names no folder gets a gradient of its own colors.
+
 Colors are written as `#rrggbb` or `#rrggbbaa`.
 
 ## How it is held honest

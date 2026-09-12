@@ -24,5 +24,5 @@ Everything on the engine's own list in [[Not-written-yet]]: async generators and
 ## Instruments
 
 - `sashfold --render page.html --report out.json` runs the page's scripts first, their timers on a virtual clock for `--script-time` milliseconds (3000 by default); `--no-scripts` renders the markup alone, which is the A of every A/B. The report carries a `scripts` object (run, failed, skipped, external, timers, events, uncaught errors, time), and every `console.*` line and uncaught error is printed to stderr as `console.<level>: …`.
-- In a `--script` replay, `advance <ms>` moves the pages' clock and runs the timers due, and `assert-console <text>` checks the page's console output. The window and the replay stop a script that runs past ten seconds.
+- In a `--script` replay, `advance <ms> [<times>]` moves the pages' clock and runs the timers due, that many times over (so a chain of timers each set by the last runs through), and `assert-console <text>` checks the page's console output. The window and the replay stop a script that runs past ten seconds.
 - `tests/test_bindings.cpp` drives a realm the way the shell does, under heap stress, and `tests/shell/scripting.script` drives the shell with a scripted page.
