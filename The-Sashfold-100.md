@@ -1,6 +1,6 @@
 # The Sashfold 100
 
-Every night Sashfold renders a hundred pages of the live web and publishes every picture, retouching nothing: [sashfold.com/sashfold100](https://sashfold.com/sashfold100/).
+Every night Sashfold renders a hundred pages of the live web and publishes every picture, retouching nothing — twice: the Windows build's render at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [the Linux build's](https://sashfold.com/sashfold100/linux/) beside it, each linking the other.
 
 ## The corpus
 
@@ -23,12 +23,12 @@ Every night Sashfold renders a hundred pages of the live web and publishes every
 
 ## What is published
 
-For every row: the picture (cut at 2400 px, with a thumbnail), the status, the time from request to pixels, the page's height, its stylesheets, pictures and fonts with their failures, the connections used, whether a bad certificate was refused — and **what the page's stylesheets ask for that Sashfold does not do yet**, counted across the hundred. That table, ranked by pages asking and by declarations, is the order the engine work goes in. A page that arrives blank without scripts is shown blank.
+For every row: the picture (cut at 2400 px, with a thumbnail), the status, the time from request to pixels, the page's height, its stylesheets, pictures and fonts with their failures, the connections used, whether a bad certificate was refused — and **what the page's stylesheets ask for that Sashfold does not do yet**, counted across the hundred. That table, ranked by pages asking and by declarations, is the order the engine work goes in. A page's scripts run for three seconds of virtual time before the picture is taken; a page that still arrives blank is shown blank.
 
 ## How it runs
 
-- `.github/workflows/pages.yml` renders the corpus on a Windows runner every night at 04:17 UTC, on every push to main, and on request, then deploys the site with the pictures. Nothing rendered is committed.
-- `bash tools/sashfold100.sh <sashfold> <out> [--corpus <file>] [--jobs N] [--timeout S] [--only <substring>]` renders it anywhere: one page per process under a time limit, rows taken round-robin across the categories so no host sees a burst, then `sashfold100` (built from `tools/sashfold100.cpp`) writes `index.html` and `sashfold100.json` into `<out>`.
+- `.github/workflows/pages.yml` renders the corpus on a Windows runner and on a Linux runner every night at 04:17 UTC, on every push to main, and on request, then deploys the site with both sets of pictures. The Windows build's HTTPS goes through the platform's secure channel, the Linux build's through the engine's own TLS client, so a page that one loads and the other does not shows as such. Nothing rendered is committed.
+- `bash tools/sashfold100.sh <sashfold> <out> [--corpus <file>] [--jobs N] [--timeout S] [--only <substring>] [--at <site-dir>] [--rendered-on <text>] [--twin <label> <href>]` renders it anywhere: one page per process under a time limit, rows taken round-robin across the categories so no host sees a burst, then `sashfold100` (built from `tools/sashfold100.cpp`) writes `index.html` and `sashfold100.json` into `<out>`. The last three options tell the dashboard where under the site it will be published (its links follow from that), which build drew it, and where the other build's copy is.
 - The dashboard page renders in Sashfold itself.
 
 ## Reading it
