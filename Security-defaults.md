@@ -16,6 +16,7 @@ No telemetry. No sponsored tiles. No default-search auction. No account requirem
 | **Downloads are never opened** | A download is saved under a fresh name in the Downloads folder and marked with the mark of the web (the NTFS `Zone.Identifier` stream, with the source and referrer URLs). Nothing runs. |
 | **One network choke point** | Every request goes through one `fetch()`. [`tools/egress-check.sh`](https://github.com/codingncaffeine/Sashfold/blob/main/tools/egress-check.sh) fails CI if a socket is opened anywhere else. |
 | **An honest user agent** | `Mozilla/5.0 (<platform>) Sashfold/<version>` — no build number, locale or hardware detail, the same for every user of a platform. See [[Networking]]. |
+| **Content blocking from your own lists** | Every request is judged, before it leaves, by the lists in the blocklists folder: filter lists in the Adblock Plus syntax (drop EasyList into `blocklists/filters/`) refuse what pages request; lists of phishing and malware sites (`blocklists/nefarious/`, as hosts files, one host or URL per line, or the same syntax) keep the shell off those sites as pages too, with a page that names the list and the line and offers no way through. Safe-Browsing-class containment with zero cloud lookups: the lists are files of yours, read at start, and nothing about a visit leaves the machine. Nothing ships in the folder. |
 
 ## Why zero dependencies is part of this
 

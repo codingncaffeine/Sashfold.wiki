@@ -12,6 +12,7 @@ The window is written for Windows (Win32) and Linux (a Wayland client of its own
 | Option | Meaning |
 |---|---|
 | `--theme <file.json>` | Use another theme file |
+| `--blocklists <dir>` | The folder of content-blocking lists (`filters/*.txt` in Adblock syntax, `nefarious/*.txt` sites to keep off), read at start; `blocklists/` beside the executable or its parent by default. See [[Security defaults]] |
 | `--downloads <dir>` | Where downloads are saved (the window defaults to your Downloads folder) |
 | `--fonts system\|builtin` | Use the machine's fonts, or the built-in face alone (system is the default everywhere except `--script`) |
 | `--add-font <file.ttf>` | Install a font file for the page as if the machine had it. Repeatable, and applied after `--fonts`, so `--fonts builtin --add-font X.ttf` gives the page exactly that face and the built-in one. A file with no outlined face stops the run rather than laying the page out in some other font quietly. This is how a render is taken in the same font a test is scored in |
