@@ -20,7 +20,8 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `navigate <typed>` | Address-bar semantics (https-first for a bare host) |
 | `back`, `forward`, `reload` | History |
 | `new-tab`, `close-tab [n]`, `select-tab <n>` | Tabs |
-| `resize <w> <h>` | Resize the window |
+| `resize <w> <h>` | Resize the window (device px) |
+| `scale <factor>` | The display's device px per CSS px from here on, as a window on a scaled display reports it: the chrome and the pages draw at the factor, scripts see it as `devicePixelRatio` |
 | `tick` | Let queued work run |
 | `advance <ms> [<times>]` | Move the pages' clock and run the timers due, that many times over (a chain of timers each set by the last needs the steps) |
 
@@ -33,7 +34,12 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `move <x> <y>` | Hover |
 | `wheel <notches>` | Scroll the content (positive rolls up) |
 | `wheel-at <x> <y> <notches>` | The same, over one window point — the box under it takes it if it can |
+| `scroll-pixels <dy>` | Move the content at the window's center by that many device px, as a finger's drag does (positive brings what is below into view) |
 | `type <text>` | Type into whatever has focus |
+| `preedit <text>` | An input method's composing text at the caret of the focused field, underlined; no text clears it |
+| `assert-text-input on\|off` | Whether a field has a caret an input method would be told about |
+| `window-controls on\|off` | The frame is the shell's to draw, as on a compositor without server-side decorations |
+| `assert-window-request <what>` | What the last press asked of the window, and takes it: `none`, `move`, `minimize`, `maximize`, `close`, or `resize-<edge>` (`top`, `bottom-right`, …) |
 | `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12` |
 | `drag <x1> <y1> <x2> <y2>` | Press, move, release the left button |
 | `focus <name>` | Focus the first form control with that name |
