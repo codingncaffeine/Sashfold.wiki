@@ -19,7 +19,7 @@ An uncaught exception in any script, listener or timer goes to the console with 
 
 ## What is not written
 
-Everything on the engine's own list in [[Not-written-yet]]: async generators and `for await`, and BigInt; on the page, import maps, so a bare module specifier fails to resolve. A page whose bundle needs them fails with a syntax error that names the feature, at parse time or at the first call, and the page stands as its markup alone. `WebSocket`, streams (`Response.body` is null; a body is read whole), `URL.createObjectURL`, shadow trees, `document.createRange`, tree walkers and `document.write` after the parse are not written either, each throwing or absent rather than pretending. Named access on the window — a bare `foo` for the element with `id="foo"` — is not written.
+Everything on the engine's own list in [[Not-written-yet]]: async generators and `for await`; on the page, import maps, so a bare module specifier fails to resolve. A page whose bundle needs them fails with a syntax error that names the feature, at parse time or at the first call, and the page stands as its markup alone. `WebSocket`, streams (`Response.body` is null; a body is read whole), `URL.createObjectURL`, shadow trees, `document.createRange`, tree walkers and `document.write` after the parse are not written either, each throwing or absent rather than pretending. Named access on the window — a bare `foo` for the element with `id="foo"` — is not written.
 
 ## Instruments
 
