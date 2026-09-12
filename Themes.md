@@ -12,7 +12,7 @@ Themes are data, not code. Every color, size, type size and timing of the window
 
 **Colors** — `chrome-background`, `chrome-text`, `chrome-text-muted`, `chrome-border`, `tab-active-background`, `tab-inactive-background`, `tab-hover-background`, `address-background`, `address-text`, `address-border`, `accent`, `selection`, `find-highlight`, `find-current`, `hint-background`, `hint-text`, `button-hover-background`, `button-disabled-text`, `status-background`, `status-text`, `content-background`, `secure-indicator`, `insecure-indicator`
 
-**Metrics** — `tab-strip-height`, `tab-height`, `tab-max-width`, `tab-min-width`, `tab-corner-radius`, `tab-gap`, `toolbar-height`, `address-height`, `address-corner-radius`, `button-size`, `button-corner-radius`, `padding`, `border-width`, `status-height`, `find-height`, `devtools-height`, `scroll-step`
+**Metrics** — `tab-strip-height`, `tab-height`, `tab-max-width`, `tab-min-width`, `tab-corner-radius`, `tab-gap`, `toolbar-height`, `address-height`, `address-corner-radius`, `button-size`, `button-corner-radius`, `padding`, `border-width`, `status-height`, `find-height`, `devtools-height`, `scroll-step`, `tab-icon-size`
 
 **Type** — `font-size`, `tab-font-size`, `status-font-size`
 

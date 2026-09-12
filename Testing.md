@@ -4,7 +4,7 @@ Everything is measured; nothing is promised. `ctest --test-dir build --output-on
 
 ## Unit tests
 
-One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test_floats`, `test_forms`, `test_style_resolver`, `test_css_parser`, `test_http`, `test_connections`, `test_cache`, `test_cookies`, `test_png`, `test_jpeg`, `test_gif`, `test_truetype`, `test_rasterizer`, `test_font_manager`, and the rest), written with a small `CHECK`/`CHECK_EQ` harness. Network tests serve loopback HTTP from a thread and never touch the network. Codec tests build their inputs by hand — the JPEG test carries its own baseline and progressive encoders — and the PNG test re-decodes the encoder's output through an independent inflate.
+One test program per subsystem under `tests/` (`test_layout`, `test_flex`, `test_floats`, `test_forms`, `test_style_resolver`, `test_css_parser`, `test_http`, `test_connections`, `test_cache`, `test_cookies`, `test_png`, `test_jpeg`, `test_gif`, `test_bmp`, `test_truetype`, `test_rasterizer`, `test_font_manager`, and the rest), written with a small `CHECK`/`CHECK_EQ` harness. Network tests serve loopback HTTP from a thread and never touch the network. Codec tests build their inputs by hand — the JPEG test carries its own baseline and progressive encoders — and the PNG test re-decodes the encoder's output through an independent inflate.
 
 The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `test_js_heap`, `test_js_strings`, `test_js_objects`, `test_js_parser`, `test_js_interpreter`, `test_js_runtime`, `test_js_array`, `test_js_string`, `test_js_json`, `test_js_date` and `test_js_number`, some seven thousand checks, every one run with the heap in stress mode — a collection at every allocation — so that a value held across an allocation without a root fails at once. test262, the ECMAScript conformance suite, is pinned in `tests/test262/` and fetched by `tools/test262-fetch.sh` the way the Web Platform Tests are; `test262_runner` scores it in ctest and in its own CI job, against a baseline that only grows ([[Measurements]]). `test_bindings` drives a page's realm the way the shell does — parsing with scripts, events from the host, timers on a virtual clock, the hooks a host answers — in 259 checks under the same heap stress; `tests/shell/scripting.script` drives the shell itself with a scripted page.
 
@@ -69,7 +69,7 @@ A pixel comparison between two renders of the same engine passes when both are e
 
 ## Fuzzing
 
-libFuzzer harnesses under `fuzz/` for the HTML tokenizer and tree builder, the CSS tokenizer and parser, the URL parser, inflate, the HTTP response parser, and the PNG, GIF, JPEG and TrueType readers, with seed corpora. CI runs them as a smoke pass on every push; the sanitizer lane runs the whole test suite under AddressSanitizer and UndefinedBehaviorSanitizer.
+libFuzzer harnesses under `fuzz/` for the HTML tokenizer and tree builder, the CSS tokenizer and parser, the URL parser, inflate, the HTTP response parser, and the PNG, GIF, JPEG, BMP/ICO and TrueType readers, with seed corpora. CI runs them as a smoke pass on every push; the sanitizer lane runs the whole test suite under AddressSanitizer and UndefinedBehaviorSanitizer.
 
 ## The two checks
 

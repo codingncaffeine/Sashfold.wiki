@@ -37,6 +37,8 @@ The reference tests render with the built-in face alone, so renders are byte-ide
 | PNG | Every color type, bit depth and filter, the interlaced layout (Adam7), `PLTE` and `tRNS`, CRC-checked critical chunks |
 | GIF | LZW, tables, the transparent index, interlace; the first frame of an animation |
 | JPEG | Baseline and progressive (spectral selection and successive approximation), an integer inverse DCT, chroma subsampling with bilinear upsampling, restart markers |
+| BMP | The core header and the info headers through V5, 1 to 32 bits per pixel, palettes, the bit-field masks, RLE4 and RLE8, bottom-up and top-down |
+| ICO | A directory of BMP-style entries with the AND mask, or PNG entries; the entry nearest the size wanted — the tab's icon size for a page's favicon |
 
 Each decoder is written in the repository and fuzzed. Pictures are checked against the operating system's own codecs as a world check: GIF pixel-identical, JPEG within two or three levels per channel.
 
