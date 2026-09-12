@@ -52,5 +52,5 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 - POST forms (a form that posts says so); file inputs are drawn only; `required`/`pattern` validation; a select's dropdown (keyboard only).
 - HTTP/2, socket timeouts (a hung server hangs a load), parallel subresource loads (they load one after another on kept connections).
 - Session restore, profiles, bookmarks, a settings page.
-- Content blocking's cosmetic rules (`##`): the lists' network rules apply, the element-hiding ones are read past; regular-expression rules and the `csp`, `redirect`, `removeparam` options too. Lists are read at start, not refreshed.
+- Of content blocking: regular-expression rules and the `csp`, `redirect`, `removeparam` options; the procedural (`#?#`, `:has-text()` and kin), style-injecting (`#$#`), snippet and scriptlet cosmetic forms; an element-hiding rule for an id or class a script adds after the page loaded (the sheet is composed from what the page has when its styles are gathered). Lists are read at start, not refreshed.
 - The tab strip's open, close and hover transitions: the theme's timings are parsed, not yet consumed.
