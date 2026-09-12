@@ -1,4 +1,4 @@
-Pages run their scripts. A JavaScript engine of our own (`src/js`, see [[Architecture]]) is connected to the document through hand-written bindings (`src/bindings`), and every host — the window, `--render`, the WPT runner and the shell's `--script` replay — drives the same realm the same way.
+Pages run their scripts. A JavaScript engine of our own (`src/js`, see [[Architecture]]) is connected to the document through the bindings in `src/bindings` — the HTML element interfaces, their tags and every attribute reflected from a content attribute are generated from `idl/html-elements.idl` by `tools/gen-bindings.cpp` (a WebIDL subset: interfaces with parents, `[Tags]`, `[Reflect]`, `[URL]`, `[Default]`; the output is committed and a test holds it to the IDL), and the accessors and methods that read live state are written by hand — and every host — the window, `--render`, the WPT runner and the shell's `--script` replay — drives the same realm the same way.
 
 ## How a script runs
 
