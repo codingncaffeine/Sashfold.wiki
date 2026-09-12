@@ -39,12 +39,25 @@ The reference tests render with the built-in face alone, so renders are byte-ide
 | JPEG | Baseline and progressive (spectral selection and successive approximation), an integer inverse DCT, chroma subsampling with bilinear upsampling, restart markers |
 | BMP | The core header and the info headers through V5, 1 to 32 bits per pixel, palettes, the bit-field masks, RLE4 and RLE8, bottom-up and top-down |
 | ICO | A directory of BMP-style entries with the AND mask, or PNG entries; the entry nearest the size wanted — the tab's icon size for a page's favicon |
+| SVG | The subset below, drawn at the picture's declared size — a small one at up to four times it, reported as its density, so it keeps its edges when shown large |
 
 Each decoder is written in the repository and fuzzed. Pictures are checked against the operating system's own codecs as a world check: GIF pixel-identical, JPEG within two or three levels per channel.
 
+### SVG
+
+`src/svg` renders an `<svg>` element's content through a rasterizer of its own — paths flattened to polygons and scan-converted at 4×4 samples per pixel by the nonzero or even-odd rule, strokes built as the polygons of their outline with butt, round and square caps, miter, round and bevel joins, and dashes. What it draws:
+
+- The `<path>` data grammar whole (every command, relative and absolute, the smooth curves, arcs as cubics), `<rect>` with rounded corners, `<circle>`, `<ellipse>`, `<line>`, `<polyline>`, `<polygon>`.
+- `<g>`, the `transform` attribute (matrix, translate, scale, rotate about a point, skew), nested `<svg>` viewports and `<symbol>` through `<use>`, each fitted by its `viewBox` and `preserveAspectRatio` and clipped to its viewport; `<defs>` never drawn directly.
+- `fill` and `stroke` as none, a color, `currentColor` or a `url(#id)` with a fallback; `fill-opacity`, `stroke-opacity`, `opacity`, `fill-rule`, `stroke-width` (percentages of the viewport's diagonal), the cap, join, miter limit and dash properties — from the cascade, so a page's stylesheet styles an inline picture and an SVG's own `<style>` is a stylesheet of the document, with every presentation attribute an author declaration below them.
+- Linear and radial gradients with their stops, `gradientUnits`, `gradientTransform`, `spreadMethod` and `href` inheritance; `clipPath` by the union of its shapes, in user or bounding-box units.
+- `<text>` and `<tspan>` in the page's font stack at the transform's scale, from `x`/`y`/`dx`/`dy` and `text-anchor`, drawn level whatever the transform turns; `<image>` from a `data:` URL, fitted like a viewport.
+
+Inline in a page, an `<svg>` is a replaced box ([[Layout]]) whose picture is drawn at the box's size, so it is as sharp as the page. Not in the subset yet: markers, patterns, masks, filters, `foreignObject`, text on a path, animation, and a group's opacity composited as a group rather than per shape — see [[Not written yet]].
+
 ### Choosing and placing pictures
 
-- `srcset`, `sizes` and `<picture>` per the standard: densities from widths over the slot size, the smallest candidate at or above 1× else the largest, `<source>` elements taken in order by media condition and by type — a type the engine cannot decode (WebP, AVIF, SVG) is passed over for the fallback.
+- `srcset`, `sizes` and `<picture>` per the standard: densities from widths over the slot size, the smallest candidate at or above 1× else the largest, `<source>` elements taken in order by media condition and by type — a type the engine cannot decode (WebP, AVIF) is passed over for the fallback.
 - A chosen picture's density scales its intrinsic size, so a 400-pixel picture chosen for a 200 px slot lays out 200 px wide.
 - Pictures are fetched through the page's session (at most 64 per page, 8 MB each) and drawn scaled with integer arithmetic; a missing picture reserves its box, an unsized one shows its alt text.
 

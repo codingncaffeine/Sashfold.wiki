@@ -87,6 +87,7 @@ The translations of `transform` (`translate`, `translateX`, `translateY`, `trans
 
 - Pictures are sized by CSS, by their `width`/`height` attributes, or by themselves, the ratio kept; a picture wider than its container shrinks to fit. `srcset`, `sizes` and `<picture>` choose the source for the viewport (see [[Painting and text]]).
 - An `iframe`, `canvas`, `video`, `embed` or `object` is a box of its own too — 300 by 150 when nothing sizes it, as CSS 2.1 §10.3.2 has it — and none of them show their children.
+- An inline `<svg>` is a replaced box drawn from its own content ([[Painting and text]]): sized by CSS, else by its `width`/`height` attributes, else by its `viewBox`'s ratio — with only a ratio it takes the width it has and follows the ratio down, which is what a responsive picture wants — else 300 by 150. A `viewBox` with a zero side draws nothing, as the SVG specification says.
 - On a line, a replaced box carries its margins, border and padding; the picture sits inside them and the bottom margin edge rests on the baseline.
 
 ## Form controls
