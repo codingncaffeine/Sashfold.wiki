@@ -10,7 +10,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | WPT CSS reference tests | **8508 / 14616** (58.2%) |
-| test262, the ECMAScript conformance suite | **36039 / 41791** (86.2%) |
+| test262, the ECMAScript conformance suite | **40121 / 41791** (96.0%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly by the Windows build and by the Linux build, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [sashfold100/linux](https://sashfold.com/sashfold100/linux/) |
 
@@ -30,7 +30,7 @@ The Web Platform Tests' CSS *reference tests* are the tests that need no scripti
 - The per-directory table is at [sashfold.com/test262.html](https://sashfold.com/test262.html), regenerated with every change.
 - `tests/test262/passing.txt` names every passing test; CI fails when a listed test stops passing.
 - The checkout is fetched at a pinned revision by `tools/test262-fetch.sh`; nothing of it is vendored.
-- Two rules of our own: every test under a listed directory counts, modules and async included; and a test that expects a syntax error scores only when the engine raised a real one, never when it declined a feature it does not have. Most of what fails today is the engine declining top-level await, async generators and BigInt, which its error messages name. The module system is written — records, their linking and their evaluation, live bindings, the namespace object, dynamic `import()` and `import.meta` — and what waits on it is top-level await and module scripts on the page.
+- Two rules of our own: every test under a listed directory counts, modules and async included; and a test that expects a syntax error scores only when the engine raised a real one, never when it declined a feature it does not have. Most of what fails today is the regular-expression forms the engine declines with an error that names them (lookbehind, property escapes, the `v` flag: the RegExp directories), the newest `import` syntax, and an `await` or `yield` inside a class heritage or a computed key.
 
 ## Acid1
 
