@@ -20,7 +20,8 @@ Text is drawn in **your installed fonts**, through three pieces written here:
 
 | Piece | What it does |
 |---|---|
-| **TrueType reader** | TTF and TTC files: `head`, `maxp`, `hhea`, `hmtx`, `loca`, `glyf` with composite glyphs, `cmap` formats 0, 4, 6 and 12, `name`, `OS/2`. Every offset is bounds-checked, and the reader is fuzzed. CFF-flavored OpenType is recognized and declined. |
+| **TrueType reader** | TTF, OTF and TTC files: `head`, `maxp`, `hhea`, `hmtx`, `loca`, `glyf` with composite glyphs, `cmap` formats 0, 4, 6 and 12, `name`, `OS/2`. Every offset is bounds-checked, and the reader is fuzzed. |
+| **CFF reader** | The `CFF ` table of CFF-flavored OpenType — the gsfonts on a Linux desktop, Noto's CJK families, most of macOS: the Type 2 charstring interpreter whole (the path operators, the flex operators, hint masks, local and global subroutines, the arithmetic operators, `endchar`'s accent composition through the charset and the Standard Encoding), CID-keyed fonts through their `FDArray` and `FDSelect`, the font matrix. A charstring's cubic curves are rewritten as the quadratic form the rasterizer draws, split until each piece is within a unit. Bounded in points and instructions per glyph; fuzzed with the reader. |
 | **Rasterizer** | Outlines flattened in 26.6 fixed point, nonzero winding, 4×4 grayscale coverage, integer arithmetic only — no libm in the raster path. Synthesized bold and oblique. A small-size contrast curve lifts partial coverage below 14 px. No hinting. |
 | **Font manager** | Catalogues the operating system's font directories by their naming tables alone (hundreds of faces in tens of milliseconds), matches CSS `font-family`, generic families, weight and slant, and falls back by coverage — by OS/2 Unicode-range bits, then by `cmap` — when a page's font lacks a character. Page fonts from `@font-face` answer first. |
 

@@ -41,7 +41,7 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 
 ## Media
 
-- Web fonts in WOFF and WOFF2 (TrueType `@font-face` sources load); CFF-flavored OpenType is declined.
+- Web fonts in WOFF and WOFF2 (TrueType and CFF `@font-face` sources load); CFF2 (the variable-font form) is not read.
 - Animated GIF (the first frame shows), WebP, AVIF.
 - Of SVG ([[Painting and text]] has what is drawn): markers, patterns, masks, filters, `foreignObject`, text on a path, `textLength`, the `switch` conditions (every child is drawn), animation and scripting inside a picture, a `<image>` fetched from the network (a `data:` URL draws), an `href` to another document; a group's opacity fades each shape on its own rather than the group as one, which shows only where two of its shapes overlap; text and pictures are drawn level whatever the transform turns; the CSS `transform` and `clip-path` properties on SVG elements (the attributes are read); `vector-effect`, `paint-order`, `shape-rendering`.
 - Audio and video.

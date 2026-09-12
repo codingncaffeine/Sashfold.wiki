@@ -12,7 +12,7 @@ src/css        tokenizer, parser, selectors, stylesheets, the style resolver
 src/layout     block, inline, float, flex, grid, table and positioned layout
 src/paint      the painter
 src/svg        the SVG subset: paths, shapes, gradients, clips, text, and its own rasterizer
-src/text       TrueType, the rasterizer, the font manager, Sashfold Mono
+src/text       TrueType and CFF, the rasterizer, the font manager, Sashfold Mono
 src/net        URLs and IDNA, HTTP/1.1, connections, the cache, cookies, the content-blocking lists
 src/platform   the seam: window, input, clipboard, sockets, TLS, font dirs
 src/ui         the browser core, forms, reader mode, downloads, script replay
