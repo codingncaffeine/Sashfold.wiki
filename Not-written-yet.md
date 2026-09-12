@@ -48,7 +48,7 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 
 ## Networking and the shell
 
-- The macOS window and TLS, so the window and `https` pages are Windows and Linux today. On Linux the TLS client fetches no CRLs yet, so revocation is not checked there, and it has no session resumption, so every connection to a host pays a full handshake; the window has no title bar on a compositor without server-side decorations (GNOME), and no HiDPI scaling, touch or input methods.
+- The macOS window and TLS, so the window and `https` pages are Windows and Linux today. On Linux the TLS client checks only the leaf's revocation list and no OCSP, and it has no session resumption, so every connection to a host pays a full handshake; the window has no title bar on a compositor without server-side decorations (GNOME), and no HiDPI scaling, touch or input methods.
 - POST forms (a form that posts says so); file inputs are drawn only; `required`/`pattern` validation; a select's dropdown (keyboard only).
 - HTTP/2, socket timeouts (a hung server hangs a load), parallel subresource loads (they load one after another on kept connections).
 - Session restore, profiles, bookmarks, a settings page.
