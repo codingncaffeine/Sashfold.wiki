@@ -19,6 +19,7 @@ The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `
 | Unicode `BidiTest` | 770,241 / 770,241 | The same |
 | Unicode `LineBreakTest` | 16,672 / 16,672 | The same |
 | WPT CSS reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
+| WPT testharness tests | see [[Measurements]] | `tests/wpt/harness-passing.txt` names every passing subtest; the same rule |
 
 ## Reference tests
 
@@ -69,6 +70,25 @@ The runner reads the suite's own manifest rules (reference names, `-manual`/`-vi
 | `SASHFOLD_WPT_TRACE=1` | Print each render as it starts, to find a hang |
 
 A pixel comparison between two renders of the same engine passes when both are equally wrong, so passes are spot-checked with `--dump` too, and every test that flips is explained before the baseline moves.
+
+## The WPT testharness tests
+
+```
+build/tests/wpt_testharness wpt tests/wpt/harness-directories.txt tests/wpt/harness-passing.txt --revision tests/wpt/REVISION
+```
+
+The suite's *scripted* tests — each file a page (or a `.any.js` / `.window.js` script the runner wraps in one, the way the suite's server does, honouring its `// META:` lines) that loads `/resources/testharness.js` and asserts, subtest by subtest, what the DOM, the window and the event loop do. The runner serves the checkout as `http://web-platform.test:8000/` — and every other host of the suite's two sites, on any port, from the same tree, so a cross-origin test finds its other origin there — applies the server's `{{host}}`, `{{domains[…]}}`, `{{ports[…]}}`, `{{location[…]}}` and `{{GET[…]}}` substitutions to `.sub.` files, sends a `.headers` file's headers with its resource, runs the page's scripts, and pumps the event loop on a virtual clock (the tasks, then the clock moved to the next timer) until the harness reports or nothing is left to run, with a wall-clock deadline per test. The verdicts are the harness's own: the runner serves its own `testharnessreport.js`, whose completion callback hands every subtest's name, status and message back through the console. The unit scored is the subtest, as the suite's dashboards count them; a file whose harness never reports contributes none, and the files column of the table says how many did. Tests run side by side (`--jobs`, half the machine's threads by default); the layout questions a test asks take turns, since there is one font manager. No server-side handler runs, so a test that needs one ends as the harness times it out.
+
+| Flag | Does |
+|---|---|
+| `--only <substring>` | Run the matching tests only (the baseline is not enforced) |
+| `--print N` | Print up to N unreported files and failing subtests |
+| `--jobs N` | Run N tests at a time |
+| `--update` | Re-bless the baseline |
+| `--json <file>`, `--html <file>` | Write the per-directory table (`docs/wpt-harness.json`, `docs/wpt-harness.html`) |
+| `SASHFOLD_WPT_TRACE=1` | Print each test as it starts and its console, to find a hang |
+
+The ten slowest tests are printed after the table: a test at the deadline is a hang to look at.
 
 ## Fuzzing
 
