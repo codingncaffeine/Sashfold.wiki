@@ -11,7 +11,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
 | WPT CSS reference tests | **9380 / 14616** (64.2%) |
-| test262, the ECMAScript conformance suite | **40167 / 41791** (96.1%) |
+| test262, the ECMAScript conformance suite | **40324 / 41791** (96.5%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly by the Windows build and by the Linux build, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [sashfold100/linux](https://sashfold.com/sashfold100/linux/) |
 
