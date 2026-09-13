@@ -37,7 +37,7 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 - Rotations, scales and skews (translations are drawn).
 - `opacity` between zero and one paints as if opaque (zero hides; group compositing is unwritten).
 - Border styles other than solid draw solid.
-- Font hinting; color emoji (emoji are drawn as boxes until a color font format is read).
+- Font hinting. Of colour emoji, the sequences: a family, a flag or a profession written as several code points joined by U+200D or paired as regional indicators, a skin tone, and the text and emoji presentation selectors need GSUB's ligatures to become one glyph, and are drawn one code point at a time until then; COLR version 1 (gradients, transforms), SVG glyphs, and sbix graphics that are not PNG (JPEG, TIFF, a `dupe` of another glyph's) are not read; a page's own `@font-face` emoji font yields to a colour face the machine has.
 
 ## Media
 
