@@ -6,7 +6,12 @@ Themes are data, not code. Every color, size, type size and timing of the window
 
 - `themes/default.json` beside the executable, else in its parent directory
 - `--theme <file.json>` on the command line
+- The theme last chosen from the command palette, kept as `settings.json` in the profile folder (`{"theme": "<file>"}`, see [[Running Sashfold]]) and read before the window opens
 - Every token has a built-in default; a missing or malformed token falls back to it, and each problem is named
+
+## The presets
+
+Four more themes ship beside the default, each a plain theme file that overrides only the colors it changes: `light.json` (Sashfold Light), `nord.json` (Nord), `solarized-dark.json` (Solarized Dark) and `high-contrast.json` (High Contrast, with a two-pixel border). Every `.json` in the folder beside the shipped theme that parses clean and names itself is offered by the command palette (`Ctrl+Shift+P`, then `Theme:`) — drop your own file in, and it is on the list under the name it gives itself. Choosing one puts it on at once, the window follows that file from then on (edit it and the chrome follows), and the choice is kept for the next start. A theme is one file: post it anywhere, and anyone can drop it beside theirs.
 
 ## The tokens
 
