@@ -83,12 +83,16 @@ The suite's *scripted* tests — each file a page (or a `.any.js` / `.window.js`
 |---|---|
 | `--only <substring>` | Run the matching tests only (the baseline is not enforced) |
 | `--print N` | Print up to N unreported files and failing subtests |
+| `--messages N` | The N failure messages that recur most across the suite — the missing piece worth the most subtests is at the top |
+| `--files N` | The N files failing the most subtests, each with its most common message — where one missing piece stops a whole file |
 | `--jobs N` | Run N tests at a time |
-| `--update` | Re-bless the baseline |
+| `--hang <seconds>` | A watchdog: a test running past this is named and the run aborts — a hang in the engine's own code, which no script deadline can stop |
+| `--update` | Re-bless the baseline. It **refuses** when a listed subtest no longer passes, naming each; `--accept-losses` lets them go, by name of the flag — a bless never drops a pass unread |
 | `--json <file>`, `--html <file>` | Write the per-directory table (`docs/wpt-harness.json`, `docs/wpt-harness.html`) |
-| `SASHFOLD_WPT_TRACE=1` | Print each test as it starts and its console, to find a hang |
+| `SASHFOLD_WPT_TRACE=1` | Print each test as it starts and ends, and its console, to find a hang |
+| `SASHFOLD_WPT_TRACE=2` | That, and the event loop: every script and fetch served, timer set and fired, task run, frame opened, closed or navigated, navigation asked, message delivered — why a test waits |
 
-The ten slowest tests are printed after the table: a test at the deadline is a hang to look at.
+The ten slowest tests are printed after the table: a test at the deadline is a hang to look at. The reference-test runner's `--update` refuses losses the same way.
 
 ## Fuzzing
 
