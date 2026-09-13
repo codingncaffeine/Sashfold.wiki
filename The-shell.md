@@ -6,6 +6,7 @@ The browser around the engine. It is one OS-free component — tabs, history, th
 
 - **Tabs** — open, close, switch; each keeps its own document, scroll position, controls, selection and find state.
 - **History** — Back and Forward keep each page's bytes, so going back never refetches.
+- **Session restore** — the window writes the session — every tab, each entry of its history with its title and scroll position, which entry each tab is on and which tab is active — to `session.json` in the profile folder (`--profile <dir>`, else the platform's configuration directory; see [[Running Sashfold]]) whenever it changes, at most once a second and once more on the way out, whole or not at all, so a crash costs a second of it at most. The next start brings the tabs back with their titles and fetches a page the first time its tab is shown (the active one at once), never every tab at start; a URL on the command line opens beside them.
 - **The address bar** — a caret, selection, Ctrl+A/C/V; a typed host is tried over `https` first (see [[Networking]]); a typed non-URL opens an internal page, never a search engine.
 - **Links** — hit-tested through the element pointers on text runs and picture boxes; fragment links scroll to their target.
 - **Internal pages** — `about:sashfold`, the error page, the certificate-error page (no override), a plain-text page for text types, an unsupported-content page for the rest, and `view-source:`.
