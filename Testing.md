@@ -17,6 +17,7 @@ The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `
 | WPT `urltestdata` | 893 / 893 | The same |
 | Unicode `BidiCharacterTest` | 91,707 / 91,707 | Every case must pass |
 | Unicode `BidiTest` | 770,241 / 770,241 | The same |
+| Unicode `LineBreakTest` | 16,672 / 16,672 | The same |
 | WPT CSS reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
 
 ## Reference tests
@@ -29,17 +30,19 @@ Every page it renders is also walked for the faults a picture cannot show: an el
 
 `tests/shell/*.script` drive the headless shell (see [[Scripting the shell]]); their chrome screenshots are goldens too, compared the same way. `live.script` needs the network and is run by hand.
 
-## The Unicode bidi conformance files
+## The Unicode conformance files
 
-The two files the Unicode Consortium publishes for the bidirectional
-algorithm — one naming characters, one naming classes — come to 15 MB, so
-they are fetched rather than committed, at the version pinned in
-`tests/ucd/VERSION`. With no checkout the bidi test runs its hand-written
-cases alone and says so; CI fetches them and runs everything.
+The files the Unicode Consortium publishes for the bidirectional
+algorithm — one naming characters, one naming classes — and for line
+breaking come to 25 MB with the data files, so they are fetched rather
+than committed, at the version pinned in `tests/ucd/VERSION`. With no
+checkout the bidi and line-break tests run their hand-written cases alone
+and say so; CI fetches them and runs everything.
 
 ```
 bash tools/ucd-fetch.sh                      # the data files at tests/ucd/VERSION
 build/tests/test_bidi ucd/BidiCharacterTest.txt ucd/BidiTest.txt
+build/tests/test_line_break ucd/LineBreakTest.txt
 ```
 
 The same checkout is what `tools/gen-unicode.cpp` reads to regenerate the
