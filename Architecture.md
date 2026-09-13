@@ -13,7 +13,7 @@ src/layout     block, inline, float, flex, grid, table and positioned layout
 src/paint      the painter
 src/svg        the SVG subset: paths, shapes, gradients, clips, text, and its own rasterizer
 src/text       TrueType and CFF, the rasterizer, the font manager, Sashfold Mono
-src/net        URLs and IDNA, HTTP/1.1, connections, the cache, cookies, the content-blocking lists
+src/net        URLs and IDNA, HTTP/1.1, connections, the cache, cookies, the content-blocking lists, Content Security Policy
 src/platform   the seam: window, input, clipboard, sockets, TLS, font dirs
 src/ui         the browser core, forms, reader mode, downloads, script replay
 src/js         the JavaScript engine (see below)
