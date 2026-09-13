@@ -38,7 +38,7 @@ Matching is indexed: rules are bucketed by the rightmost compound's id, class or
 
 ## Web fonts
 
-`@font-face` with TrueType sources (`format("truetype")`, `format("opentype")`, `format("woff")`, or an unlabeled source that is not WOFF2, EOT or SVG): the file is fetched through the page's session, unwrapped when it is a WOFF, parsed by the TrueType reader, and answers ahead of the machine's fonts for its family, weight, stretch and slant. WOFF2 is not written yet.
+`@font-face` with TrueType sources (`format("truetype")`, `format("opentype")`, `format("woff")`, `format("woff2")`, or an unlabeled source that is not EOT or SVG): the file is fetched through the page's session, unwrapped when it is a WOFF or a WOFF2 (the glyph outlines, their offsets and the horizontal metrics rebuilt from the forms WOFF2 transforms them into), parsed by the TrueType reader, and answers ahead of the machine's fonts for its family, weight, stretch and slant.
 
 The descriptors a face is matched by: `font-weight` and `font-stretch`, each a value or a range, and `font-style`; `unicode-range` keeps a face to its code points, so a family declared in several pieces answers character by character. Matching follows css-fonts-4 §5.2 — stretch first, then style, then weight, the nearer side of the wanted value before the farther — and a page face is tried ahead of the machine's for its family. The first available font of a stack is the first face whose unicode-range has the space in it; line metrics and the `ex` and `ch` units come from it, and a line whose glyphs fall back to other faces takes their ascent and descent into `line-height: normal`.
 

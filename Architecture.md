@@ -5,7 +5,7 @@ Sashfold is one engine in one repository: every stage between a byte of HTML arr
 ## The shape of the source
 
 ```
-src/core       bitmaps, PNG, GIF, JPEG, BMP and ICO, inflate, JSON, Unicode tables, bidi
+src/core       bitmaps, PNG, GIF, JPEG, BMP and ICO, inflate, brotli, JSON, Unicode tables, bidi
 src/html       encoding sniffing, the tokenizer, the tree builder
 src/dom        the document tree
 src/css        tokenizer, parser, selectors, stylesheets, the style resolver
