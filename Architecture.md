@@ -15,7 +15,7 @@ src/svg        the SVG subset: paths, shapes, gradients, clips, text, and its ow
 src/text       TrueType and CFF, the rasterizer, the font manager, Sashfold Mono
 src/net        URLs and IDNA, HTTP/1.1, connections, the cache, cookies, the content-blocking lists, Content Security Policy
 src/platform   the seam: window, input, clipboard, sockets, TLS, font dirs
-src/ui         the browser core, forms, reader mode, downloads, script replay
+src/ui         the browser core, frames, forms, reader mode, downloads, script replay
 src/js         the JavaScript engine (see below)
 src/bindings   the page's realm: the DOM as scripts see it, events, timers, the window; generated/ from idl/
 idl            the WebIDL the bindings generator reads (tools/gen-bindings.cpp)
