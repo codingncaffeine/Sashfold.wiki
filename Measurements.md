@@ -11,7 +11,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
 | WPT CSS reference tests | **9409 / 14616** (64.4%) |
-| WPT testharness tests, by subtest | **16773 / 26154** (64.1%) over 1,226 test files |
+| WPT testharness tests, by subtest | **16828 / 26275** (64.0%) over 1,260 test files |
 | test262, the ECMAScript conformance suite | **40358 / 41791** (96.6%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly by the Windows build and by the Linux build, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [sashfold100/linux](https://sashfold.com/sashfold100/linux/) |
@@ -24,7 +24,7 @@ The Web Platform Tests' CSS *reference tests* are the tests that need no scripti
 
 ## The WPT testharness tests
 
-The suite's *scripted* tests: each file a page that loads `testharness.js` and asserts, subtest by subtest, what the DOM, the window and the event loop do. Sashfold scores fourteen directories — `dom/nodes`, `dom/events`, `dom/ranges`, `html/browsers/the-window-object`, `html/browsers/windows`, `html/browsers/origin`, `html/semantics/embedded-content/the-iframe-element`, `html/webappapis/scripting`, `html/webappapis/structured-clone`, `html/webappapis/timers`, `html/webappapis/microtask-queuing`, `html/infrastructure`, `html/syntax/parsing`, `url` — every test loaded by Sashfold itself from the suite's own files, its scripts run and its event loop pumped until the harness reports; the verdicts are the harness's own. The unit counted is the subtest, as the suite's dashboards count them; a file whose harness never reports contributes none, and the table says how many did. Every host of the suite is served from the same checkout, nothing touches the network, and no server-side handler runs. [[Testing]] has the runner.
+The suite's *scripted* tests: each file a page that loads `testharness.js` and asserts, subtest by subtest, what the DOM, the window and the event loop do. Sashfold scores seventeen directories — `dom/nodes`, `dom/events`, `dom/ranges`, `html/browsers/the-window-object`, `html/browsers/windows`, `html/browsers/origin`, `html/semantics/embedded-content/the-iframe-element`, `the-frame-element`, `the-object-element`, `the-embed-element`, `html/webappapis/scripting`, `html/webappapis/structured-clone`, `html/webappapis/timers`, `html/webappapis/microtask-queuing`, `html/infrastructure`, `html/syntax/parsing`, `url` — every test loaded by Sashfold itself from the suite's own files, its scripts run and its event loop pumped until the harness reports; the verdicts are the harness's own. The unit counted is the subtest, as the suite's dashboards count them; a file whose harness never reports contributes none, and the table says how many did. Every host of the suite is served from the same checkout, nothing touches the network, and no server-side handler runs. [[Testing]] has the runner.
 
 - The per-directory table is at [sashfold.com/wpt-harness.html](https://sashfold.com/wpt-harness.html), regenerated with every change.
 - `tests/wpt/passing.txt` names every passing test; CI fails when a listed test stops passing.
