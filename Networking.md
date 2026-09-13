@@ -26,7 +26,7 @@ An RFC 6265 cookie jar with **third-party cookies blocked by default**: a reques
 
 ## The cache
 
-A session cache that honors only explicit freshness: `max-age`, `Expires` and `Age`; `no-store` and `no-cache` skip it; `Vary` is honored for `Accept`, `Accept-Encoding` and `User-Agent` and refuses anything else; `Set-Cookie` is never replayed from a hit. Lookup happens per hop of a redirect chain; 8 MB per entry, 64 MB in all.
+An RFC 9111 cache. A stored response is served while it is fresh: by its `max-age` (less `Age`) or `Expires`, else — for a 200 that carries a `Last-Modified` and says nothing else — for a tenth of the time since it was last modified, a week at most. A stale copy that carries an `ETag` or `Last-Modified` is revalidated: the request goes out with `If-None-Match` or `If-Modified-Since`, and a `304` renews the stored copy in place with the headers that came back, its body never sent again; a `200` replaces it. `no-store` is honoured absolutely, `no-cache` stores but never serves without asking the origin, `private` stores (this is a private cache); `Vary` is honored for `Accept`, `Accept-Encoding` and `User-Agent` and refuses anything else; `Set-Cookie` is never replayed from a hit. Lookup happens per hop of a redirect chain. The entries live in memory (8 MB per entry, 64 MB in all) and, in the window, in the profile's `cache/` folder as well — a file of headers and a file of body per entry, read back at the next start with the bodies loaded as they are asked for, 256 MB in all, the oldest leaving first.
 
 ## Other schemes
 
