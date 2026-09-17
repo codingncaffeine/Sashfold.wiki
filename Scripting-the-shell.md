@@ -65,6 +65,11 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-hints <n>` | The number of link-hint labels showing |
 | `assert-inspected <tag#id.class>` | The inspected element |
 | `assert-golden <png>` | The frame's bytes equal the file; `--update-goldens` blesses |
+| `mark` | Records the restyle, relayout and paint counters as they stand; the assertions below read what changed since (the counters themselves are read, never set) |
+| `assert-restyles <n>` | The number of restyles since the last `mark` |
+| `assert-relayouts <n>` | The number of relayouts since the last `mark` |
+| `assert-paints <n>` | The number of frames painted since the last `mark` |
+| `assert-pictures <n>` | The number of the page's pictures decoded so far |
 
 ## Output
 

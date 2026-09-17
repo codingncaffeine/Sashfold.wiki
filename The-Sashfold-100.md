@@ -25,6 +25,10 @@ Every night Sashfold renders a hundred pages of the live web and publishes every
 
 For every row: the picture (cut at 2400 px, with a thumbnail), the status, the time from request to pixels, the page's height, its stylesheets, pictures and fonts with their failures, the connections used, whether a bad certificate was refused — and **what the page's stylesheets ask for that Sashfold does not do yet**, counted across the hundred. That table, ranked by pages asking and by declarations, is the order the engine work goes in. A page's scripts run for three seconds of virtual time before the picture is taken; a page that still arrives blank is shown blank.
 
+## Where the seconds go
+
+Beside the pictures, the dashboard carries a table of where the time in each row went: name lookup, connect, the TLS handshake, the wait for a first byte, the rest of the body, and the engine's own style, layout and paint — each step's median page and its share of the hundred's sum, with the ten slowest pages named. The same numbers are written as `census.tsv` next to `index.html`, and `tools/perf-census.sh <out> [--top N] [--by <column>]` ranks them from the command line. On one machine on 2026-09-16, 87 of the hundred loaded: a median of 2961 ms to pixels, 2154 ms of it network (71%) and 1592 ms of that the wait for a first byte alone (50.5% of everything), with TLS handshakes at 238 ms; the engine's own median was 459 ms. The dashboard's own figures come from the runners and move as the corpus and the engine do.
+
 ## How it runs
 
 - `.github/workflows/pages.yml` renders the corpus on a Windows runner and on a Linux runner every night at 04:17 UTC, on every push to main, and on request, then deploys the site with both sets of pictures. The Windows build's HTTPS goes through the platform's secure channel, the Linux build's through the engine's own TLS client, so a page that one loads and the other does not shows as such. Nothing rendered is committed.

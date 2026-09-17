@@ -26,6 +26,15 @@ On Linux the window is a Wayland client spoken directly over the compositor's so
 
 `SASHFOLD_WAYLAND_DEBUG=1` prints what the compositor offered and what was bound, every configure, the keymap's parse and each key and present, and writes the keymap it received to `$XDG_RUNTIME_DIR/sashfold-keymap.xkb` for a keymap the parser refuses.
 
+## Testing the window without a display
+
+`--exit-after <ms>` closes the window on its own after that many milliseconds, and `--timings <file.json>` writes what it saw on the way: when the start page was first presented, when nothing was left to load, the cost of every present, and the same shell counters and network account `--bench` reports. Paired with a headless Wayland compositor this drives the real window, decorations, presents and all, unattended:
+
+```
+weston --backend=headless --socket=sashfold-test --no-config --idle-time=0 &
+WAYLAND_DISPLAY=sashfold-test sashfold <url> --profile <dir> --exit-after 6000 --timings out.json
+```
+
 ## Headless modes
 
 Every mode below runs without a window, on every OS the engine builds on.
@@ -46,13 +55,13 @@ Lays the page out (a local file or a live URL, through the same session logic as
 | `--report out.json` | Write a JSON account of the load: status, final URL, title, timings per stage, page height, text runs, stylesheets, pictures and fonts with their failures, connections, and what the page's stylesheets ask for that the engine does not do |
 | `--dump-layout` | Print every laid-out box and text run with its position, size and baseline — the instrument for a layout question |
 
-### `--bench` — where the time goes
+### `--bench` — a whole run, timed
 
 ```
-sashfold --bench page.html [--runs N] [--width N]
+sashfold --bench page.html [--runs N] [--width N] [--height N] [--report out.json]
 ```
 
-Times parse, stylesheets, style, layout and paint over several runs, prints rule and image counts, and a network line (page, sheets and images on the first run; connections opened, reused and retried).
+Runs a whole page the way the window would (1100×800 by default): time to first paint, time to pixels once the page's scripts have had their three seconds of virtual time, twenty wheel notches each timed for its frame and its paint, the resident set before and after, and the same shell counters and network account `--render --report` writes (see [[Scripting the shell]] and [[The Sashfold 100]]). Over several `--runs` it prints medians, and `--report out.json` writes them as one file.
 
 ### `--script` — drive the shell from a text file
 
@@ -79,6 +88,7 @@ Replays commands against the shell and checks its assertions; this is how the sh
 bash tools/sashfold100.sh build/sashfold out/          # render the hundred and write the dashboard into out/
 bash tools/wpt-fetch.sh                                # fetch the Web Platform Tests checkout, then:
 build/tests/wpt_reftest wpt tests/wpt/directories.txt tests/wpt/passing.txt
+bash tools/perf-census.sh out/ [--top N] [--by <column>]  # rank where the seconds go, from the same out/
 ```
 
 See [[The Sashfold 100]] and [[Testing]] for what each does and their flags.
