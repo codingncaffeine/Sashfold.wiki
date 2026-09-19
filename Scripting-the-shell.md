@@ -48,6 +48,8 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-text-input on\|off` | Whether a field has a caret an input method would be told about |
 | `window-controls on\|off` | The frame is the shell's to draw, as on a compositor without server-side decorations |
 | `assert-window-request <what>` | What the last press asked of the window, and takes it: `none`, `move`, `minimize`, `maximize`, `close`, or `resize-<edge>` (`top`, `bottom-right`, …) |
+| `window-active on\|off` | Whether the window is the one in front, as the system says when another takes its place |
+| `assert-theme-problem none\|<text>` | What the theme in use could not put on — a picture it names that is not there — holds the text, or is nothing |
 | `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12`, `menu`, `shift+f10` |
 | `drag <x1> <y1> <x2> <y2>` | Press, move, release the left button |
 | `focus <name>` | Focus the first form control with that name |
