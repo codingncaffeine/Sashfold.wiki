@@ -39,7 +39,7 @@ Three more of the same kind: `button-active-background` (from `button-hover-back
 
 **Metrics** — `tab-strip-height`, `tab-height`, `tab-max-width`, `tab-min-width`, `tab-corner-radius`, `tab-gap`, `toolbar-height`, `address-height`, `address-corner-radius`, `button-size`, `button-corner-radius`, `padding`, `border-width`, `status-height`, `find-height`, `devtools-height`, `scroll-step`, `tab-icon-size`
 
-**Type** — `font-size`, `tab-font-size`, `status-font-size`
+**Type** — `font-size`, `tab-font-size`, `status-font-size`, and `font-family`: the face the chrome's words are set in, a list of families as CSS writes one (`"Inter, 'Noto Sans', sans-serif"`), the first the machine has being the one used. Unsaid, it is the machine's own interface face, then its sans-serif. The words are measured and kerned by that face — a title is cut where it no longer fits, a caret stands where the words before it end — and whatever the face lacks comes from the next family, then from the built-in face. The fonts a page brings along are never used, whatever name they go by.
 
 **Timings** — `tab-hover`, `tab-switch`
 
