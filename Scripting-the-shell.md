@@ -50,6 +50,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-window-request <what>` | What the last press asked of the window, and takes it: `none`, `move`, `minimize`, `maximize`, `close`, or `resize-<edge>` (`top`, `bottom-right`, …) |
 | `window-active on\|off` | Whether the window is the one in front, as the system says when another takes its place |
 | `assert-theme-problem none\|<text>` | What the theme in use could not put on — a picture it names that is not there — holds the text, or is nothing |
+| `import-theme <path>` | A Firefox or Chrome theme — its folder, its `.xpi`, its `.crx`, named relative to the script — converted and put on, as one dropped into the profile's themes folder is |
 | `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12`, `menu`, `shift+f10` |
 | `drag <x1> <y1> <x2> <y2>` | Press, move, release the left button |
 | `focus <name>` | Focus the first form control with that name |

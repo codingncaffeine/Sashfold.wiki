@@ -79,6 +79,7 @@ Replays commands against the shell and checks its assertions; this is how the sh
 | `--dump-dom <file.html>` | Parse the file and print the document tree |
 | `--font-info <file.ttf\|file.ttc>` | Describe a font file as the TrueType reader sees it |
 | `--font-list` | List the fonts the font manager catalogued, and how long the scan took |
+| `--import-theme <folder\|manifest.json\|file.xpi\|file.crx\|file.zip> [-o <dir>]` | Convert a Firefox or Chrome theme into a theme of ours, in `-o`'s folder or the profile's `themes` folder; prints the theme file's path, and on stderr what could not be carried over (see [[Themes]]) |
 | `--font-sampler <out.png> [--font <file.ttf>]` | Draw a QA sheet of a face (Sashfold Mono by default) |
 | `--smoke [-o out.png]` | Render the painter's smoke scene |
 
