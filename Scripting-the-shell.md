@@ -64,7 +64,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `assert-url <url>`, `assert-address <text>`, `assert-title <text>` | The current page |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
-| `assert-status <text>` | The status bar |
+| `assert-status <text>` | What the shell has to say — where a link leads, a notice, `Done` — whether or not it is showing: `Done` is never shown |
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
 | `assert-box-scroll <x> <y> <dx> <dy>` | How far the box that scrolls under that window point has moved its content |
 | `assert-pixel <x> <y> <#rrggbb>` | One pixel of the frame |
