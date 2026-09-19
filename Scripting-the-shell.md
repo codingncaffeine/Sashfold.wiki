@@ -19,7 +19,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `open <url\|path>` | Navigate; a bare path becomes a `file:` URL |
 | `navigate <typed>` | Address-bar semantics (https-first for a bare host) |
 | `back`, `forward`, `reload` | History |
-| `new-tab`, `close-tab [n]`, `select-tab <n>` | Tabs |
+| `new-tab`, `close-tab [n]`, `select-tab <n>`, `duplicate-tab [n]` | Tabs; `key ctrl+shift+t` brings the tab closed last back |
 | `resize <w> <h>` | Resize the window (device px) |
 | `scale <factor>` | The display's device px per CSS px from here on, as a window on a scaled display reports it: the chrome and the pages draw at the factor, scripts see it as `devicePixelRatio` |
 | `tick` | Let queued work run |
@@ -31,7 +31,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `click <x> <y>`, `middle-click <x> <y>` | A click at window coordinates |
 | `click-text <text>` | Click the center of the first run containing the text (one run: a single word is safest) |
-| `ctrl-click-text <text>` | The same with Ctrl held: a link opens in a tab of its own |
+| `ctrl-click-text <text>`, `ctrl-shift-click-text <text>` | The same with Ctrl held: a link opens in a tab of its own, behind the page; with Shift as well, in front of it |
 | `right-click <x> <y>`, `right-click-text <text>` | A right click: the menu of what is there |
 | `shift-right-click <x> <y>`, `shift-right-click-text <text>` | The same with Shift held: the shell's menu whatever the page says |
 | `right-click-tab <index>`, `right-click-address`, `main-menu` | A right click on that tab or on the address bar; a click on the main menu's button |
@@ -66,6 +66,8 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
 | `assert-status <text>` | What the shell has to say — where a link leads, a notice, `Done` — whether or not it is showing: `Done` is never shown |
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
+| `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets |
+| `assert-closed-tabs <n>` | How many closed tabs could come back |
 | `assert-box-scroll <x> <y> <dx> <dy>` | How far the box that scrolls under that window point has moved its content |
 | `assert-pixel <x> <y> <#rrggbb>` | One pixel of the frame |
 | `assert-focus address\|page` | Where keyboard focus is |
