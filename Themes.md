@@ -31,7 +31,7 @@ A window that is not the one in front may wear another frame: `chrome-background
 
 **Timings** — `tab-hover`, `tab-switch`
 
-**New tab** (`"new-tab": { … }`) — `backgrounds`, a folder of pictures (PNG, JPEG, GIF or BMP) written relative to the theme file, which the new-tab page rotates through in name order; `rotate`, how long each picture stays before the next fades in, in milliseconds (0 never rotates; 20000 by default). A theme that names no folder gets a gradient of its own colors.
+**New tab** (`"new-tab": { … }`) — `backgrounds`, a folder of pictures (PNG, JPEG, GIF or BMP) written relative to the theme file, which the new-tab page rotates through in name order; `rotate`, how long each picture stays before the next fades in, in milliseconds (0 never rotates; 20000 by default). A theme that names no folder gets a gradient of its own colors. The page's colors are the chrome's unless the theme names them here: `background` and `text` — a browser theme's `ntp_background` and `ntp_text` — with `text-muted` for the date and `background-end` for the gradient's far end. Unnamed, the page runs from `chrome-background` towards the accent in `chrome-text` and `chrome-text-muted`, as it always has; a `background` named alone is that color flat, as those browsers show theirs, and naming both ends gives the gradient between them. A new-tab page that is open when another theme is put on is made again in that theme's colors.
 
 **Pictures** (`"images": { … }`) — `frame`, `toolbar` and `tab-background`: pictures laid over the chrome (PNG, JPEG, GIF, BMP or SVG), each written relative to the theme file. A surface takes one picture or a list of them, front to back, and a picture is its path alone or an object:
 
