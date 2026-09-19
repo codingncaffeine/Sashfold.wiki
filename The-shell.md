@@ -1,6 +1,6 @@
 # The shell
 
-The browser around the engine. It is one OS-free component — tabs, history, the address bar, hit-testing, scrolling, forms, selection, find, reader mode, link hints and devtools — painted through the theme's tokens ([[Themes]]) and driven either by a window or by a script ([[Scripting the shell]]). The Win32 window blits the shell's frame and feeds it input; the same shell runs headless in CI on all three OSes.
+The browser around the engine. It is one OS-free component — tabs, history, the address bar, menus, hit-testing, scrolling, forms, selection, find, reader mode, link hints and devtools — painted through the theme's tokens ([[Themes]]) and driven either by a window or by a script ([[Scripting the shell]]). The Win32 window blits the shell's frame and feeds it input; the same shell runs headless in CI on all three OSes.
 
 ## Browsing
 
@@ -11,12 +11,33 @@ The browser around the engine. It is one OS-free component — tabs, history, th
 - **The profile** — `--profile <dir>` (see [[Running Sashfold]]) holds `cookies.txt` (the default container's jar in the Netscape format curl and wget read, `cookies-<name>.txt` for each container's), `storage.json` (every page's localStorage, per container and origin — a page's storage outlives the page), `containers.json` and `session.json`, each written back whenever what it holds changes, at most once a second and once more on the way out, whole or not at all.
 - **Session restore** — the window writes the session — every tab, each entry of its history with its title and scroll position, which entry each tab is on and which tab is active — to `session.json` in the profile folder (`--profile <dir>`, else the platform's configuration directory; see [[Running Sashfold]]) whenever it changes, at most once a second and once more on the way out, whole or not at all, so a crash costs a second of it at most. The next start brings the tabs back with their titles and fetches a page the first time its tab is shown (the active one at once), never every tab at start; a URL on the command line opens beside them.
 - **The address bar** — a caret, selection, Ctrl+A/C/V; a typed host is tried over `https` first (see [[Networking]]); a typed non-URL opens an internal page, never a search engine.
-- **Links** — hit-tested through the element pointers on text runs and picture boxes; fragment links scroll to their target.
+- **Links** — hit-tested through the element pointers on text runs and picture boxes; fragment links scroll to their target. A middle click, or a click with Ctrl held, opens a link in a tab of its own; a page hears the keys held with a click (`ctrlKey`, `shiftKey`, `altKey`).
 - **Internal pages** — `about:sashfold`, the error page, the certificate-error page (no override), a plain-text page for text types, an unsupported-content page for the rest, and `view-source:`.
 - **The new-tab page** — `about:newtab`, where a new tab opens with the address bar empty and focused: a clock, a greeting by the hour and the date, over a gradient of the theme's colors or over the theme's own pictures. A theme names a folder beside itself (`new-tab.backgrounds`, see [[Themes]]); each new tab opens on the next picture in name order, and the page fades to the next one every `new-tab.rotate` milliseconds. The clock ticks on the page's own timers from the minute it opened. Nothing on it touches the network.
 - **A page's icon** — the last `<link rel=icon>`, else `/favicon.ico`, fetched through the page's own loader, decoded (ICO, PNG, GIF, JPEG or BMP) and drawn in the tab before the title.
 - **Content blocking** — every request the shell makes is judged first by the lists in the blocklists folder (`--blocklists <dir>`, else `blocklists/` beside the executable or its parent; see [[Security defaults]]): filter lists in the Adblock Plus syntax EasyList is written in refuse what pages request and hide, through a stylesheet added after the page's own, the elements their `##` rules name for the site (the `#@#` exceptions lift them; the procedural and scriptlet forms are read past), and lists of phishing and malware sites keep the shell off those sites as pages too, with a page saying which list and which line. A refused request costs no connection; no lookup leaves the machine. The lists judge every redirect hop as well, and beside them each page's own Content Security Policy judges what the page fetches, runs and applies ([[Security defaults]]); a form whose target the policy refuses says so in the status line.
 - **Scrolling** — the wheel, Page Up/Down, Home/End, the arrow keys, for the page and for any box that scrolls (see below).
+
+## Menus
+
+A right click opens the menu of what it landed on, and what is there decides the items, group by group:
+
+- **a link** — open it in a new tab, or in a new tab of any container (a submenu), and copy its address; for a link that is not an address to go to (`javascript:`, `mailto:`) the two that open it are dimmed;
+- **a picture** — open it in a new tab, copy its address (the source the page chose from its `srcset`), and save it to the downloads folder as a download is saved, with the extension its bytes call for when its name has none;
+- **a selection** — Copy;
+- **a field** — the click puts the caret in it, and Paste types the clipboard there. Cut and Copy are shown and cannot be chosen yet: a field has a caret and no selection of its own;
+- **the page**, when none of those is under the pointer — Back, Forward, Reload, Select all, View page source;
+- and **Inspect** last in every one, which opens the developer tools on the element under the pointer.
+
+The page hears the click first — `mousedown`, then `contextmenu`, in the frame's own document when the click is inside a frame — and a page that prevents the default keeps the shell's menu away, which is how a web application puts up a menu of its own. Shift with the click shows the shell's menu regardless.
+
+**A tab's** menu opens a new tab, reloads that tab, closes it, closes the others, or closes those to its right. **The address bar's** has Cut, Copy, Paste, Paste and go, and Select all. **The main menu** hangs from the button at the toolbar's right end: a new tab, a new tab in any container, find in page, reader mode, the themes with the one in use checked, the command palette, the developer tools, the page's source, the about page, and Quit.
+
+Menus are drawn by the shell like the rest of the chrome, from the theme's `popup-` tokens ([[Themes]]), and stay inside the window. A menu opens with its corner at the pointer, on the pointer's other side where the window leaves no room; a submenu opens beside its item on whichever side has room, and on neither, against the window's edge on the roomier side. An item that cannot be chosen is dimmed, one that is on carries a check mark, one with a submenu an arrow, and the keys that do the same are written at the right.
+
+An open menu holds the pointer and the keyboard. The pointer highlights the item it is over and opens that item's submenu — a move that heads for an open submenu across the rows between leaves it open. A press on an item chooses it; so does letting go of the button that opened the menu, after a slide to the item. A press anywhere else closes the menus and does nothing more, and the wheel moves nothing meanwhile. The Menu key or Shift+F10 opens the menu of whatever has the focus — the address bar, a field, else the page; Up and Down move along it past what cannot be chosen and wrap, Home and End go to its ends, Right opens a submenu and Left closes it, a letter goes to the next item that begins with it, Enter chooses, and Escape closes the innermost menu.
+
+Beside the menus: `Ctrl+U` shows the page's source, `Ctrl+X` cuts the address bar's text, and `Ctrl+Shift+Q` quits.
 
 ## Boxes that scroll
 

@@ -31,6 +31,14 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `click <x> <y>`, `middle-click <x> <y>` | A click at window coordinates |
 | `click-text <text>` | Click the center of the first run containing the text (one run: a single word is safest) |
+| `ctrl-click-text <text>` | The same with Ctrl held: a link opens in a tab of its own |
+| `right-click <x> <y>`, `right-click-text <text>` | A right click: the menu of what is there |
+| `shift-right-click <x> <y>`, `shift-right-click-text <text>` | The same with Shift held: the shell's menu whatever the page says |
+| `right-click-tab <index>`, `right-click-address`, `main-menu` | A right click on that tab or on the address bar; a click on the main menu's button |
+| `menu <label>` | Choose that item of the open menus, the innermost first: it runs, or its submenu opens |
+| `menu-hover <level> <row>`, `menu-click <level> <row>` | The pointer over, or a press on, that row of that open menu (the outermost is 0; a separator is a row) |
+| `press <x> <y> [<button>]`, `release [<button>]` | The two halves of a click, for a button held while the pointer moves (1 left, 2 middle, 3 right); the release lands where the pointer was last moved |
+| `set-clipboard <text>` | Put text on the clipboard, which a script keeps private to the process |
 | `move <x> <y>` | Hover |
 | `wheel <notches>` | Scroll the content (positive rolls up) |
 | `wheel-at <x> <y> <notches>` | The same, over one window point — the box under it takes it if it can |
@@ -40,7 +48,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-text-input on\|off` | Whether a field has a caret an input method would be told about |
 | `window-controls on\|off` | The frame is the shell's to draw, as on a compositor without server-side decorations |
 | `assert-window-request <what>` | What the last press asked of the window, and takes it: `none`, `move`, `minimize`, `maximize`, `close`, or `resize-<edge>` (`top`, `bottom-right`, …) |
-| `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12` |
+| `key <chord>` | A key, e.g. `Enter`, `Escape`, `ctrl+l`, `alt+left`, `ctrl+shift+tab`, `f12`, `menu`, `shift+f10` |
 | `drag <x1> <y1> <x2> <y2>` | Press, move, release the left button |
 | `focus <name>` | Focus the first form control with that name |
 | `select-text <text>` | Select the first run's occurrence of the text |
@@ -63,6 +71,9 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-selection <text>` | The selected text (one line) |
 | `assert-find <text>` | The find bar's count: `3 of 12`, `No matches`, `""` when closed |
 | `assert-hints <n>` | The number of link-hint labels showing |
+| `assert-menu <items>` | The innermost open menu, its items joined by ` \| `: a separator is `-`, an item that cannot be chosen is in parentheses, a checked one follows `*`, one with a submenu precedes ` >`; nothing when no menu is open |
+| `assert-menus <n>` | How many menus are open, submenus counted |
+| `assert-clipboard <text>` | What the clipboard holds |
 | `assert-inspected <tag#id.class>` | The inspected element |
 | `assert-golden <png>` | The frame's bytes equal the file; `--update-goldens` blesses |
 | `mark` | Records the restyle, relayout and paint counters as they stand; the assertions below read what changed since (the counters themselves are read, never set) |
