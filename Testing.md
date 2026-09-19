@@ -31,6 +31,8 @@ Every page it renders is also walked for the faults a picture cannot show: an el
 
 `tests/shell/*.script` drive the headless shell (see [[Scripting the shell]]); their chrome screenshots are goldens too, compared the same way. `live.script` needs the network and is run by hand.
 
+**Planted-fault controls.** A script that passes says the chrome is right only if it would have failed were the chrome wrong. Beside a script, `tests/shell/<name>.controls` lists faults to plant in the source — a perl substitution each, which must land exactly once — and for each the script lines that must then fail, those and no others. `tools/shell-controls.sh` plants them one at a time, builds, runs the script and compares: a control matches, or is reported as what went wrong — the plant landing nowhere, the planted tree not building, the script passing, other lines failing. The source is put back after every control, on any exit, and at the start of a run that finds a copy left by one that was killed; `--self-test` proves the runner tells a match, a mismatch and a plant that landed nowhere apart. A control is written before it is run: the lines it must fail are predicted, not read off the output.
+
 ## The Unicode conformance files
 
 The files the Unicode Consortium publishes for the bidirectional
@@ -106,3 +108,5 @@ libFuzzer harnesses under `fuzz/` for the HTML tokenizer and tree builder, the C
 
 - `--dump-layout` on `--render` prints the fragment tree; `--report` writes a JSON account of a load; `--bench` times the phases. See [[Running Sashfold]].
 - `--dump-dom` prints the parsed tree; `--font-info`, `--font-list` and `--font-sampler` show what the font code sees.
+- In a shell script, `print-pixel <x> <y>` says what the frame holds there and `find-pixel <#rrggbb> [<x> <y> <w> <h>]` where the frame is exactly that color: how the one pixel of a glyph its color fully covers is found before an assertion is written, and how a color is shown to be nowhere.
+- `png_diff <before> <after> [--within x y w h]...` says where two pictures differ and whether only where they were meant to; `png_sheet` lays pictures out on one labelled sheet, and `tools/theme-sheet.sh <out.png> <theme>...` feeds it the chrome under each theme given — ours, or a Firefox or Chrome theme — for judging a look by eye, or a before and an after of a change to it.

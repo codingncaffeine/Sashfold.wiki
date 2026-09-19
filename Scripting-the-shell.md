@@ -91,6 +91,8 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `screenshot <path>` | Write the frame as a PNG |
 | `echo <text>` | Print a line |
+| `print-pixel <x> <y>` | Say what the frame holds there; never fails |
+| `find-pixel <#rrggbb> [<x> <y> <w> <h>]` | Say where the frame is exactly that color, in the box or anywhere: the first few places and how many in all; never fails |
 
 ## The scripts in the repository
 
