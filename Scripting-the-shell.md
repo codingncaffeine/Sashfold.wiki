@@ -66,8 +66,9 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
 | `assert-status <text>` | What the shell has to say — where a link leads, a notice, `Done` — whether or not it is showing: `Done` is never shown |
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
-| `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets |
+| `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets, a pinned one with `^` before it |
 | `assert-closed-tabs <n>` | How many closed tabs could come back |
+| `themes-folder` | Gives the shell a themes folder of the reader's own (a temporary one, emptied first), as the window gives it the profile's: a theme the script downloads is then converted and put on |
 | `assert-box-scroll <x> <y> <dx> <dy>` | How far the box that scrolls under that window point has moved its content |
 | `assert-pixel <x> <y> <#rrggbb>` | One pixel of the frame |
 | `assert-focus address\|page` | Where keyboard focus is |
