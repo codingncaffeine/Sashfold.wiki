@@ -68,6 +68,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
 | `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets, a pinned one with `^` before it |
 | `assert-closed-tabs <n>` | How many closed tabs could come back |
+| `themes-gallery <file>` | `about:themes` reads Firefox's themes from this file (named relative to the script, in the shape of the add-ons site's search answer) in the catalogue's place: a script never asks the network |
 | `themes-folder` | Gives the shell a themes folder of the reader's own (a temporary one, emptied first), as the window gives it the profile's: a theme the script downloads is then converted and put on |
 | `assert-box-scroll <x> <y> <dx> <dy>` | How far the box that scrolls under that window point has moved its content |
 | `assert-pixel <x> <y> <#rrggbb>` | One pixel of the frame |
