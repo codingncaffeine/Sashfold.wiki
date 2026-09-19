@@ -55,6 +55,8 @@ The browser is an operating-system-free core (`ui/Browser`) that owns tabs, hist
 
 ## The JavaScript engine
 
+A page's heap runs under a ceiling (`js::Heap::set_limit`; what happens at it is under [[The shell]]), and its collector is scheduled by what the cells say they hold *now*, asked again on a cadence, since a cell grows after it is made.
+
 Sashfold's JavaScript engine lives in `src/js`, under the same rule as everything else: no engine is embedded, and no code is vendored. It runs scripts today, it is scored on test262 ([[Measurements]]), and it is connected to the page through the bindings in `src/bindings`: one realm per document, one wrapper per node cached on the node, the connected tree one root for the collector, and an event loop the host pumps — see [[Scripting]].
 
 What is written:

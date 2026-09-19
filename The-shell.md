@@ -20,6 +20,14 @@ The browser around the engine. It is one OS-free component — tabs, history, th
 - **Content blocking** — every request the shell makes is judged first by the lists in the blocklists folder (`--blocklists <dir>`, else `blocklists/` beside the executable or its parent; see [[Security defaults]]): filter lists in the Adblock Plus syntax EasyList is written in refuse what pages request and hide, through a stylesheet added after the page's own, the elements their `##` rules name for the site (the `#@#` exceptions lift them; the procedural and scriptlet forms are read past), and lists of phishing and malware sites keep the shell off those sites as pages too, with a page saying which list and which line. A refused request costs no connection; no lookup leaves the machine. The lists judge every redirect hop as well, and beside them each page's own Content Security Policy judges what the page fetches, runs and applies ([[Security defaults]]); a form whose target the policy refuses says so in the status line.
 - **Scrolling** — the wheel, Page Up/Down, Home/End, the arrow keys, for the page and for any box that scrolls (see below).
 
+## When a page runs out of memory
+
+One process holds every tab, so a page that allocates without end — its own leak, or a script that misbehaves because something it expects is not written yet — would otherwise stop only at the machine's memory, gigabytes a second, and take the desktop down with it. Two ceilings stand in the way.
+
+**A page's script heap has a ceiling** (`--js-heap-limit`, a quarter of the machine's memory between 512 MB and 4 GB). What counts is what is *live* after a collection — garbage is not the page's fault — and the heap asks its cells their sizes again as it goes (every so many allocations, every so many steps of a script, and whenever a callback returns), because an array grows after it is made. A page found over its ceiling has the running script ended, as a runaway loop is, and no other runs; its console says so once — `out of memory: the page's scripts were stopped, its heap over N MB` — the page stays as it was drawn, and every other tab, and the next page in the same tab, goes on with a heap of its own.
+
+**The process has a ceiling** (`--memory-ceiling`, half the machine's memory between 2 GB and 16 GB) for whatever the first does not see: a thread of its own — the one thread the engine has beside its own — reads the resident set four times a second, and the first time it is over, the window ends at once: a line on stderr (the journal, for a window started from the desktop) saying how much, then the main thread's call stack by function name — which in a runaway *is* the runaway — then `abort`. The session file is at most a second old, so the tabs come back at the next start.
+
 ## Menus
 
 A right click opens the menu of what it landed on, and what is there decides the items, group by group:
