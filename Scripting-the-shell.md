@@ -63,6 +63,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | Command | Checks |
 |---|---|
 | `assert-url <url>`, `assert-address <text>`, `assert-title <text>` | The current page |
+| `assert-address-ends <text>` | The end of the address: a page opened from a file has the machine's own path in front of it |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
 | `assert-status <text>` | What the shell has to say — where a link leads, a notice, `Done` — whether or not it is showing: `Done` is never shown |
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
