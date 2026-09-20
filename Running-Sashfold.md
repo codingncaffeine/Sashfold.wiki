@@ -56,6 +56,7 @@ Lays the page out (a local file or a live URL, through the same session logic as
 | `--max-height N` | Cap the picture's height |
 | `--thumbnail small.png [--thumbnail-width N]` | Also write the viewport's top, scaled down |
 | `--report out.json` | Write a JSON account of the load: status, final URL, title, timings per stage, page height, text runs, stylesheets, pictures and fonts with their failures, connections, and what the page's stylesheets ask for that the engine does not do |
+| `--dump-live-dom <prefix>` | With `--render`: write the document as its scripts left it to `<prefix>.html`, and each frame's document to `<prefix>-frame-N.html`, numbered in tree order, each under a comment with its address. |
 | `--dump-layout` | Print every laid-out box and text run with its position, size and baseline — the instrument for a layout question. It goes with `--render`: an option only a windowless run reads, given with no such run named, is refused rather than opening the window |
 
 ### `--bench` — a whole run, timed
