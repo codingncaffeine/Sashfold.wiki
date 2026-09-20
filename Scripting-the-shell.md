@@ -64,6 +64,10 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `assert-url <url>`, `assert-address <text>`, `assert-title <text>` | The current page |
 | `assert-address-ends <text>` | The end of the address: a page opened from a file has the machine's own path in front of it |
+| `bookmark-page` | `Ctrl+D`: the page in front onto the bookmarks bar, or its bookmark taken away |
+| `assert-bookmarks-bar <titles>` | The bar as it is shown, left to right, joined by ` \| `: a folder in `[ ]`, then `»` when some did not fit; nothing after the verb when the bar is not shown |
+| `press-bookmark <n>`, `middle-press-bookmark <n>`, `right-press-bookmark <n>` | A press on the bar's nth bookmark, from 1; one past the last shown is the chevrons |
+| `import-bookmarks <file>` | A bookmarks file of another browser, named relative to the script |
 | `assert-header-paints <n>` | Since `mark`: the frames that drew the header alone — a theme's picture had moved and nothing else changed |
 | `window-visible on\|off` | Whether any of the window can be seen, as a compositor says of one that is minimized or covered |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
