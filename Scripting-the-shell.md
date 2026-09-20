@@ -31,6 +31,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 |---|---|
 | `click <x> <y>`, `middle-click <x> <y>` | A click at window coordinates |
 | `click-text <text>` | Click the center of the first run containing the text (one run: a single word is safest) |
+| `click-text-nth <n> <text>` | The same for the nth run holding the text, from 1, in the page's order: for a page that says a word more than once |
 | `ctrl-click-text <text>`, `ctrl-shift-click-text <text>` | The same with Ctrl held: a link opens in a tab of its own, behind the page; with Shift as well, in front of it |
 | `right-click <x> <y>`, `right-click-text <text>` | A right click: the menu of what is there |
 | `shift-right-click <x> <y>`, `shift-right-click-text <text>` | The same with Shift held: the shell's menu whatever the page says |
@@ -68,6 +69,9 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-bookmarks-bar <titles>` | The bar as it is shown, left to right, joined by ` \| `: a folder in `[ ]`, then `»` when some did not fit; nothing after the verb when the bar is not shown |
 | `press-bookmark <n>`, `middle-press-bookmark <n>`, `right-press-bookmark <n>` | A press on the bar's nth bookmark, from 1; one past the last shown is the chevrons |
 | `import-bookmarks <file>` | A bookmarks file of another browser, named relative to the script |
+| `bookmark-sources-home <folder>` | The home folder other browsers' bookmarks are looked for under by `about:bookmarks`, named relative to the script: a made-up one — without the verb nothing is looked for, and a script never reads the reader's own |
+| `bookmark-backups [<folder>]` | A folder for the dated copies of the bookmarks: one of the system's temporary ones, named for the script and emptied first, then filled with the files of the folder named |
+| `downloads-folder` | What the shell saves goes into a temporary folder named for the script, emptied first, so that a script which writes a file finds the folder the same on every run |
 | `assert-header-paints <n>` | Since `mark`: the frames that drew the header alone — a theme's picture had moved and nothing else changed |
 | `window-visible on\|off` | Whether any of the window can be seen, as a compositor says of one that is minimized or covered |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |

@@ -93,7 +93,7 @@ The translations of `transform` (`translate`, `translateX`, `translateY`, `trans
 
 ## Form controls
 
-Text fields, password fields, textareas, checkboxes, radio buttons, selects and buttons lay out as atomic boxes on the baseline, sized by their kind (`size`, `cols`/`rows`, the caption, the widest option) or by CSS, with their margins around them; block-level controls stand on their own. See [[The shell]] for how they behave.
+Text fields, password fields, textareas, checkboxes, radio buttons, selects and buttons lay out as atomic boxes, sized by their kind (`size`, `cols`/`rows`, the caption, the widest option) or by CSS, with their margins around them; block-level controls stand on their own, a written percentage width taken of the containing block. A control with a line of text in it — a field, a button, a select — stands on its line by that text's baseline, as an inline-block does by its last line's, so a label and its field read along one line; a checkbox, a radio button and a text area stand by their bottom edge. The author's `padding` is part of the control's box and what its text stands in from: a button or a select is sized `border-box` as browsers' own sheets have it, a text field `content-box`, so a written width is the box or the box without the padding accordingly. An empty field shows its `placeholder` in its own color at a little over half strength; a field not being typed into shows its value from the start, one that is keeps its caret in view; and the text is cut to the width the field ends up with, a flex line's included. See [[The shell]] for how they behave.
 
 ## Tables
 
