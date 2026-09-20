@@ -16,6 +16,8 @@ The WHATWG URL parser, at **893 / 893 (100%)** on the Web Platform Tests' `urlte
 
 ## Fetching ahead, together
 
+**The document itself comes on another thread.** A load of a page of the web is begun and the window is the reader's again at once: the tab goes on showing what it showed, and can be read, scrolled and clicked, the other tabs switched to, the address bar typed in; a tab a session restored is switched to at once and its page arrives after. When the document has come, the stylesheets and scripts its markup names are asked for together (below) and waited for a turn of the window's loop at a time — four seconds at the most — and only then is the page put into the tab, parsed and drawn, so that the parser finds what it would have waited for already there. A load on its way gives way to the next one asked for in its tab, and to Back and Forward; the HTTPS-first retry, a download and a theme are taken up where the document's arrival is. The window's loop sleeps on its events meanwhile and looks again every few milliseconds (`Browser::load_ready` says whether there is a step to do now; `has_pending_load` whether a load is under way at all, which is what a caller without a window ticks by).
+
 A page names dozens of stylesheets, scripts, fonts and pictures, and fetched one after another each waits on the network while the rest wait on it. They are asked for **ahead of the page's own asking, together**, on the threads of a small pool (`net::FetchPool`, eight at most, none started until there is work):
 
 - **Before the parse**, a light pass over the document's bytes (`html::scan_for_preloads`, every browser's "preload scanner") lists the stylesheets and scripts its markup names — tags and attributes only, comments and the text of `script`, `style`, `noscript` and `template` passed over, a `<base href>` honoured; an alternate, print or disabled sheet, a script that is data, a `nomodule` fallback are left out. It names only what it is sure of: what it misses is fetched later as it always was.
@@ -24,7 +26,7 @@ A page names dozens of stylesheets, scripts, fonts and pictures, and fetched one
 
 Nothing is asked for ahead that would not be asked for anyway, and the rules hold: the block lists judge every such request and each redirect hop of it before anything leaves; a page with a Content Security Policy has each address checked quietly against it first (`allows_quietly` — a policy that leans on a nonce or on `'strict-dynamic'` answers no, which only means "not early"), a document that states a policy in a `<meta>` is left alone altogether, and where a redirect followed ahead ended up is judged by the page's guard when the answer is claimed. Only pages of the web ask ahead; a local page and the shell's scripts fetch as they always did.
 
-The session's cache, connection pool and cookie jars serve those threads and the window's alike: each keeps a lock of its own, and the cache hands out copies made under it. Still waited for where it is asked: the document itself, an `@import` inside a sheet, what a script inserts or asks for with `fetch()`/`XMLHttpRequest`.
+The session's cache, connection pool and cookie jars serve those threads and the window's alike: each keeps a lock of its own, and the cache hands out copies made under it. Still waited for where it is asked: an `@import` inside a sheet, a frame's document, what a script inserts or asks for with `fetch()`/`XMLHttpRequest`, and the pages the shell makes out of a fetch of its own (`view-source:`, the reader, the themes gallery).
 
 ## TLS
 
