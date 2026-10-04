@@ -100,6 +100,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-relayouts <n>` | The number of relayouts since the last `mark` |
 | `assert-paints <n>` | The number of frames painted since the last `mark` |
 | `assert-pictures <n>` | The number of the page's pictures decoded so far |
+| `assert-fonts-asked <n>` | The number of declared fonts the page's text has needed, and so fetched, since the last `mark` |
 
 ## Output
 
