@@ -15,8 +15,8 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 ## Styling
 
 - **Pseudo-elements** other than `::before`, `::after` and `::first-letter` — `::first-line`, `::marker`, `::selection`, `::placeholder` — are parsed, and match nothing. A background, border or padding on a `::first-letter` waits on inline box painting, below.
+- **Of shadow trees** ([[Styling]]): a `<link rel="stylesheet">` inside one, `exportparts`, `delegatesFocus` and focus moving through a tree, `elementFromPoint` into a tree, and `ElementInternals` (form-associated custom elements, custom states).
 - **`font-synthesis`** — a weight or a slant the face does not have is always synthesized, so `font-synthesis-weight: none` and `font-synthesis-style: none` change nothing.
-- **`display: contents`** — the box is drawn rather than skipped.
 
 ## Layout
 

@@ -36,6 +36,17 @@ Matching is indexed: rules are bucketed by the rightmost compound's id, class or
 - External sheets and images load through the page's own session, with the page as first party, so third-party cookies stay out.
 - Media queries (MQ4): types, `not`/`only`/`and`/`or`, width and height in the plain and the range syntax, orientation, aspect ratio, resolution, preference and pointer features — evaluated against the real viewport, with `@media` blocks, `<link media>` and `@import` conditions all gated, and the shell restyling on resize.
 
+## Shadow trees
+
+A component draws itself in a shadow tree, and the styles follow the tree ([CSS Scoping](https://drafts.csswg.org/css-scoping-1/), [Shadow Parts](https://drafts.csswg.org/css-shadow-parts-1/)).
+
+- A tree's sheets — its `<style>` elements and the sheets its root adopted — apply inside it and nowhere else; the document's sheets do not reach in. The built-in sheet reaches everywhere.
+- Each *kind* of tree has one compiled rule set, made when a resolution first meets it and kept by what its sheets say: a hundred instances of one component compile their sheet once.
+- `:host`, `:host(…)` and `:host-context(…)` match the host from inside, and nothing else in the tree's sheets can: the host is featureless there. `::slotted(…)` styles what a slot takes; `::part(…)`, with states after it (`::part(tab):hover`), styles a part from outside.
+- Declarations from different trees are ordered by tree before layer and specificity: the outer tree wins for normal declarations, the inner for important ones.
+- Inheritance and layout follow the flat tree: a host's place is taken by its shadow tree, a `<slot>`'s by what it was assigned or by its own children when it was assigned nothing. `slot` is `display: contents`.
+- The incremental restyle walks the same tree; a change to a tree's sheet restyles that tree and what it shows, and nothing else.
+
 ## Web fonts
 
 `@font-face` with TrueType sources (`format("truetype")`, `format("opentype")`, `format("woff")`, `format("woff2")`, or an unlabeled source that is not EOT or SVG): the file is fetched through the page's session, unwrapped when it is a WOFF or a WOFF2 (the glyph outlines, their offsets and the horizontal metrics rebuilt from the forms WOFF2 transforms them into), parsed by the TrueType reader, and answers ahead of the machine's fonts for its family, weight, stretch and slant.
