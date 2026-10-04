@@ -20,7 +20,9 @@ An object keeps its values in slots — four inside the object itself, a block o
 
 An object that would only ever have a shape of its own keeps its properties as a table it changes in place instead: once a property is deleted from it, past 64 properties, the global object, every object that is another's prototype, a function given properties beyond its own `length`, `name` and `prototype`, and an object holding built-ins not yet made. Nothing a script can see depends on which: the keys come out in the standard's order (indices, then names and symbols as they were added) either way.
 
-On the machine this is written on, a `{x, y}` object costs about 135 bytes, where it cost 281 before shapes. Shapes are what the inline caches to come are keyed on: a property read will become a compare of the object's shape and a load of a slot.
+On the machine this is written on, a `{x, y}` object costs about 135 bytes, where it cost 281 before shapes.
+
+Each property read and write in a script, and each name of a global, remembers what it found for the shapes it has met — up to four, then a table the whole engine shares — so that the next run over an object of one of those shapes is a compare of the shape and a load of the value, with no lookup. A remembered answer is dropped the moment what it rested on changes: a property added, deleted or redefined on a prototype the answer came through, a global redefined, a script declaring a `let` of a global's name. On the eleven small loops the engine is measured on, this takes a third off the time (property reads and writes about five times faster); on YouTube's home page 88 % of named property accesses in the first turn are answered this way — most of the rest are code running for the first time.
 
 ## What a page can reach
 
