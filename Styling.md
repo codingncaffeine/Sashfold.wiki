@@ -47,6 +47,17 @@ A component draws itself in a shadow tree, and the styles follow the tree ([CSS 
 - Inheritance and layout follow the flat tree: a host's place is taken by its shadow tree, a `<slot>`'s by what it was assigned or by its own children when it was assigned nothing. `slot` is `display: contents`.
 - The incremental restyle walks the same tree; a change to a tree's sheet restyles that tree and what it shows, and nothing else.
 
+## Animations and transitions
+
+Things move as [Web Animations](https://drafts.csswg.org/web-animations-1/), [CSS Animations](https://drafts.csswg.org/css-animations-1/) and [CSS Transitions](https://drafts.csswg.org/css-transitions-1/) have them, and the three are one model: a CSS animation and a transition are animations a script can see, pause, seek and cancel like any other.
+
+- From script: `element.animate()`, `Animation`, `KeyframeEffect`, `DocumentTimeline`, `getAnimations()` on an element and on the document, `commitStyles()` and `persist()`, the `finished` and `ready` promises, and the `finish`, `cancel` and `remove` events; keyframes as a list or as one object of lists, composited by `replace`, `add` or `accumulate`; an animation that later ones wholly cover is removed once nothing sees it.
+- From a sheet: the `animation-*` properties and `@keyframes` (each shadow tree has its own), with the `animationstart`, `animationiteration`, `animationend` and `animationcancel` events; the `transition-*` properties — a transition starts when a property changes on a box that was drawn before, and one reversed partway is shortened as the standard says — with the `transitionrun`, `transitionstart`, `transitionend` and `transitioncancel` events.
+- Easing: the keywords, `cubic-bezier()`, `steps()` with every jump position, and `linear()`.
+- In the cascade an animation's values sit above the page's normal declarations and below its important ones, and a transition's above everything.
+- Frames: while anything wants one, the window runs a rendering update on a 60 Hz grid — the animations advance and fire their events, the `requestAnimationFrame` callbacks run with one shared timestamp, and the page is restyled once. A page that animates nothing asks for no frames.
+- What animates is what the engine computes: colours, lengths, percentages, numbers, opacity and translations among the rest. Shadows, filters and transforms beyond a translation are not drawn yet ([[Not written yet]]).
+
 ## Web fonts
 
 `@font-face` with TrueType sources (`format("truetype")`, `format("opentype")`, `format("woff")`, `format("woff2")`, or an unlabeled source that is not EOT or SVG): the file is fetched through the page's session, unwrapped when it is a WOFF or a WOFF2 (the glyph outlines, their offsets and the horizontal metrics rebuilt from the forms WOFF2 transforms them into), parsed by the TrueType reader, and answers ahead of the machine's fonts for its family, weight, stretch and slant.
