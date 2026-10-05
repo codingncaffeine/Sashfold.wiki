@@ -56,7 +56,7 @@ Things move as [Web Animations](https://drafts.csswg.org/web-animations-1/), [CS
 - Easing: the keywords, `cubic-bezier()`, `steps()` with every jump position, and `linear()`.
 - In the cascade an animation's values sit above the page's normal declarations and below its important ones, and a transition's above everything.
 - Frames: while anything wants one, the window runs a rendering update on a 60 Hz grid — the animations advance and fire their events, the `requestAnimationFrame` callbacks run with one shared timestamp, and the page is restyled once. A page that animates nothing asks for no frames.
-- What animates is what the engine computes: colours, lengths, percentages, numbers, opacity and translations among the rest. Shadows, filters and transforms beyond a translation are not drawn yet ([[Not written yet]]).
+- What animates is what the engine computes: colours, lengths, percentages, numbers, opacity, translations and shadow lists (padded with transparent shadows to meet, an inset shadow meeting only an inset one, added one list after the other) among the rest. Filters and transforms beyond a translation are not drawn yet ([[Not written yet]]).
 
 ## Web fonts
 
