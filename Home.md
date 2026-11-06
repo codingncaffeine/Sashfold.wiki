@@ -1,8 +1,8 @@
 # Sashfold
 
-**A web browser engine written from scratch — every byte — for Windows, Linux and macOS.**
+**A web browser written from scratch, for Windows, Linux and macOS.**
 
-Sashfold is an embeddable HTML/CSS engine and a browser built first for the readable web. It is early, it is public, and it measures itself on public yardsticks. Every byte of code in a Sashfold binary is written in [the repository](https://github.com/codingncaffeine/Sashfold); the operating system and the language runtime are the only things it links. That rule is [[The Pledge]].
+Sashfold is a browser for the whole web and an embeddable engine. It is early, it is public, and it measures itself on public yardsticks. Two rules shape it, in this order. **The bar:** every feature is to be at least what the shipping browsers offer, and better where it can be — where Sashfold is short of that today the work is not done yet, and nothing was decided against. **The pledge:** whatever can be written from scratch is written in [the repository](https://github.com/codingncaffeine/Sashfold), and the binary links only the operating system and the language runtime; where a thing cannot be written here, Sashfold uses what the platform provides, as every browser does. Both are on [[The Pledge]].
 
 This wiki is the long form. The README stays short; the details live on the pages below.
 
@@ -20,7 +20,7 @@ This wiki is the long form. The README stays short; the details live on the page
 - [[Painting and text]] — the painter, TrueType parsing and rasterization, Sashfold Mono, images
 - [[Networking]] — URLs, HTTP/1.1, TLS, cookies, the cache, downloads, the user agent string
 - [[The shell]] — tabs, history, forms, selection, find, reader mode, link hints, devtools
-- [[Not written yet]] — the honest list
+- [[Not written yet]] — what is still short of the bar: the honest list of work owed
 
 ## Measured
 
@@ -30,7 +30,7 @@ This wiki is the long form. The README stays short; the details live on the page
 
 ## Design decisions
 
-- [[The Pledge]] — the boundary, drawn exactly, and how it is enforced
+- [[The Pledge]] — the bar every feature is held to, what is written from scratch, the boundary drawn exactly, and how it is enforced
 - [[Why C++]] — the language choice, argued
 - [[Architecture]] — the pipeline from bytes to pixels, the seam between the engine and each operating system, and the JavaScript engine
 - [[Scripting]] — how a page's scripts run, what they can reach, and what is not written

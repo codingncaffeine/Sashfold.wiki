@@ -4,9 +4,9 @@ Sashfold is written in C++23. The choice was argued, not inherited. Five reasons
 
 ## 1. The pledge changes the math
 
-Most of what makes modern C++ miserable is dependency misery: vendored libraries, ABI drift, supply-chain rot. Sashfold has zero dependencies by constitution — it links the operating system and the standard runtime and nothing else ([[The Pledge]]) — so that misery never arrives.
+Most of what makes modern C++ miserable is dependency misery: vendored libraries, ABI drift, supply-chain rot. Sashfold is written from scratch wherever that is possible — it links the operating system and the standard runtime and nothing else ([[The Pledge]]) — so that misery never arrives.
 
-Meanwhile the strongest practical argument for the alternatives, their package ecosystems, is exactly what the pledge forbids using. A Rust browser with zero crates gives up much of what makes Rust productive. Strip the ecosystems from both sides and you are comparing bare languages, and the gap narrows a great deal.
+Meanwhile the strongest practical argument for the alternatives, their package ecosystems, is exactly what the pledge sets aside. A Rust browser with zero crates gives up much of what makes Rust productive. Strip the ecosystems from both sides and you are comparing bare languages, and the gap narrows a great deal.
 
 ## 2. The problem is C++-shaped
 
@@ -29,4 +29,4 @@ The C++ itself is C++23 under a disciplined subset: RAII; single-owner arenas (t
 
 ## 5. The honest scope note
 
-A fifty-person team building for a decade under CISA memos would weigh the memory-safe-language pressure differently. For a from-scratch engine whose identity is *every byte ours, fuzzed from birth, isolated by design*, C++23 is the pragmatic optimum — and the project's other purpose, a legible engineering signal to engine teams, who are all C++ shops, points the same way.
+A fifty-person team building for a decade under CISA memos would weigh the memory-safe-language pressure differently. For a from-scratch engine whose identity is *written here, fuzzed from birth, isolated by design, and held to the best of the shipping browsers*, C++23 is the pragmatic optimum — and the project's other purpose, a legible engineering signal to engine teams, who are all C++ shops, points the same way.
