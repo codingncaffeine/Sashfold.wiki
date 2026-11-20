@@ -113,6 +113,12 @@ Ctrl+F opens a find bar under the toolbar. The count updates as you type ("3 of 
 
 The pilcrow button at the right of the address bar (or the `reader:` scheme) shows a page's article alone: the container of its paragraphs, found by scoring text length, commas, link density and the names of classes and ids, with the site's heading, the source, absolute links and pictures, and none of the navigation, sidebars or comments. Pressing it again returns to the page.
 
+## The keyboard alone
+
+Tab and Shift+Tab walk a page's focusable areas in the order HTML gives them: positive `tabindex` values first, then the rest in tree order, with links, buttons, fields, scroll containers, the contents of shadow trees and of frames in their places, one stop for a radio group (the arrow keys move inside it), and nothing that is disabled, hidden or inert. Past the page's last stop the focus goes on to the toolbar (reload, the address bar, the star, the menu) and from there back into the page, so the keyboard is never trapped. The element with the focus shows a ring when the keyboard put it there (`:focus-visible`); Enter and Space activate it; `focus`, `blur`, `focusin` and `focusout` carry the element the focus came from or went to.
+
+A press on text that takes no focus, or a move to a fragment, sets where Tab goes on from. When the frame that held the focus goes to another page, Tab goes on from that frame.
+
 ## Keyboard link hints
 
 Pressing `f` with nothing focused puts a home-row label (`asdfghjkl`, one letter for up to nine links, two for up to eighty-one) on every link in view. Typing a label follows its link; Backspace takes a letter back; Escape puts the labels away.

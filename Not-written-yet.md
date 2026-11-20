@@ -51,7 +51,8 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 - CFF2, the variable-font form, is not read (TrueType and CFF `@font-face` sources load, plain or wrapped as WOFF or WOFF2).
 - AVIF.
 - Of SVG ([[Painting and text]] has what is drawn): markers, patterns, masks, filters, `foreignObject`, text on a path, `textLength`, the `switch` conditions (every child is drawn), animation and scripting inside a picture, a `<image>` fetched from the network (a `data:` URL draws), an `href` to another document; a group's opacity fades each shape on its own rather than the group as one, which shows only where two of its shapes overlap; text and pictures are drawn level whatever the transform turns; the CSS `transform` and `clip-path` properties on SVG elements (the attributes are read); `vector-effect`, `paint-order`, `shape-rendering`.
-- Of audio and video: MP4 with H.264 and AAC, which is what most of the web serves (WebM with VP9 and Opus plays, as YouTube serves it, and WAVE); a way to decode pictures on a machine whose graphics card decodes none; Windows and macOS.
+- Of audio and video ([[Media and PDF]] has what plays): H.264 beyond 8-bit 4:2:0 (High 10, 4:2:2 and 4:4:4); parametric stereo's phase parameters and its 34-band mode; a content decryption module other than Clear Key, so the subscription services that require one do not play; a software decoder for VP9, on a machine whose graphics card decodes none; Windows and macOS.
+- Of PDF ([[Media and PDF]]): vertical forms of CJK glyphs, exact-area edges for fills and strokes, and shaped text in the fields of a saved form.
 
 ## Frames
 

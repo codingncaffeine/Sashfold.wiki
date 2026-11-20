@@ -11,6 +11,7 @@
 - [[Layout]]
 - [[Painting and text]]
 - [[Networking]]
+- [[Media and PDF]]
 - [[The shell]]
 - [[Not written yet]]
 
