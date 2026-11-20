@@ -123,6 +123,8 @@ A press on text that takes no focus, or a move to a fragment, sets where Tab goe
 
 A site that asks for a passkey or a second step through Web Authentication (`navigator.credentials`) gets a sheet under the toolbar of the tab that asked, naming the site by its own domain: insert and touch your key, enter its PIN (or set one, on a key that has none and a site that needs it), choose among the accounts the key holds, and the plain-word answers when a key is already registered or not known to the site. A site that asks to identify the key's make is asked about first. Cancel and Escape always end it; a request in a background tab marks its tab and waits to be looked at; closing the tab ends it. The device is spoken to on a thread of its own (CTAP2 and U2F over USB HID), so the window never waits on it.
 
+"Security keys" in the main menu manages a plugged-in key: touch it to choose it, then set its PIN or change it, see how many passkeys it holds and has room for, and list them by site and delete one after a confirmation. Resetting a key is not offered.
+
 ## Screen readers
 
 On Linux the window and its pages are described to assistive tools through the desktop's accessibility interface (AT-SPI2 over D-Bus, spoken directly): the tabs, the toolbar, the address bar, menus and bars, and under them the page in front as roles, names, states, relations, text with its attributes, tables and links, the documents of its frames in their places. A tool can press, focus, type into and scroll what it finds, and hears focus moves, text changes and live announcements as they happen. While no tool is listening none of this is computed.
