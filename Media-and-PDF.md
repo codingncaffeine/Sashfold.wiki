@@ -7,7 +7,7 @@ Video, sound and PDF are read by code in the repository, like everything else ([
 | | |
 |---|---|
 | Containers | WebM; MP4, plain (sample tables, `moov` first or last, edit lists) and fragmented as Media Source Extensions and DASH send it; WAVE |
-| Video | VP9, by the graphics driver (Vulkan Video or VA-API). H.264 (Baseline, Main and High, 8-bit 4:2:0), by the graphics driver or by a software decoder of our own, progressive and interlaced (field pictures and MBAFF) |
+| Video | VP9, by the graphics driver (Vulkan Video or VA-API). H.264, by the graphics driver (8-bit 4:2:0) or by a software decoder of our own: Baseline, Main and High, High 10, High 4:2:2 and High 4:4:4 Predictive with their intra profiles, progressive and interlaced (field pictures and MBAFF), lossless coding included |
 | Sound | Opus; AAC of our own: AAC-LC, spectral band replication (HE-AAC) and parametric stereo (HE-AAC v2) |
 | Playing | `<video>` and `<audio>` with a plain `src` (fetched in ranges while it plays) or fed by Media Source Extensions (the WebM and ISO BMFF byte streams); `canPlayType` and `isTypeSupported` answer by codec profile, claiming exactly what decodes |
 | Protected media | Encrypted Media Extensions with the Clear Key system, for MP4 (`cenc`, `cbcs`) and WebM |
@@ -15,7 +15,7 @@ Video, sound and PDF are read by code in the repository, like everything else ([
 How each piece is checked:
 
 - **MP4**: packet for packet against `ffprobe`'s reading of the same files.
-- **H.264**: the software decoder's pictures are identical, sample for sample, to ffmpeg's on 28 clips and to the reconstructed pictures of 119 ITU-T H.264.1 conformance streams. The driver's path was held to the same pictures.
+- **H.264**: the software decoder's pictures are identical, sample for sample, to ffmpeg's on 48 clips and to the reconstructed pictures of 127 ITU-T H.264.1 conformance streams. The driver's path was held to the same pictures. Pictures deeper than 8 bits are dithered down for the screen. A picture coded as several slices is decoded on several threads: 430 frames a second at 1080p on four, where one after another gave 301.
 - **AAC**: against ffmpeg's output and the ISO conformance streams. AAC-LC stands at 79 dB from ffmpeg; all 53 ISO streams for spectral band replication at 101 to 119 dB; parametric stereo at 113 dB.
 - **Clear Key**: 122 of the 123 Clear Key tests of the Web Platform Tests.
 
@@ -23,7 +23,7 @@ The main menu has a switch for hardware video decoding (kept in `settings.json`)
 
 Sound is played by speaking the sound server's own protocol. No test of the engine can make a sound: each runs against a sound server that is not there.
 
-What is still owed is on [[Not written yet]]: H.264 beyond 8-bit 4:2:0, two parts of parametric stereo, and a content decryption module other than Clear Key, which the large subscription services require.
+What is still owed is on [[Not written yet]]: slice groups and HDR tone mapping, two parts of parametric stereo, and a content decryption module other than Clear Key, which the large subscription services require.
 
 ## PDF
 
