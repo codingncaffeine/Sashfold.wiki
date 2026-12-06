@@ -103,7 +103,7 @@ Text and password fields, textareas, checkboxes, radio buttons (grouped by name 
 
 ## Selection and the clipboard
 
-A press on page text sets a caret, a drag extends the selection (held to the content area's edges), Shift with the arrow keys steps by character or by line, Shift+Home/End to the line's ends, Ctrl+A takes everything, Escape drops it. Ctrl+C copies the selected text (or the address bar's) to the operating system's clipboard through CF_UNICODETEXT; Ctrl+V pastes into a field or the address bar. Scripted runs use a clipboard private to the process.
+A press on page text sets a caret, a second press there within half a second selects the word (a word split between elements is one word), a third the paragraph, a drag extends the selection (held to the content area's edges), Shift with the arrow keys steps by character or by line, Shift+Home/End to the line's ends, Ctrl+A takes everything, Escape drops it. Ctrl+C copies the selected text (or the address bar's) to the operating system's clipboard through CF_UNICODETEXT; Ctrl+V pastes into a field or the address bar. Scripted runs use a clipboard private to the process. Text a page makes unselectable (`user-select: none`) is neither shown selected nor copied, a press on it begins no selection, and it shows the arrow rather than an I-beam; a press inside an element selected as a whole (`user-select: all`) selects all of it.
 
 ## Find in page
 

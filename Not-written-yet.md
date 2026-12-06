@@ -36,7 +36,7 @@ The engine itself exists and runs scripts: a JavaScript engine of our own in `sr
 
 ## Painting
 
-- Filters, clip paths, masks; `border-image` in all its parts.
+- Of masks ([[Painting and text]]): SVG `<mask>` elements, so a `mask-image: url(#id)` lets everything show for now; `mask-type`, `mask-border` and `-webkit-mask-box-image`; a mask on an inline box broken around a block. `border-image` in all its parts. Conic gradients, and radial gradients with explicit sizes.
 - Of shadows ([[Painting and text]]): a table row's or row group's box shadow (the row reaches the painter as a background color only), and a shadow over a box broken across lines or pages drawn per fragment as `box-decoration-break` says.
 - Paint order inside a line: a block's words are painted after all of its inline boxes, so an inline box's background or shadow that reaches back over earlier words of the same block lies under them rather than over them.
 - Where two translucent layers meet exactly halfway between two 8-bit values, the blend rounds up where the shipping engines round down: one unit in one channel.
