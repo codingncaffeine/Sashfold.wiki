@@ -56,7 +56,7 @@ Things move as [Web Animations](https://drafts.csswg.org/web-animations-1/), [CS
 - Easing: the keywords, `cubic-bezier()`, `steps()` with every jump position, and `linear()`.
 - In the cascade an animation's values sit above the page's normal declarations and below its important ones, and a transition's above everything.
 - Frames: while anything wants one, the window runs a rendering update on a 60 Hz grid — the animations advance and fire their events, the `requestAnimationFrame` callbacks run with one shared timestamp, and the page is restyled once. A page that animates nothing asks for no frames.
-- What animates is what the engine computes: colours, lengths, percentages, numbers, opacity, translations and shadow lists (padded with transparent shadows to meet, an inset shadow meeting only an inset one, added one list after the other) among the rest. Filters and transforms beyond a translation are not drawn yet ([[Not written yet]]).
+- What animates is what the engine computes: colors, lengths, percentages, numbers, opacity, translations and shadow lists (padded with transparent shadows to meet, an inset shadow meeting only an inset one, added one list after the other) among the rest. Filters and transforms beyond a translation are not drawn yet ([[Not written yet]]).
 
 ## Web fonts
 
@@ -92,7 +92,7 @@ Counters follow CSS 2.1 nested scope: a `counter-reset` makes an instance coveri
 
 The letter need not be written in the block itself: it is looked for through the inline boxes on the line, and when a block holds boxes rather than text, its first line lives inside the first of them and the style is handed down that chain. As the fictional start tag goes inside those inline boxes, an inherited property the `::first-letter` rules did not set comes from the box the letter was written in rather than from the block. A flex or grid container is passed by — it holds items, not lines.
 
-Colour, font, weight and size apply; a background, border or padding on the letter alone waits on inline box painting ([[Not written yet]]).
+Color, font, weight and size apply; a background, border or padding on the letter alone waits on inline box painting ([[Not written yet]]).
 
 ## The UA sheet
 

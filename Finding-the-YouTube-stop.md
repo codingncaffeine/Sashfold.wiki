@@ -34,7 +34,7 @@ A script diffed the two sets by message, by message plus origin line, and by ori
 
 The attestation request and answer were compared by JSON structure only, with every string replaced by its length. Both sides send the same envelope: a 20-character string and one long opaque string. Brave's was about 2,000 characters. Sashfold's was 823.
 
-The content was never read or printed; two Brave runs seconds apart differ byte for byte anyway. One more arm: Brave with all 39 remaining missing APIs deleted still sent about 2,020 characters and played. Absent features did not make the string short; measured behaviour did.
+The content was never read or printed; two Brave runs seconds apart differ byte for byte anyway. One more arm: Brave with all 39 remaining missing APIs deleted still sent about 2,020 characters and played. Absent features did not make the string short; measured behavior did.
 
 ### 3. The receiver sweep
 
@@ -50,7 +50,7 @@ WebIDL requires that a member defined on an interface's prototype refuse a recei
 
 Commit 965408c on main, 2026-10-02, "The members of an interface answer for its objects alone", writes the check once, in the two helpers that define every attribute and operation:
 
-- The receiver must have the interface's prototype above it on its chain. A window's proxy is unwrapped; another realm's object is recognised by the interface's name.
+- The receiver must have the interface's prototype above it on its chain. A window's proxy is unwrapped; another realm's object is recognized by the interface's name.
 - An undefined or null `this` stands for the window when the window implements the interface.
 - The global interfaces are exempt, and the receiver is judged before the argument count.
 - A member of Promise type rejects instead of throwing.
@@ -68,7 +68,7 @@ The gate holds: 1,314 binding checks and 113 worker checks pass, and the web pla
 
 - Differential testing on the real workload beats reading the other side's code: run the page in a real browser and in ours with the same instrument, and diff.
 - Measure shapes and lengths, never contents, when the content belongs to someone else's security system.
-- Delete-and-bisect in the real browser answers "which name matters". It cannot answer "which behaviour matters". The exception and receiver differentials do that.
+- Delete-and-bisect in the real browser answers "which name matters". It cannot answer "which behavior matters". The exception and receiver differentials do that.
 - The standards' own test suite often already names the fault. Read its failing rows before writing probes.
 - A meter you can read from your own side, here the length of the string we send, tells you whether a change moved toward the goal before the goal is reached.
 
