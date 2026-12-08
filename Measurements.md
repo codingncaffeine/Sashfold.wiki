@@ -10,11 +10,12 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
-| WPT CSS reference tests | **15353 / 22658** (67.8%) |
-| WPT testharness tests, by subtest | **349518 / 439986** (79.4%) |
+| WPT CSS reference tests | **15370 / 22658** (67.8%) |
+| WPT testharness tests, by subtest | **355714 / 447193** (79.5%) |
 | Text shaping, against HarfBuzz run on the same fonts and text | identical glyphs, clusters and positions on **579,218 / 579,408** test strings (Latin, Greek, Cyrillic, Arabic, Hebrew, Thai, Lao, Korean), and on **100%** of 6,000 words of real text per font for the nine Indic scripts (26 fonts), Sinhala, Khmer, Shan, Mon, Tibetan, Javanese, N'Ko, Meitei Mayek and Tifinagh (Burmese: 100% and 99.97% on its two fonts) |
 | H.264, the ITU-T H.264.1 conformance streams | **127** streams decoded sample for sample (8-bit and 10-bit, 4:2:0 and 4:2:2, progressive and interlaced), and 48 clips identical to ffmpeg's output |
-| test262, the ECMAScript conformance suite | **41845 / 45367** (92.2%) |
+| test262, the ECMAScript conformance suite | **41857 / 45367** (92.3%) |
+| The WebAssembly specification's test suite, by assertion | **66322 / 66330** (99.99%) |
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly by the Windows build and by the Linux build, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [sashfold100/linux](https://sashfold.com/sashfold100/linux/) |
 
@@ -44,6 +45,15 @@ Nine of those directories were added deliberately in September 2026, after a sco
 - `tests/test262/passing.txt` names every passing test; CI fails when a listed test stops passing.
 - The checkout is fetched at a pinned revision by `tools/test262-fetch.sh`; nothing of it is vendored.
 - Two rules of our own: every test under a listed directory counts, modules and async included; and a test that expects a syntax error scores only when the engine raised a real one, never when it declined a feature it does not have. Most of what fails today is the regular-expression forms the engine declines with an error that names them (lookbehind, property escapes, the `v` flag: the RegExp directories), the newest `import` syntax, and an `await` or `yield` inside a class heritage or a computed key.
+
+## The WebAssembly test suite
+
+The [WebAssembly specification's test suite](https://github.com/WebAssembly/testsuite) is a set of scripts in the text format: modules, the values their functions must return, the traps they must raise, and the modules that must be refused as malformed or invalid. Sashfold reads the scripts with a text-format parser of its own (a test tool; a browser never accepts the text format) and runs every command on its engine.
+
+- The scored scripts are listed in `tests/wasm-spec/files.txt`: the whole suite at the pinned revision, the legacy exception instructions, and the threads, wide-arithmetic and custom-page-sizes proposals.
+- `tests/wasm-spec/passing.txt` names every passing assertion by file and line; CI fails when one stops passing, and runs the suite a second time with a collection at every allocation.
+- The checkout is fetched at a pinned revision by `tools/wasm-testsuite-fetch.sh`; nothing of it is vendored.
+- The 8 assertions that fail are in the threads proposal's old copies of `imports.wast` and `memory.wast`, which still expect a second memory or table to be refused; WebAssembly 3.0 allows them, and the engine follows 3.0.
 
 ## Acid1
 
