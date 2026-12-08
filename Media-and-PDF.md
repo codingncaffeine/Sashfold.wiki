@@ -7,7 +7,7 @@ Video, sound and PDF are read by code in the repository, like everything else ([
 | | |
 |---|---|
 | Containers | WebM; MP4, plain (sample tables, `moov` first or last, edit lists) and fragmented as Media Source Extensions and DASH send it; WAVE |
-| Video | VP9, by the graphics driver (Vulkan Video or VA-API). H.264, by the graphics driver (8-bit 4:2:0) or by a software decoder of our own: Baseline, Main and High, High 10, High 4:2:2 and High 4:4:4 Predictive with their intra profiles, progressive and interlaced (field pictures and MBAFF), lossless coding included |
+| Video | VP9, by the graphics driver (Vulkan Video or VA-API) or by a software decoder of our own, which takes every profile: 8, 10 and 12 bits, 4:2:0, 4:2:2, 4:4:0 and 4:4:4. VP8, by a software decoder of our own. H.264, by the graphics driver (8-bit 4:2:0) or by a software decoder of our own: Baseline, Main and High, High 10, High 4:2:2 and High 4:4:4 Predictive with their intra profiles, progressive and interlaced (field pictures and MBAFF), lossless coding included |
 | Sound | Opus; AAC of our own: AAC-LC, spectral band replication (HE-AAC) and parametric stereo (HE-AAC v2) |
 | Playing | `<video>` and `<audio>` with a plain `src` (fetched in ranges while it plays) or fed by Media Source Extensions (the WebM and ISO BMFF byte streams); `canPlayType` and `isTypeSupported` answer by codec profile, claiming exactly what decodes |
 | Protected media | Encrypted Media Extensions with the Clear Key system, for MP4 (`cenc`, `cbcs`) and WebM |
@@ -16,10 +16,11 @@ How each piece is checked:
 
 - **MP4**: packet for packet against `ffprobe`'s reading of the same files.
 - **H.264**: the software decoder's pictures are identical, sample for sample, to ffmpeg's on 48 clips and to the reconstructed pictures of 127 ITU-T H.264.1 conformance streams. The driver's path was held to the same pictures. Pictures deeper than 8 bits are dithered down for the screen. A picture coded as several slices is decoded on several threads: 430 frames a second at 1080p on four, where one after another gave 301.
+- **VP9 and VP8**: the software decoders' pictures are identical, sample for sample, to the reference decoder's on all 376 of the WebM project's test vectors (314 for VP9, 62 for VP8). VP9 decodes its tile columns on several threads and runs the loop filter behind them: 1080p at about 320 frames a second on eight threads (92 on one), a 4K stream at about 195.
 - **AAC**: against ffmpeg's output and the ISO conformance streams. AAC-LC stands at 79 dB from ffmpeg; all 53 ISO streams for spectral band replication at 101 to 119 dB; parametric stereo at 113 dB.
 - **Clear Key**: 122 of the 123 Clear Key tests of the Web Platform Tests.
 
-The main menu has a switch for hardware video decoding (kept in `settings.json`): with it off, every picture is decoded in software. A stream the driver cannot take (an interlaced one, or a driver fault met while playing) goes to the software decoder by itself, and playback carries on from where it was.
+The main menu has a switch for hardware video decoding (kept in `settings.json`): with it off, every picture is decoded in software. A stream the driver cannot take (an interlaced H.264 one, VP9 deeper than 8 bits or not 4:2:0, or a driver fault met while playing) goes to the software decoder by itself, and playback carries on from where it was.
 
 Sound is played by speaking the sound server's own protocol. No test of the engine can make a sound: each runs against a sound server that is not there.
 

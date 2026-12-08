@@ -19,7 +19,7 @@ This wiki is the long form. The README stays short; the details live on the page
 - [[Layout]] — block and inline layout, floats, flexbox, positioning, inline-block, replaced boxes, table cells today
 - [[Painting and text]] — the painter, TrueType parsing and rasterization, Sashfold Mono, images
 - [[Networking]] — URLs, HTTP/1.1, TLS, cookies, the cache, downloads, the user agent string
-- [[Media and PDF]] — video and sound (WebM, MP4, VP9, H.264, Opus, AAC, Clear Key), and the PDF reader in the tab
+- [[Media and PDF]] — video and sound (WebM, MP4, VP9, VP8, H.264, Opus, AAC, Clear Key), and the PDF reader in the tab
 - [[The shell]] — tabs, history, forms, selection, find, reader mode, the keyboard, link hints, devtools
 - [[Not written yet]] — what is still short of the bar: the honest list of work owed
 
