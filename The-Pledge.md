@@ -20,7 +20,7 @@ Everything above that line is Sashfold's to write: HTML and CSS parsing, layout,
 
 | Sashfold uses | Because |
 |---|---|
-| The graphics card's driver, through Vulkan and VA-API, loaded when a video is played (Linux) | A video's pictures are decoded on the card, as every browser decodes them; a driver is not a thing a browser can write. The binary does not link them: they are opened at run time where the machine has them |
+| The graphics card's driver, through Vulkan and VA-API, loaded when a video is played, and when the window is drawn (Linux) | A video's pictures are decoded on the card and the window's frame is put together on it, as every browser does both; a driver is not a thing a browser can write. The shaders it is handed are written by code in this repository. The binary does not link them: they are opened at run time where the machine has them |
 | The desktop's services, by their protocols — the compositor, the sound server, the session bus and its notification service | Spoken over their sockets by code in this repository; nothing of theirs is linked |
 
 When the bar asks for something only the platform can give, it goes in this table. A feature is never left out to keep the table short.

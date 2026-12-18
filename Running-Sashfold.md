@@ -29,6 +29,8 @@ On Linux the window is a Wayland client spoken directly over the compositor's so
 
 `SASHFOLD_WAYLAND_DEBUG=1` prints what the compositor offered and what was bound, every configure, the keymap's parse and each key and present, and writes the keymap it received to `$XDG_RUNTIME_DIR/sashfold-keymap.xkb` for a keymap the parser refuses.
 
+On Linux the window's frame is put together by the GPU where there is one: the shell hands the window a list of layers — the page in bands, what lies over them, its fixed boxes, its videos, the shell's own bars — and Vulkan draws them into a buffer the compositor shows without a copy (the `linux-dmabuf` protocol, spoken directly). The device is the one the compositor itself draws with, where it says which. `SASHFOLD_GPU=0` draws the window in software as before, and a GPU that fails while the window is up leaves it drawn that way from then on; a machine with no usable GPU never leaves the software path. `--timings` says which device drew, how many frames, what was sent to it, and what the window's thread spent.
+
 ## Testing the window without a display
 
 `--exit-after <ms>` closes the window on its own after that many milliseconds, and `--timings <file.json>` writes what it saw on the way: when the start page was first presented, when nothing was left to load, the cost of every present, and the same shell counters and network account `--bench` reports. Paired with a headless Wayland compositor this drives the real window, decorations, presents and all, unattended:
