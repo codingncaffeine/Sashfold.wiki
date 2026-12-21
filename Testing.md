@@ -112,3 +112,14 @@ libFuzzer harnesses under `fuzz/` for the HTML tokenizer and tree builder, the C
 - `--dump-dom` prints the parsed tree; `--font-info`, `--font-list` and `--font-sampler` show what the font code sees.
 - In a shell script, `print-pixel <x> <y>` says what the frame holds there and `find-pixel <#rrggbb> [<x> <y> <w> <h>]` where the frame is exactly that color: how the one pixel of a glyph its color fully covers is found before an assertion is written, and how a color is shown to be nowhere.
 - `png_diff <before> <after> [--within x y w h]...` says where two pictures differ and whether only where they were meant to; `png_sheet` lays pictures out on one labelled sheet, and `tools/theme-sheet.sh <out.png> <theme>...` feeds it the chrome under each theme given — ours, or a Firefox or Chrome theme — for judging a look by eye, or a before and an after of a change to it.
+
+## The WebGL conformance suite
+
+`webgl_conformance` runs the Khronos suite's own pages, each in a realm of its own, and scores them assertion by assertion against `tests/webgl/passing.txt`, which only grows. The suite is not in the tree: clone it from [KhronosGroup/WebGL](https://github.com/KhronosGroup/WebGL) and name the folder.
+
+```
+build/tests/webgl_conformance <checkout> tests/webgl/passing.txt --suite conformance --jobs 8
+build/tests/webgl_conformance <checkout> tests/webgl/passing.txt --suite conformance2 --jobs 8
+```
+
+`SASHFOLD_GPU_COMPARE=<file>` makes `wpt_reftest` draw every page on the GPU as well and write how far its picture is from the software painter's.

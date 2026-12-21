@@ -31,6 +31,10 @@ On Linux the window is a Wayland client spoken directly over the compositor's so
 
 On Linux the window's frame is put together by the GPU where there is one: the shell hands the window a list of layers — the page in bands, what lies over them, its fixed boxes, the shell's own bars, and each video's frame as it was decoded, which the GPU scales into its place under the page — and Vulkan draws them into a buffer the compositor shows without a copy (the `linux-dmabuf` protocol, spoken directly). The device is the one the compositor itself draws with, where it says which. `SASHFOLD_GPU=0` draws the window in software as before, and a GPU that fails while the window is up leaves it drawn that way from then on; a machine with no usable GPU never leaves the software path. `--timings` says which device drew, how many frames, what was sent to it, and what the window's thread spent.
 
+The page itself is drawn there too. Its own thread records what is to be painted and has the GPU draw it, so the window's thread only puts finished bands together. Text, pictures, fills and opacity are drawn by the GPU; gradients, shadows, paths and filters are drawn by the processor the first time they are needed and kept on the GPU from then on. A page that plays a video is still painted by the processor. `SASHFOLD_GPU_PAINT=0` has the processor paint every page.
+
+On Windows the same code runs through the Vulkan driver when `SASHFOLD_GPU=1` is set; without it the window is drawn in software, as it always was. It has been run under Wine only, and reports from real machines are welcome. WebGL uses Vulkan on both systems, whichever way the window is drawn.
+
 ## Testing the window without a display
 
 `--exit-after <ms>` closes the window on its own after that many milliseconds, and `--timings <file.json>` writes what it saw on the way: when the start page was first presented, when nothing was left to load, the cost of every present, and the same shell counters and network account `--bench` reports. Paired with a headless Wayland compositor this drives the real window, decorations, presents and all, unattended:

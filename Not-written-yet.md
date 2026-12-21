@@ -38,6 +38,8 @@ Of WebAssembly ([[Scripting]]): compiled code keeps values in registers but runs
 
 ## Painting
 
+- Of the GPU: gradients, shadows, paths and filters have no shaders of their own yet; a page that plays a video is painted by the processor; macOS has no window, and so no GPU drawing.
+- Of WebGL: 16 of 887 pages of the 1.0 suite and 65 of 1184 of the 2.0 suite do not pass whole. Videos with transparency are drawn opaque, and a phone's video that says it is turned is shown as it was stored.
 - Of masks ([[Painting and text]]): SVG `<mask>` elements, so a `mask-image: url(#id)` lets everything show for now; `mask-type`, `mask-border` and `-webkit-mask-box-image`; a mask on an inline box broken around a block. `border-image` in all its parts. Conic gradients, and radial gradients with explicit sizes.
 - Of shadows ([[Painting and text]]): a table row's or row group's box shadow (the row reaches the painter as a background color only), and a shadow over a box broken across lines or pages drawn per fragment as `box-decoration-break` says.
 - Paint order inside a line: a block's words are painted after all of its inline boxes, so an inline box's background or shadow that reaches back over earlier words of the same block lies under them rather than over them.
