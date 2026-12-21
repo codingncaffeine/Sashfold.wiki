@@ -123,3 +123,11 @@ build/tests/webgl_conformance <checkout> tests/webgl/passing.txt --suite conform
 ```
 
 `SASHFOLD_GPU_COMPARE=<file>` makes `wpt_reftest` draw every page on the GPU as well and write how far its picture is from the software painter's.
+
+## Against the other browsers
+
+```
+python3 tools/browser-standing.py --speed
+```
+
+scores the same web-platform-tests for Sashfold, Chrome, Firefox and Safari from the public runs on [wpt.fyi](https://wpt.fyi), lists the areas furthest behind and the files where Sashfold passes nothing, and times a few small programs in Sashfold's JavaScript engine and in Node. It runs no tests itself: Sashfold's side is the two committed lists.
