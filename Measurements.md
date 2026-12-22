@@ -10,8 +10,8 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
-| WPT CSS reference tests | **16202 / 23148** (70.0%) |
-| WPT testharness tests, by subtest | **411752 / 485736** (84.8%) |
+| WPT CSS reference tests | **16496 / 23148** (71.3%) |
+| WPT testharness tests, by subtest | **414263 / 485756** (85.3%) |
 | Text shaping, against HarfBuzz run on the same fonts and text | identical glyphs, clusters and positions on **579,218 / 579,408** test strings (Latin, Greek, Cyrillic, Arabic, Hebrew, Thai, Lao, Korean), and on **100%** of 6,000 words of real text per font for the nine Indic scripts (26 fonts), Sinhala, Khmer, Shan, Mon, Tibetan, Javanese, N'Ko, Meitei Mayek and Tifinagh (Burmese: 100% and 99.97% on its two fonts) |
 | H.264, the ITU-T H.264.1 conformance streams | **127** streams decoded sample for sample (8-bit and 10-bit, 4:2:0 and 4:2:2, progressive and interlaced), and 48 clips identical to ffmpeg's output |
 | test262, the ECMAScript conformance suite | **42455 / 45860** (92.6%) |
