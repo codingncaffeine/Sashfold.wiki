@@ -63,8 +63,12 @@ Each decoder is written in the repository and fuzzed. Pictures are checked again
 - `fill` and `stroke` as none, a color, `currentColor` or a `url(#id)` with a fallback; `fill-opacity`, `stroke-opacity`, `opacity`, `fill-rule`, `stroke-width` (percentages of the viewport's diagonal), the cap, join, miter limit and dash properties — from the cascade, so a page's stylesheet styles an inline picture and an SVG's own `<style>` is a stylesheet of the document, with every presentation attribute an author declaration below them.
 - Linear and radial gradients with their stops, `gradientUnits`, `gradientTransform`, `spreadMethod` and `href` inheritance; `clipPath` by the union of its shapes, in user or bounding-box units.
 - `<text>` and `<tspan>` in the page's font stack at the transform's scale, from `x`/`y`/`dx`/`dy` and `text-anchor`, drawn level whatever the transform turns; `<image>` from a `data:` URL, fitted like a viewport.
+- Markers at the start, the middle points and the end of a shape's outline, and `paint-order`.
+- Animation with `<animate>`, `<set>`, `<animateTransform>` and `<animateMotion>`: begin and end times with offsets, times that depend on another animation or on an event, repeats, `calcMode` with `keyTimes` and `keySplines`, and `additive` and `accumulate`. Each outermost `<svg>` has a clock of its own that starts when the document loads, and a script can pause it and seek it.
+- `systemLanguage` and `requiredExtensions`, and `<switch>`, which draws the first of its children whose conditions pass.
+- A reference from a `<use>`, a gradient or a clip path to an element anywhere in the document, so icons kept as symbols in a hidden `<svg>` are drawn.
 
-Inline in a page, an `<svg>` is a replaced box ([[Layout]]) whose picture is drawn at the box's size, so it is as sharp as the page. Not in the subset yet: markers, patterns, masks, filters, `foreignObject`, text on a path, animation, and a group's opacity composited as a group rather than per shape — see [[Not written yet]].
+Inline in a page, an `<svg>` is a replaced box ([[Layout]]) whose picture is drawn at the box's size, so it is as sharp as the page. Not in the subset yet: patterns, masks, filters, `foreignObject`, text on a path, and a group's opacity composited as a group rather than per shape — see [[Not written yet]].
 
 ### Choosing and placing pictures
 

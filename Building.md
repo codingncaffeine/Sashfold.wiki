@@ -36,7 +36,7 @@ builds and tests the gcc lane (`build-gcc`) and the clang lane (`build-clang`), 
 - Linux with gcc, Linux with clang, and a Linux lane under AddressSanitizer and UndefinedBehaviorSanitizer
 - Windows (MinGW gcc) and macOS
 - The fuzz targets, as a smoke run over their corpora
-- The Web Platform Tests' CSS reference tests, scored against the committed baseline (a listed test that stops passing fails the build)
+- The Web Platform Tests' reference tests, scored against the committed baseline (a listed test that stops passing fails the build)
 - A second workflow renders [[The Sashfold 100]] on a Windows runner and deploys the site
 
 Reference-test goldens are compared byte for byte on all three OSes; a render that differs by one pixel on one compiler is a failure. See [[Testing]].

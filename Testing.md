@@ -18,7 +18,7 @@ The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `
 | Unicode `BidiCharacterTest` | 91,707 / 91,707 | Every case must pass |
 | Unicode `BidiTest` | 770,241 / 770,241 | The same |
 | Unicode `LineBreakTest` | 16,672 / 16,672 | The same |
-| WPT CSS reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
+| WPT reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
 | WPT testharness tests | see [[Measurements]] | `tests/wpt/harness-passing.txt` names every passing subtest; the same rule |
 
 ## Reference tests
@@ -55,7 +55,7 @@ committed tables. The control there is that every header already committed
 comes back byte-identical: if one changes, the tool and the data version no
 longer agree, and nothing new the tool emits can be trusted until they do.
 
-## The WPT CSS reference tests
+## The WPT reference tests
 
 ```
 bash tools/wpt-fetch.sh                      # a shallow, sparse checkout at tests/wpt/REVISION
