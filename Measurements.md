@@ -1,6 +1,6 @@
 # Measurements
 
-Public yardsticks, scored by Sashfold itself, enforced in CI.
+Public yardsticks, scored by Sashfold itself. Most are enforced in CI; the scripted WPT tests and the WebGL conformance pages are run locally before a change that touches them is pushed.
 
 | Yardstick | Score |
 |---|---|
@@ -10,8 +10,8 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
-| WPT reference and crash tests | **18428 / 24842** (74.2%) |
-| WPT testharness tests, by subtest | **423913 / 489684** (86.6%) |
+| WPT reference and crash tests | **18659 / 24842** (75.1%) |
+| WPT testharness tests, by subtest | **424007 / 489684** (86.6%) |
 | WPT accessibility API tests, over AT-SPI2 | **688 / 752** (91.5%): 110 of the 111 `core-aam` tests that run on Linux, and 578 of the 641 steps of the manual tests |
 | Text shaping, against HarfBuzz run on the same fonts and text | identical glyphs, clusters and positions on **579,218 / 579,408** test strings (Latin, Greek, Cyrillic, Arabic, Hebrew, Thai, Lao, Korean), and on **100%** of 6,000 words of real text per font for the nine Indic scripts (26 fonts), Sinhala, Khmer, Shan, Mon, Tibetan, Javanese, N'Ko, Meitei Mayek and Tifinagh (Burmese: 100% and 99.97% on its two fonts) |
 | H.264, the ITU-T H.264.1 conformance streams | **127** streams decoded sample for sample (8-bit and 10-bit, 4:2:0 and 4:2:2, progressive and interlaced), and 48 clips identical to ffmpeg's output |
