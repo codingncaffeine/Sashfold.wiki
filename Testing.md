@@ -98,6 +98,14 @@ The suite's *scripted* tests — each file a page (or a `.any.js` / `.window.js`
 
 The ten slowest tests are printed after the table: a test at the deadline is a hang to look at. The reference-test runner's `--update` refuses losses the same way.
 
+## The WPT accessibility API tests
+
+```
+SASHFOLD_BUILD=build tools/wpt-aam.sh [--update] [--only <text>]
+```
+
+The tests that read the browser through AT-SPI2, as a screen reader would: `core-aam/aamtests` and the steps of the suites' manual accessibility tests ([[Measurements]] says how each is run). The script makes its own session bus, accessibility bus and registry, so it never touches the desktop's, and the browser it starts has no window. It needs `dbus`, `at-spi2-core` and Python's `gi` from the system; pytest is the system's if it has one, or comes from a virtual environment the script makes in the cache folder. `--only` takes a pytest `-k` expression, `--update` blesses `tests/wpt/aam-passing.txt` and refuses to drop a test that passed, and `SASHFOLD_AAM_KEEP=<folder>` keeps the run's pytest log, browser log and JUnit report.
+
 ## Fuzzing
 
 libFuzzer harnesses under `fuzz/` for the HTML tokenizer and tree builder, the CSS tokenizer and parser, the URL parser, inflate, brotli, the HTTP response parser, and the PNG, GIF, JPEG, BMP/ICO and TrueType readers, with seed corpora. The fuzz build is instrumented end to end — coverage hooks and both sanitizers on every object, undefined behavior fatal — so a harness sees the code it drives. CI runs them as a smoke pass on every push; the sanitizer lane runs the whole test suite under AddressSanitizer and UndefinedBehaviorSanitizer.

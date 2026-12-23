@@ -12,6 +12,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
 | WPT reference and crash tests | **18428 / 24842** (74.2%) |
 | WPT testharness tests, by subtest | **423913 / 489684** (86.6%) |
+| WPT accessibility API tests, over AT-SPI2 | **688 / 752** (91.5%): 110 of the 111 `core-aam` tests that run on Linux, and 578 of the 641 steps of the manual tests |
 | Text shaping, against HarfBuzz run on the same fonts and text | identical glyphs, clusters and positions on **579,218 / 579,408** test strings (Latin, Greek, Cyrillic, Arabic, Hebrew, Thai, Lao, Korean), and on **100%** of 6,000 words of real text per font for the nine Indic scripts (26 fonts), Sinhala, Khmer, Shan, Mon, Tibetan, Javanese, N'Ko, Meitei Mayek and Tifinagh (Burmese: 100% and 99.97% on its two fonts) |
 | H.264, the ITU-T H.264.1 conformance streams | **127** streams decoded sample for sample (8-bit and 10-bit, 4:2:0 and 4:2:2, progressive and interlaced), and 48 clips identical to ffmpeg's output |
 | test262, the ECMAScript conformance suite | **42455 / 45860** (92.6%) |
@@ -38,6 +39,16 @@ Nine of those directories were added deliberately in September 2026, after a sco
 - `tests/wpt/passing.txt` names every passing test; CI fails when a listed test stops passing.
 - The checkout is fetched at a pinned revision by `tools/wpt-fetch.sh`; nothing of it is vendored.
 - Tests that wait on scripts count as failures, as they do on wpt.fyi. What the engine cannot do, it does not score.
+
+## The WPT accessibility API tests
+
+Some of the suite's accessibility tests don't run inside the page. They read the browser from the outside, the way a screen reader does, through the platform's accessibility API, which on Linux is AT-SPI2. `core-aam/aamtests` holds the ones the suite's dashboards score, written in Python for pytest. The `manual` folders of `core-aam`, `wai-aria`, `accname` and `dpub-aam` list, step by step, the role, states, object attributes, relations and events each of their pages should produce in AT-SPI2.
+
+`tools/wpt-aam.sh` runs both. It starts a session bus, an accessibility bus and the AT-SPI2 registry of its own, runs one Sashfold with no window that serves its accessibility tree on that bus, and runs the tests with pytest against the system's libatspi. The suite's test files and its AT-SPI2 wrapper run unchanged. In place of the WebDriver session the suite's own runner uses, the script steers the browser through its script runner (`--script`), which opens each page and runs any script a step needs. The manual steps are checked by `tools/wpt-aam/atta_manual.py`, which does for each step what the suite's `ATTAcomm.js` does: it changes the attribute or moves the focus the step names, then reads the tree and the events that followed.
+
+- `tests/wpt/aam-passing.txt` names every passing test and step; CI fails when one stops passing.
+- The one `core-aam` test left, `role/form.py`, misspells `aria-label`, so its form has no name and is not a landmark. Chrome and Firefox fail it as well.
+- Some manual steps contradict each other or describe older versions of ARIA. One example is whether a table's row count is the author's `aria-rowcount` or the number of rows the table has. Where they disagree, Sashfold follows Core-AAM, and the other steps fail.
 
 ## test262
 
