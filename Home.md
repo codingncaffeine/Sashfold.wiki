@@ -25,7 +25,7 @@ This wiki is the long form. The README stays short; the details live on the page
 
 ## Measured
 
-- [[Measurements]] — html5lib, the WPT URL tests, the WPT reference tests, test262, Acid1, timings
+- [[Measurements]] — html5lib, the WPT URL tests, the WPT reference and crash tests, test262, Acid1, timings
 - [[The Sashfold 100]] — a hundred pages of the live web, rendered every night and published
 - [[Finding the YouTube stop]] — how a YouTube page that stopped at 44 seconds was fixed without reading the site's checking code
 

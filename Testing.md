@@ -18,7 +18,7 @@ The JavaScript engine has a test per module: `test_js_lexer`, `test_js_regex`, `
 | Unicode `BidiCharacterTest` | 91,707 / 91,707 | Every case must pass |
 | Unicode `BidiTest` | 770,241 / 770,241 | The same |
 | Unicode `LineBreakTest` | 16,672 / 16,672 | The same |
-| WPT reference tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
+| WPT reference and crash tests | see [[Measurements]] | `tests/wpt/passing.txt` names every passing test; a listed test that fails is a regression and fails CI |
 | WPT testharness tests | see [[Measurements]] | `tests/wpt/harness-passing.txt` names every passing subtest; the same rule |
 
 ## Reference tests
@@ -55,14 +55,14 @@ committed tables. The control there is that every header already committed
 comes back byte-identical: if one changes, the tool and the data version no
 longer agree, and nothing new the tool emits can be trusted until they do.
 
-## The WPT reference tests
+## The WPT reference and crash tests
 
 ```
 bash tools/wpt-fetch.sh                      # a shallow, sparse checkout at tests/wpt/REVISION
 build/tests/wpt_reftest wpt tests/wpt/directories.txt tests/wpt/passing.txt --revision tests/wpt/REVISION
 ```
 
-The runner reads the suite's own manifest rules (reference names, `-manual`/`-visual`/`-crash`/`-print` flags), serves the pages as if from `http://web-platform.test:8000/` so shared references and the Ahem font resolve with no network, follows `<link rel="match">` and `<link rel="mismatch">` chains the way wptrunner does, honors the fuzzy-meta allowances, and renders everything at 800×600 with the built-in face plus the page's own fonts. The whole suite — over 13,000 tests, 20,000 renders — takes about 25 seconds.
+The runner reads the suite's own manifest rules (reference names, `-manual`/`-visual`/`-crash`/`-print` flags), serves the pages as if from `http://web-platform.test:8000/` so shared references and the Ahem font resolve with no network, follows `<link rel="match">` and `<link rel="mismatch">` chains the way wptrunner does, honors the fuzzy-meta allowances, and renders everything at 800×600 with the built-in face plus the page's own fonts. A crash test (a file with the `-crash` flag, or one kept in a `crashtests` folder) is loaded, scripted, laid out and painted in a process of its own, and it passes when that process exits cleanly with nothing left waiting. The whole suite, about 24,800 tests and 35,700 renders, takes about a minute.
 
 | Flag | Does |
 |---|---|

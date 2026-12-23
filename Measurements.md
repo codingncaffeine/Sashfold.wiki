@@ -10,7 +10,7 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Unicode bidi (`BidiCharacterTest`) | **91,707 / 91,707** (100%) |
 | Unicode bidi (`BidiTest`) | **770,241 / 770,241** (100%) |
 | Unicode line breaking (`LineBreakTest`) | **16,672 / 16,672** (100%) |
-| WPT reference tests | **17177 / 23796** (72.2%) |
+| WPT reference and crash tests | **18217 / 24842** (73.3%) |
 | WPT testharness tests, by subtest | **422841 / 489676** (86.4%) |
 | Text shaping, against HarfBuzz run on the same fonts and text | identical glyphs, clusters and positions on **579,218 / 579,408** test strings (Latin, Greek, Cyrillic, Arabic, Hebrew, Thai, Lao, Korean), and on **100%** of 6,000 words of real text per font for the nine Indic scripts (26 fonts), Sinhala, Khmer, Shan, Mon, Tibetan, Javanese, N'Ko, Meitei Mayek and Tifinagh (Burmese: 100% and 99.97% on its two fonts) |
 | H.264, the ITU-T H.264.1 conformance streams | **127** streams decoded sample for sample (8-bit and 10-bit, 4:2:0 and 4:2:2, progressive and interlaced), and 48 clips identical to ffmpeg's output |
@@ -19,9 +19,11 @@ Public yardsticks, scored by Sashfold itself, enforced in CI.
 | Acid1 | Renders as its reference, font rasterization aside |
 | The Sashfold 100 | Rendered nightly by the Windows build and by the Linux build, published at [sashfold.com/sashfold100](https://sashfold.com/sashfold100/) and [sashfold100/linux](https://sashfold.com/sashfold100/linux/) |
 
-## The WPT reference tests
+## The WPT reference and crash tests
 
 The Web Platform Tests' *reference tests* are the tests that need no scripting: a test page and a reference page must render to the same pixels. Sashfold scores forty-seven directories (`css/CSS2`, `css/css-backgrounds`, `css/css-box`, `css/css-cascade`, `css/css-color`, `css/css-display`, `css/css-flexbox`, `css/css-fonts`, `css/css-grid`, `css/css-overflow`, `css/css-position`, `css/css-syntax`, `css/css-text`, `css/css-values`, `css/selectors`, `css/css-variables`, `css/css-writing-modes`, `html/rendering`, `html/canvas/element`, `css/css-nesting`, `css/css-conditional`, `css/css-text-decor`, `css/css-transforms`, `css/css-masking`, `css/css-multicol`, `css/css-sizing`, `css/css-tables`, `css/css-lists`, `css/css-images`, `css/css-ui`, `css/css-contain`, `css/css-inline`, `css/css-pseudo`, `css/css-align`, `css/css-scroll-snap`, `css/css-counter-styles`, `css/css-shapes`, `css/css-break`, `css/css-content`, `css/css-ruby`, `css/filter-effects`, `css/compositing`, `css/css-anchor-position`, `css/css-overscroll-behavior`, `css/css-properties-values-api`, `scroll-animations`, `svg`) — every test and every reference rendered headless by Sashfold at the suite's 800×600 viewport, compared by the suite's own rules: pixel-identical unless the test declares a fuzziness allowance, references chained the way wptrunner chains them.
+
+The same run scores the suite's *crash tests* under those directories. Each one is a page that once crashed a browser. It is loaded in a process of its own, and it passes when Sashfold runs its scripts, lays it out and paints it without crashing or hanging; 1,041 of the 1,049 pass.
 
 - The per-directory table is at [sashfold.com/wpt.html](https://sashfold.com/wpt.html), regenerated with every change.
 
