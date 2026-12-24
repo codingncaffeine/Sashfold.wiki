@@ -73,7 +73,10 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `bookmark-backups [<folder>]` | A folder for the dated copies of the bookmarks: one of the system's temporary ones, named for the script and emptied first, then filled with the files of the folder named |
 | `downloads-folder` | What the shell saves goes into a temporary folder named for the script, emptied first, so that a script which writes a file finds the folder the same on every run |
 | `assert-download <file> <min bytes> [<ending>]` | The file is in the downloads folder, is at least that large, and ends with the text; a name with a space in it goes in quotes |
-| `assert-downloads <A \| B>` | The list of downloads by file name, newest first, one that failed in parentheses; nothing after the verb for an empty list |
+| `assert-downloads <A \| B>` | The list of downloads by file name, newest first: one that failed in parentheses, one that is not whole with its state after it (`[downloading]`, `[paused]`, `[canceled]`); nothing after the verb for an empty list |
+| `downloads-hold <bytes>`, `downloads-release` | From here on a download waits once that many of its bytes have arrived, so a script can look at it, pause it or cancel it partway; `downloads-release` lets every download run to its end, and none waits after |
+| `downloads-lose <n>` | The next n requests for a download's bytes lose their connection at the point where `downloads-hold` would have made them wait |
+| `download-retries <n>` | How many times a download that lost its connection is tried again on its own |
 | `press-downloads` | A press on the toolbar's downloads button |
 | `assert-downloads-button none\|plain\|news` | Whether the toolbar has the downloads button, and whether it is marking a download that has not been looked at yet |
 | `assert-opened open\|show <end of the path>` | What the desktop was last asked to do with a file (a script's desktop opens nothing and only records the request); nothing after the verb when nothing has been asked since the last such check |
