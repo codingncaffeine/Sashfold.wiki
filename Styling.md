@@ -94,6 +94,13 @@ The letter need not be written in the block itself: it is looked for through the
 
 Color, font, weight and size apply; a background, border or padding on the letter alone waits on inline box painting ([[Not written yet]]).
 
+## Color schemes
+
+- `prefers-color-scheme` and `prefers-reduced-motion` follow the reader's settings, which can in turn follow the desktop ([[The shell]]). When either changes, open pages are restyled and their `matchMedia` listeners hear about it.
+- `color-scheme` is an inherited property, and `<meta name="color-scheme">` sets the page's own value for elements that leave it at `normal`. The scheme used for an element is the one the reader prefers when the element allows both, and the one it names when it allows only one, so `color-scheme: dark` is dark even for a reader who prefers light.
+- On an element whose scheme is dark, the system colors (`Canvas`, `CanvasText`, `LinkText`, `Field`, `ButtonFace` and the rest) have their dark values, `light-dark()` gives its second color, the initial `color` is white, and the built-in look of form controls is dark. A dark root element gives the page a dark canvas.
+- A page that declares no color scheme is never darkened: it is shown as its author wrote it.
+
 ## The UA sheet
 
-A small user-agent stylesheet gives the HTML elements their defaults: block and list-item displays, heading sizes and margins, `pre` and `code` in monospace, anchors with an `href` in blue and underlined, `sub` and `sup` raised and lowered at a smaller size, form controls at 13.333 px, and the table displays with cells middle-aligned.
+A small user-agent stylesheet gives the HTML elements their defaults: block and list-item displays, heading sizes and margins, `pre` and `code` in monospace, anchors with an `href` in the `LinkText` system color and underlined, text fields and buttons in `FieldText` and `ButtonText`, `sub` and `sup` raised and lowered at a smaller size, form controls at 13.333 px, and the table displays with cells middle-aligned.
