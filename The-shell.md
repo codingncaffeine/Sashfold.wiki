@@ -67,7 +67,7 @@ One process holds every tab, so a page that allocates without end — its own le
 
 A right click opens the menu of what it landed on, and what is there decides the items, group by group:
 
-- **a link** — open it in a new tab, or in a new tab of any container (a submenu), and copy its address; for a link that is not an address to go to (`javascript:`, `mailto:`) the two that open it are dimmed;
+- **a link** — open it in a new tab, or in a new tab of any container (a submenu), copy its address, and **Download link**, which hands whatever the link leads to (a page too) to the download manager and leaves the tab where it is; for a link that is not an address to go to (`javascript:`, `mailto:`) the two that open it and the download are dimmed;
 - **a picture** — open it in a new tab, copy its address (the source the page chose from its `srcset`), and save it to the downloads folder as a download is saved, with the extension its bytes call for when its name has none;
 - **a selection** — Copy;
 - **a field** — the click puts the caret in it, and Paste types the clipboard there. Cut and Copy are shown and cannot be chosen yet: a field has a caret and no selection of its own;
