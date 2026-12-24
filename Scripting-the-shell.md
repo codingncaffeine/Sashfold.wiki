@@ -100,6 +100,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-address-selected <text>` | The selected part of the address bar's text |
 | `assert-suggestions <typed> => <url> \| <url>` | What history would suggest for the typed text, best first |
 | `assert-search-engine <name>` | The search engine chosen; nothing after the verb for none |
+| `closing` | What happens as the window closes, before the profile is written: whatever the settings say to forget on close is cleared |
 | `profile-save <name>`, `profile-restore <name>`, `profile-load <name> <path>` | One of the profile's files (`zoom.json`, `history.json`, `settings.json`, `downloads.json`) held as it stands and read back, or read from a file of the test's |
 | `assert-profile-file <name> <text>`, `assert-profile-file-lacks <name> <text>` | What that file holds now contains the text, or does not |
 | `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets, a pinned one with `^` before it |
