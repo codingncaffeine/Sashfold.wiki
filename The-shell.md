@@ -63,6 +63,8 @@ One process holds every tab, so a page that allocates without end — its own le
 
 **The process has a ceiling** (`--memory-ceiling`, half the machine's memory between 2 GB and 16 GB) for whatever the first does not see: a thread of its own reads the resident set four times a second, and the first time it is over, the window ends at once: a line on stderr (the journal, for a window started from the desktop) saying how much, then where each page's thread stood and where the main thread did, by function name — which in a runaway *is* the runaway — then `abort`. The session file is at most a second old, so the tabs come back at the next start.
 
+**A script that runs for a long time is not cut off.** Each page in the window has a thread of its own, so a script that takes a minute holds up nothing but its own page, and it is allowed to finish, as it is in other browsers. You stay in charge of the tab: going to another address, going back or forward, reloading, and Stop all end whatever the page's script is doing, and so does closing the tab. In a `--script` replay and in `--render`, where a run has to end, a single turn of script is still ended after ten seconds.
+
 ## Menus
 
 A right click opens the menu of what it landed on, and what is there decides the items, group by group:
