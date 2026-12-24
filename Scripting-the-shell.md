@@ -72,6 +72,12 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `bookmark-sources-home <folder>` | The home folder other browsers' bookmarks are looked for under by `about:bookmarks`, named relative to the script: a made-up one — without the verb nothing is looked for, and a script never reads the reader's own |
 | `bookmark-backups [<folder>]` | A folder for the dated copies of the bookmarks: one of the system's temporary ones, named for the script and emptied first, then filled with the files of the folder named |
 | `downloads-folder` | What the shell saves goes into a temporary folder named for the script, emptied first, so that a script which writes a file finds the folder the same on every run |
+| `assert-download <file> <min bytes> [<ending>]` | The file is in the downloads folder, is at least that large, and ends with the text; a name with a space in it goes in quotes |
+| `assert-downloads <A \| B>` | The list of downloads by file name, newest first, one that failed in parentheses; nothing after the verb for an empty list |
+| `press-downloads` | A press on the toolbar's downloads button |
+| `assert-downloads-button none\|plain\|news` | Whether the toolbar has the downloads button, and whether it is marking a download that has not been looked at yet |
+| `assert-opened open\|show <end of the path>` | What the desktop was last asked to do with a file (a script's desktop opens nothing and only records the request); nothing after the verb when nothing has been asked since the last such check |
+| `desktop-refuses` | From here on the script's desktop does not take what it is asked to open or show, like a desktop with no service for it |
 | `assert-header-paints <n>` | Since `mark`: the frames that drew the header alone — a theme's picture had moved and nothing else changed |
 | `window-visible on\|off` | Whether any of the window can be seen, as a compositor says of one that is minimized or covered |
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
@@ -84,7 +90,7 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-address-selected <text>` | The selected part of the address bar's text |
 | `assert-suggestions <typed> => <url> \| <url>` | What history would suggest for the typed text, best first |
 | `assert-search-engine <name>` | The search engine chosen; nothing after the verb for none |
-| `profile-save <name>`, `profile-restore <name>`, `profile-load <name> <path>` | One of the profile's files (`zoom.json`, `history.json`, `settings.json`) held as it stands and read back, or read from a file of the test's |
+| `profile-save <name>`, `profile-restore <name>`, `profile-load <name> <path>` | One of the profile's files (`zoom.json`, `history.json`, `settings.json`, `downloads.json`) held as it stands and read back, or read from a file of the test's |
 | `assert-profile-file <name> <text>`, `assert-profile-file-lacks <name> <text>` | What that file holds now contains the text, or does not |
 | `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets, a pinned one with `^` before it |
 | `assert-closed-tabs <n>` | How many closed tabs could come back |
