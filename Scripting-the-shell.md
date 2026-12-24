@@ -77,6 +77,15 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-text <text>`, `assert-no-text <text>` | Text present or absent on the page |
 | `assert-status <text>` | What the shell has to say — where a link leads, a notice, `Done` — whether or not it is showing: `Done` is never shown |
 | `assert-tabs <n>`, `assert-scroll <n>`, `assert-scrolled` | Tabs and the page's scrolling |
+| `begin <url>`, `settle`, `stop`, `pass <ms>` | `begin` opens a page without waiting for the load, which is then under way until `settle` waits it out or `stop` drops it; `pass` moves the clock without taking a step of loading |
+| `assert-loading yes\|no [<tab>]` | Whether a tab's page is still loading: the tab in front, or the one numbered from 0 |
+| `assert-zoom <percent>`, `ctrl-wheel-at <x> <y> <notches>` | The zoom level of the page in front; the mouse wheel with `Ctrl` held |
+| `assert-offers <rows>` | What the address bar's list shows: each row as `kind: title — detail`, the chosen one in `[ ]`, joined by ` \| `; nothing after the verb while the list is closed |
+| `assert-address-selected <text>` | The selected part of the address bar's text |
+| `assert-suggestions <typed> => <url> \| <url>` | What history would suggest for the typed text, best first |
+| `assert-search-engine <name>` | The search engine chosen; nothing after the verb for none |
+| `profile-save <name>`, `profile-restore <name>`, `profile-load <name> <path>` | One of the profile's files (`zoom.json`, `history.json`, `settings.json`) held as it stands and read back, or read from a file of the test's |
+| `assert-profile-file <name> <text>`, `assert-profile-file-lacks <name> <text>` | What that file holds now contains the text, or does not |
 | `assert-tab-titles <A \| [B] \| C>` | Every tab's title in the strip's order, the tab in front in brackets, a pinned one with `^` before it |
 | `assert-closed-tabs <n>` | How many closed tabs could come back |
 | `resize-through <w> <h> [<w> <h> …]` | The sizes a window being dragged goes through between two frames, each reported to the shell as it comes, then the one frame: the tab in front is laid out once, for the last |
