@@ -69,6 +69,12 @@ sashfold --script <file> [--update-goldens] [--width N] [--height N] [--theme <f
 | `assert-bookmarks-bar <titles>` | The bar as it is shown, left to right, joined by ` \| `: a folder in `[ ]`, a separator as `-`, then `»` when some did not fit; nothing after the verb when the bar is not shown |
 | `assert-bookmarks-bar-widths <pixels>` | How wide each thing on the bar is, left to right, joined by ` \| ` |
 | `press-bookmark <n>`, `middle-press-bookmark <n>`, `right-press-bookmark <n>` | A press on the bar's nth bookmark, from 1; one past the last shown is the chevrons |
+| `assert-bookmarks <tree>` | Every bookmark in order: the bar's, then the others after ` ; `. A folder is written `[Name: what is in it]` and a separator `-`, joined by ` \| ` |
+| `bar-press <n> [<percent>]`, `bar-ctrl-press <n> [<percent>]` | The left button goes down on the bar's nth item, that far across it (its middle when not given), with Ctrl held for the second form. `release` lets go |
+| `bar-move <n> [<percent>]` | The pointer moves to that place on the bar's nth item, with whatever button is down still down |
+| `menu-press <level> <row> [<percent>]`, `menu-move <level> <row> [<percent>]` | The same for a row of an open menu, that far down the row |
+| `ctrl-press <x> <y>` | The left button goes down at a point with Ctrl held |
+| `assert-carry <where>` | Where the bookmark being dragged would land if it were dropped now: `bar 2` (on the bar, before its third item), `[News] 0`, `into [News] 3`, `tab 1`, `new tab`, `page` or `nowhere`, followed by ` (copy)` for a copy. `pressed` before the pointer has moved far enough to start a drag, and nothing when nothing is held |
 | `import-bookmarks <file>` | A bookmarks file of another browser, named relative to the script |
 | `bookmark-sources-home <folder>` | The home folder other browsers' bookmarks are looked for under by `about:bookmarks`, named relative to the script: a made-up one — without the verb nothing is looked for, and a script never reads the reader's own |
 | `bookmark-backups [<folder>]` | A folder for the dated copies of the bookmarks: one of the system's temporary ones, named for the script and emptied first, then filled with the files of the folder named |
